@@ -14,7 +14,7 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 1. ✅ Repo skeleton in the mattpocock/skills layout: marketplace + plugin manifests, README, AGENTS.md, SCOPE.md, LICENSE, NOTICE, CHANGELOG.
 2. ✅ Draft skills: `mc-intake`, `mc-porting` (+ `BOUNDARIES.md`), `mc-dev-client-test`, `mc-crash-diagnosis`, `mc-instance`, `mc-licence-check`; `minecraft-style-art` moved in.
 3. ✅ Author's answers to the draft questions (above).
-4. ⬜ Installed in Cakedition (project scope). The standalone `minecraft-style-art` plugin is still installed for the author's other projects, so in Cakedition the art skill shows twice until that one is removed.
+4. ✅ Installed in Cakedition (`--scope local`). The author's standalone `minecraft-style-art` plugin is disabled there (`claude plugin disable minecraft-style-art@synced --scope local`) and stays on in their other projects until they install this plugin there.
 5. ⬜ Try each skill on real Cakedition tasks (AGENTS.md "Checking a change"); fix what misfires. Mark the *(unchecked)* lines of `BOUNDARIES.md` as they get confirmed.
 6. ⬜ Other projects (a NeoForge 1.21.1 project, a Forge 1.20.1 project) when the author says.
 
