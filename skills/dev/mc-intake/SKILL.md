@@ -9,7 +9,7 @@ Every later step (which API, which mappings, which Java, how to test) depends on
 
 ## Steps
 
-1. **Read what exists:** the project's `CLAUDE.md` / `AGENTS.md`; `gradle.properties` and `build.gradle(.kts)` (Minecraft, loader, Loom / ModDevGradle / ForgeGradle, mappings); `fabric.mod.json`, `META-INF/mods.toml` or `META-INF/neoforge.mods.toml`; `settings.gradle` (multi-version or multiloader layout); a Prism instance's `mmc-pack.json` (Minecraft + loader components).
+1. **Read what exists:** the project's agent file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md` or similar); `gradle.properties` and `build.gradle(.kts)` (Minecraft, loader, Loom / ModDevGradle / ForgeGradle, mappings); `fabric.mod.json`, `META-INF/mods.toml` or `META-INF/neoforge.mods.toml`; `settings.gradle` (multi-version or multiloader layout); a Prism instance's `mmc-pack.json` (Minecraft + loader components).
 2. **Fill the fact sheet.** Each line comes from a file (name it) or goes on the question list:
    - Minecraft version(s) and loader(s) with versions
    - Mappings in source: Mojang (official), Yarn, Parchment on top of Mojang, or none (26.1+ ships unobfuscated)
@@ -20,4 +20,4 @@ Every later step (which API, which mappings, which Java, how to test) depends on
    - How it's tested: unit tests, a self-test mode, the author's game test
    - Licence of the project, and of any code it builds on
 3. **Ask in one batch** everything still open, each question with your recommended answer, so the author can answer "all yes".
-4. **Record** the sheet in the project's `CLAUDE.md` (or `AGENTS.md` if that is the project's agent file) under "Stack". Done = every line above has a value with its source, and nothing on the sheet came from a guess.
+4. **Record** the sheet in the project's agent file (`AGENTS.md`, `CLAUDE.md`, … whichever the project uses; create `AGENTS.md` if none) under "Stack". Done = every line above has a value with its source, and nothing on the sheet came from a guess.

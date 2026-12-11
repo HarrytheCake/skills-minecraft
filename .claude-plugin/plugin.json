@@ -1,7 +1,7 @@
 {
   "name": "mc-modding",
-  "version": "0.1.0",
-  "description": "Minecraft modding skills for Claude Code: project intake, porting across versions and loaders, dev-client testing, crash diagnosis, Prism instances, licences, vanilla-style art.",
+  "version": "0.2.0",
+  "description": "Minecraft modding agent skills (Claude Code, Codex, Copilot, Gemini CLI, DeepSeek Harness, any Agent Skills reader): project intake, porting across versions and loaders, dev-client testing, crash diagnosis, Prism instances, licences, vanilla-style art.",
   "author": {
     "name": "HarrytheCake"
   },
@@ -15,7 +15,8 @@
     "forge",
     "modding",
     "modpack",
-    "pixel-art"
+    "pixel-art",
+    "agent-skills"
   ],
   "skills": [
     "./skills/dev/mc-intake",

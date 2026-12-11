@@ -18,6 +18,12 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 5. ⬜ Try each skill on real Cakedition tasks (AGENTS.md "Checking a change"); fix what misfires. Mark the *(unchecked)* lines of `BOUNDARIES.md` as they get confirmed.
 6. ⬜ Other projects (a NeoForge 1.21.1 project, a Forge 1.20.1 project) when the author says.
 
+## Every agent (0.2.0, 2026-12-11; author: "not limited to Claude: GPT, DSH and general agents")
+
+- One source, the Agent Skills format; no per-agent copies. `.claude-plugin/` serves Claude Code, Codex and Copilot; Gemini CLI installs by folder path; dsh and the rest through `npx skills` into `.agents/skills/` / `~/.agents/skills/` (dsh's project and user roots).
+- Tested here: Claude Code (plugin install), `npx skills` (discovery + install into `.agents/skills/`). Not tested (not installed on the author's PC): Codex, Copilot, Gemini CLI and dsh themselves; their routes follow their documentation and the mattpocock/skills README.
+- Later, if needed: a dsh npm plugin (`package.json` with `dsh.plugin` + a skills provider, like sikadi233-hub/minecraft-dev) so dsh users get updates through `dsh plugin`; only if `npx skills` proves awkward for them.
+
 ## Phase 2: tools inside the skills (after phase 1 has been used for a while)
 
 Only for things a skill keeps having to rebuild by hand:

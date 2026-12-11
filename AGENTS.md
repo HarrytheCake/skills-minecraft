@@ -6,7 +6,8 @@ For anyone (person or agent) adding or changing a skill.
 
 - One skill = one folder `skills/<bucket>/<name>/` with a `SKILL.md`; long reference goes in a sibling file the `SKILL.md` points at (e.g. `mc-porting/BOUNDARIES.md`), scripts in `scripts/` inside the skill folder.
 - Buckets: `dev` (code, builds, tests, instances), `art` (models, textures, sounds). A new bucket needs a reason in `SCOPE.md`.
-- Every skill folder is listed in `.claude-plugin/plugin.json` `skills`, and in the README table. Bump `version` in `plugin.json` and add a `CHANGELOG.md` line for every change that ships.
+- Every skill folder is listed in `.claude-plugin/plugin.json` `skills` (Claude Code, Codex and Copilot all read this manifest), and in the README table. Bump `version` in `plugin.json` **and** `marketplace.json` and add a `CHANGELOG.md` line for every change that ships.
+- `python scripts/check_skills.py` passes before every commit (CI runs it too).
 
 ## How a skill is written
 
@@ -18,9 +19,19 @@ Follow the `writing-for-agents` skill (mattpocock-skills). In short:
 - **State the target behaviour.** A prohibition only as a hard guardrail, paired with what to do instead.
 - **Facts are checked.** A version boundary or API claim that hasn't been confirmed in a real build is marked *(unchecked)*.
 
+## Works in every agent
+
+The repo serves Claude Code, Codex, Copilot, Gemini CLI, DeepSeek Harness and every agent `npx skills` installs for. They share the Agent Skills format and little else, so:
+
+- **Frontmatter:** `name` (= folder name, lowercase-hyphen, ≤ 64 characters) and `description` (one line, ≤ 1024 characters). Add other keys only when needed; `disable-model-invocation` is read by Claude Code and dsh and ignored elsewhere, so a skill must still make sense when the agent loads it on its own.
+- **Names are unique across buckets.** Installers copy skills flat into one folder (dsh reads only `<root>/<name>/SKILL.md`).
+- **A skill folder stands alone.** Links and scripts point only inside their own folder; installers copy one folder at a time.
+- **Agent-neutral wording.** Say "the agent", "the project's agent file (`AGENTS.md`, `CLAUDE.md`, …)", "ask the user"; never one agent's tool names (`AskUserQuestion`, `Bash`, `Task`) or slash-command syntax as the only way.
+- **Scripts** run on Windows, macOS and Linux with nothing beyond Python 3 standard library or a POSIX shell + PowerShell pair, and are called with their path relative to the skill folder.
+
 ## What stays out
 
-- Anything about one project: its remotes, release steps, instance names, players, tokens, private paths. That lives in the project's own `CLAUDE.md` or `.claude/skills/`.
+- Anything about one project: its remotes, release steps, instance names, players, tokens, private paths. That lives in the project's own agent file or project skills.
 - Personal data of any kind: names, UUIDs, e-mail addresses, Windows user names, server logs with players in them. Examples use made-up names (`Mock_Pl4yer`).
 - Text copied from other people's docs or repos, unless their licence allows it. Ideas are fine; wording is rewritten.
 
@@ -28,5 +39,6 @@ Follow the `writing-for-agents` skill (mattpocock-skills). In short:
 
 ## Checking a change
 
-1. Install the local copy (`claude plugin marketplace add <this folder>`, `claude plugin install mc-modding@harrythecake`), start a new session in a real Minecraft project, and give it a task that should trigger the skill.
-2. Done = the skill fired on its own and the session followed its steps. Note anything it skipped or got wrong in the commit message.
+1. `python scripts/check_skills.py` passes.
+2. Install the local copy in one agent (Claude Code: `claude plugin marketplace add <this folder>` + `claude plugin install mc-modding@skills-minecraft`; any other: `npx skills@latest add <this folder> -a <agent>`), start a new session in a real Minecraft project, and give it a task that should trigger the skill.
+3. Done = the skill fired on its own and the session followed its steps. Note the agent used and anything it skipped or got wrong in the commit message.

@@ -16,6 +16,7 @@ A new skill or a change goes in when it clears all three:
 - Client and server mods, modpacks (Prism Launcher, packwiz, `.mrpack`), mod testing and crash diagnosis.
 - Vanilla-style art: models, textures, later sounds.
 - Licences and permissions around mods, modpacks and content.
+- Any agent that reads Agent Skills (Claude Code, Codex, Copilot, Gemini CLI, DeepSeek Harness, the `npx skills` family). A skill that needs one agent's own features goes in that agent's project files instead.
 
 ## Out of scope (for now)
 

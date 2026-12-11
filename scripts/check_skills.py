@@ -1,0 +1,115 @@
+"""Check every skill against the Agent Skills format, so it loads in Claude Code, Codex, Copilot, Gemini CLI,
+DeepSeek Harness and the agents `npx skills` installs for.
+
+    python scripts/check_skills.py
+
+Checks per skill folder (any folder under skills/ that holds a SKILL.md):
+  - frontmatter between --- lines at the top, with `name` and `description`
+  - `name` = the folder name, lowercase letters/digits/hyphens, at most 64 characters
+  - `description` non-empty, at most 1024 characters, one line
+  - only known frontmatter keys (the standard's plus the invocation keys Claude Code and DSH read)
+  - names unique across buckets (agents that install skills flat would clash otherwise)
+  - links to files inside the skill folder point at files that exist
+And for the repo:
+  - .claude-plugin/plugin.json lists exactly the skill folders, its version matches marketplace.json
+  - the README links every skill
+Exit code 1 on any error. Standard library only.
+"""
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+KNOWN_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools",
+              "disable-model-invocation", "user-invocable", "whenToUse"}
+LINK = re.compile(r"\]\(([^)#\s]+)(#[^)]*)?\)")
+
+errors = []
+
+
+def err(path, msg):
+    errors.append(f"{path.relative_to(ROOT).as_posix()}: {msg}")
+
+
+def frontmatter(path):
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---\n") and not text.startswith("---\r\n"):
+        err(path, "no frontmatter (must start with ---)")
+        return {}, text
+    lines = text.splitlines()
+    try:
+        end = lines.index("---", 1)
+    except ValueError:
+        err(path, "frontmatter not closed with ---")
+        return {}, text
+    fields = {}
+    for line in lines[1:end]:
+        if not line.strip() or line.startswith((" ", "\t", "#")):
+            continue  # nested values (metadata) and comments
+        key, sep, value = line.partition(":")
+        if not sep:
+            err(path, f"frontmatter line without a key: {line!r}")
+            continue
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        fields[key.strip()] = value
+    return fields, "\n".join(lines[end + 1:])
+
+
+skill_files = sorted((ROOT / "skills").rglob("SKILL.md"))
+seen = {}
+for skill_md in skill_files:
+    folder = skill_md.parent
+    fields, body = frontmatter(skill_md)
+    name, desc = fields.get("name", ""), fields.get("description", "")
+    if not name:
+        err(skill_md, "missing name")
+    elif name != folder.name:
+        err(skill_md, f"name {name!r} differs from folder {folder.name!r}")
+    elif not NAME.match(name) or len(name) > 64:
+        err(skill_md, f"name {name!r} must be lowercase letters/digits/hyphens, at most 64 characters")
+    if name in seen:
+        err(skill_md, f"name {name!r} also used by {seen[name]}")
+    seen[name] = folder.relative_to(ROOT).as_posix()
+    if not desc:
+        err(skill_md, "missing description")
+    elif len(desc) > 1024:
+        err(skill_md, f"description is {len(desc)} characters (max 1024)")
+    for key in fields:
+        if key not in KNOWN_KEYS:
+            err(skill_md, f"unknown frontmatter key {key!r}")
+    for target, _ in LINK.findall(body):
+        if re.match(r"^[a-z]+:", target):
+            continue  # URLs
+        if not (folder / target).resolve().exists():
+            err(skill_md, f"link to missing file {target}")
+        elif not (folder / target).resolve().is_relative_to(folder.resolve()):
+            err(skill_md, f"link {target} leaves the skill folder (installers copy one folder at a time)")
+
+plugin_path = ROOT / ".claude-plugin" / "plugin.json"
+market_path = ROOT / ".claude-plugin" / "marketplace.json"
+plugin = json.loads(plugin_path.read_text(encoding="utf-8"))
+listed = {pathlib.PurePosixPath(p).as_posix().lstrip("./") for p in plugin.get("skills", [])}
+actual = {f.parent.relative_to(ROOT).as_posix() for f in skill_files}
+for missing in sorted(actual - listed):
+    err(plugin_path, f"skill folder not listed: {missing}")
+for extra in sorted(listed - actual):
+    err(plugin_path, f"listed folder has no SKILL.md: {extra}")
+market = json.loads(market_path.read_text(encoding="utf-8"))
+for entry in market.get("plugins", []):
+    if entry.get("name") == plugin["name"] and entry.get("version", plugin["version"]) != plugin["version"]:
+        err(market_path, f"version {entry.get('version')} differs from plugin.json {plugin['version']}")
+
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
+for folder in sorted(actual):
+    if f"({folder}/SKILL.md)" not in readme:
+        err(ROOT / "README.md", f"no link to {folder}/SKILL.md")
+
+if errors:
+    print("\n".join(errors))
+    print(f"\n{len(errors)} problem(s) in {len(skill_files)} skills")
+    sys.exit(1)
+print(f"{len(skill_files)} skills OK")

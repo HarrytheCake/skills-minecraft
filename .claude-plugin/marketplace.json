@@ -3,11 +3,12 @@
   "owner": {
     "name": "HarrytheCake"
   },
-  "description": "HarrytheCake's Claude Code skills for Minecraft mod and modpack development.",
+  "description": "HarrytheCake's agent skills for Minecraft mod and modpack development (Agent Skills format: Claude Code, Codex, Copilot, Gemini CLI, DeepSeek Harness and more).",
   "plugins": [
     {
       "name": "mc-modding",
       "source": "./",
+      "version": "0.2.0",
       "description": "Minecraft modding skills: project intake, porting across versions and loaders, dev-client testing, crash diagnosis, Prism instances, licences, vanilla-style art.",
       "category": "development",
       "keywords": [

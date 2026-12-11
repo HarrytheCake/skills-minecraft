@@ -1,25 +1,72 @@
-# mc-modding: Claude Code skills for Minecraft mod development
+# skills-minecraft: agent skills for Minecraft mod development
 
-Skills for working on Minecraft mods and modpacks across projects, loaders and versions: Fabric, NeoForge and Forge, from 1.20.1 to 26.x. They hold what is the same in every project. Each project's own `CLAUDE.md` and project skills hold its remotes, release steps and rules.
+Skills for working on Minecraft mods and modpacks across projects, loaders and versions: Fabric, NeoForge and Forge, from 1.20.1 to 26.x. They hold what is the same in every project. Each project's own agent file (`AGENTS.md`, `CLAUDE.md`, …) holds its remotes, release steps and rules.
 
-## Install (Claude Code)
+The skills use the open **Agent Skills** format (one folder per skill with a `SKILL.md`: `name` + `description` frontmatter, then plain Markdown), so they work with any model and any agent that reads skills. Pick **one** install route per agent: two routes give every skill twice.
+
+## Install
+
+### Claude Code (plugin, updates itself)
 
 ```
 claude plugin marketplace add HarrytheCake/skills-minecraft
 claude plugin install mc-modding@skills-minecraft
 ```
 
-Add `--scope project` to the install to turn it on for one project only. Run `claude plugin marketplace update skills-minecraft` to pull new versions.
+Add `--scope project` (shared settings) or `--scope local` (this checkout only) to turn it on for one project.
+
+### Codex (plugin, updates at startup)
+
+```
+codex plugin marketplace add HarrytheCake/skills-minecraft
+codex plugin add mc-modding@skills-minecraft
+```
+
+### GitHub Copilot (CLI and VS Code)
+
+```
+copilot plugin marketplace add HarrytheCake/skills-minecraft
+copilot plugin install mc-modding@skills-minecraft
+```
+
+In VS Code: **Chat: Install Plugin From Source**, then `https://github.com/HarrytheCake/skills-minecraft`.
+
+### Gemini CLI (re-run to update)
+
+```
+gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/dev
+gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/art
+```
+
+### DeepSeek Harness (dsh)
+
+dsh reads skill folders from `.agents/skills/` in a project and `~/.agents/skills/` for the user, which is where `npx skills` puts them:
+
+```
+npx skills@latest add HarrytheCake/skills-minecraft -a universal       # this project: .agents/skills/
+npx skills@latest add HarrytheCake/skills-minecraft -a codex -g        # every project: ~/.agents/skills/
+```
+
+### Any other agent (Cursor, OpenCode, Windsurf, Amp, Cline, Goose, …)
+
+```
+npx skills@latest add HarrytheCake/skills-minecraft -a <agent>   # omit -a to choose; -g for all projects
+npx skills@latest update                                         # later, to update
+```
+
+### Agents without skill support
+
+Point the agent at the skill it needs from your project's agent file, e.g. in `AGENTS.md`: "Before porting a mod, read `https://github.com/HarrytheCake/skills-minecraft/blob/main/skills/dev/mc-porting/SKILL.md`." Or paste the `SKILL.md` into the conversation.
 
 ## Skills
 
-All skills are model-invoked: Claude reaches for them when the task matches, and you can also type `/<name>`.
+All skills can be picked up by the agent when the task matches; you can also call them by name (`/<name>` where the agent supports it).
 
 ### dev
 
 | Skill | Use it when |
 |---|---|
-| [`mc-intake`](skills/dev/mc-intake/SKILL.md) | Starting work in a Minecraft project Claude doesn't know yet, or a request with no version or loader given |
+| [`mc-intake`](skills/dev/mc-intake/SKILL.md) | Starting work in a Minecraft project the agent doesn't know yet, or a request with no version or loader given |
 | [`mc-porting`](skills/dev/mc-porting/SKILL.md) | Moving a mod to another Minecraft version or loader, or code that breaks across versions |
 | [`mc-dev-client-test`](skills/dev/mc-dev-client-test/SKILL.md) | Checking a mod in a running dev client: smoke test, self-test mode, screenshots |
 | [`mc-crash-diagnosis`](skills/dev/mc-crash-diagnosis/SKILL.md) | A crash, a mixin failure, a mod that won't load, or a mod conflict |
@@ -34,7 +81,7 @@ All skills are model-invoked: Claude reaches for them when the task matches, and
 
 ## Contributing
 
-Read [`AGENTS.md`](AGENTS.md) (how skills here are written) and [`SCOPE.md`](SCOPE.md) (what gets in). Plans: [`docs/PLAN.md`](docs/PLAN.md).
+Read [`AGENTS.md`](AGENTS.md) (how skills here are written) and [`SCOPE.md`](SCOPE.md) (what gets in). `python scripts/check_skills.py` checks the format; CI runs it on every push. Plans: [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Licence and credits
 

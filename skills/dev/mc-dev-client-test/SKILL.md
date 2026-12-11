@@ -9,7 +9,7 @@ description: Run a mod in a Minecraft dev client to check it (smoke test, self-t
 
 ## Steps
 
-1. **How this project runs one.** Look for a project script first (a smoke/self-test runner, named in its `CLAUDE.md`); otherwise `./gradlew runClient` in the loader's project (`:fabric:runClient`, `:neoforge:runClient`). Only the targets the project says it runs in game get a dev client; the rest are built only.
+1. **How this project runs one.** Look for a project script first (a smoke/self-test runner, named in its agent file, e.g. `AGENTS.md` or `CLAUDE.md`); otherwise `./gradlew runClient` in the loader's project (`:fabric:runClient`, `:neoforge:runClient`). Only the targets the project says it runs in game get a dev client; the rest are built only.
 2. **Make it self-checking.** A run that needs a human to look at it ends with "PASS"/"FAIL" only if the mod has a **self-test mode**: a JVM switch (`-D<modid>.selftest=<mode>`) that makes the mod, once the title screen or a world is up, open the screens / run the commands under test, check results in code, log one line per check and a final `<mode> N/N PASS`, then close the game. Add checks to an existing mode for the change at hand, or add a mode if none fits.
 3. **Run settings that keep it unattended:** `pauseOnLostFocus:false` in the run folder's `options.txt` (else a lost focus pauses the test forever); a world copied into `run/saves/` and opened by quick play when in-game classes must load; at most two dev clients at once on one PC.
 4. **Verdict:** exit code 0 plus the mode's PASS line = pass. Anything else: read `run/logs/latest.log` (mixin errors, `[Render thread/ERROR]`, the mod's own lines), fix, rerun.
