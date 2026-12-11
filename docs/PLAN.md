@@ -46,6 +46,12 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - Both stop and ask before anything that publishes for real; dry runs and checks run freely.
 - Graduate after a second project uses them (e.g. a Cake mod's first Modrinth release, or another pack).
 
+## Client and server sides (0.7.0, 2026-12-11)
+
+- Author asked whether the skills cover client/server differences; they only did in passing. `mc-sides` added as beta, plus small server steps in mc-dev-client-test, mc-crash-diagnosis and mc-pack-ci.
+- Drafted from client-only mods and a client-only pack; server-side mod work and the server-pack route are unchecked here.
+- Graduate after a mod that runs on a dedicated server (or a pack with a server install) has used it.
+
 ## Phase 2: tools inside the skills (after phase 1 has been used for a while)
 
 Only for things a skill keeps having to rebuild by hand:

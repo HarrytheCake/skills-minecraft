@@ -39,6 +39,15 @@ Files:
    - the GitHub release, its `.mrpack` and the Modrinth version have the same file hash;
    - an install from the published URL matches the index.
 
+## Server packs
+
+Only for a pack that also ships a server. A pack whose players join someone else's server skips this section. *(Unchecked here: the drafting pack is client-only.)*
+
+1. **Flag each entry's side:** packwiz `side = "client" | "server" | "both"`; the `.mrpack` gets `env` from it. Run `python ../mc-sides/scripts/side_check.py --pack <folder> --mods <mods folder> --online`. Done = no ERR, and every WARN fixed or explained.
+2. **Server install:** in an empty folder, put the loader's server launcher and run `packwiz-installer-bootstrap.jar -g -s server <url>/pack.toml`. Check that no client-only mod arrived.
+3. **Boot it:** `eula=true`, start the server, wait for `Done (`, then `stop`. Done = a clean stop and none of the server-only crash lines `mc-crash-diagnosis` lists.
+4. **Join it** with a client install of the same version. Done = the player gets in with no missing-mod or registry-mismatch disconnect.
+
 ## Rules
 
 - **Every mod the pack points at is published before the pack.** A pack that names a missing file breaks every player's update.

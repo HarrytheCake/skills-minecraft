@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 (2026-12-11)
+
+- `mc-sides` (beta): name a mod's side, declare it (Fabric `environment`, NeoForge `dist`/`displayTest`/dependency `side`, Modrinth fields), keep client code off servers, networking with one side missing, a real server boot, pack side flags. `REFERENCE.md` with loader messages and metadata values read from the loader jars and real mods.
+- `scripts/side_check.py` (standard library): reads each jar's side (Fabric/Quilt environment; NeoForge/Forge displayTest and an unguarded-client-code hint), compares packwiz `side` or `.mrpack` `env` with the jars and, with `--online`, with Modrinth's `client_side`/`server_side`; `--sides client` for packs that never install server-side.
+- `mc-dev-client-test`: a dedicated-server smoke run for mods that load on servers.
+- `mc-crash-diagnosis`: the server-only crash lines (`invalid dist`, `Cannot load class … in environment type`, client `NoClassDefFoundError`) and the harmless Fabric `environment disabled` line.
+- `mc-pack-ci`: a server-pack route (side flags, server install, boot, join).
+
 ## 0.6.0 (2026-12-11)
 
 - `mc-mod-ci` (beta): release model, reproducible build, workflow, tokens as secrets, check, first release with the user's go; `templates/build-release.yml` (build every push, GitHub release once per version, optional Modrinth/CurseForge via mc-publish).

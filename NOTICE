@@ -26,6 +26,9 @@ Credits for material used:
   release tooling (same author, Apache-2.0). Publishing tools are named and linked, not copied: Kira-NT/mc-publish (MIT),
   modmuss50/mod-publish-plugin (MIT), modrinth/minotaur (LGPL-2.1), Darkhax/CurseForgeGradle (LGPL-2.1), packwiz (MIT).
   The .mrpack host allow-list is from Modrinth's format documentation.
+- skills/beta/mc-sides: loader behaviour and log messages were read from Fabric Loader, NeoForge FML and Forge
+  fmlloader jars; metadata values from published mod jars' fabric.mod.json and mods.toml files; side fields from
+  Modrinth's API. Facts only; no loader or mod code is included.
 - Repository layout and plugin packaging follow mattpocock/skills (MIT, https://github.com/mattpocock/skills).
 - The idea of a batched intake step and of version "bands" came from sikadi233-hub/minecraft-dev
   (Apache-2.0) and sikadi233-hub/mc-dev (MIT). No text or code was copied from either.
