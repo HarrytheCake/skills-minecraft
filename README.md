@@ -36,6 +36,7 @@ In VS Code: **Chat: Install Plugin From Source**, then `https://github.com/Harry
 ```
 gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/dev
 gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/art
+gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/beta   # optional
 ```
 
 ### DeepSeek Harness (dsh)
@@ -78,6 +79,14 @@ All skills can be picked up by the agent when the task matches; you can also cal
 | Skill | Use it when |
 |---|---|
 | [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | Making or reviewing vanilla-style models and pixel textures |
+
+### beta
+
+General game-development skills that are useful for mods but weren't written for Minecraft. They work, but may change, gain Minecraft-specific parts, or move out.
+
+| Skill | Use it when |
+|---|---|
+| [`game-balancing`](skills/beta/game-balancing/SKILL.md) | Balancing numbers, difficulty, economies, drop rates or matchups, with a Python toolkit (win rates, Elo, Monte Carlo, exploit search, playtests) |
 
 ## Contributing
 

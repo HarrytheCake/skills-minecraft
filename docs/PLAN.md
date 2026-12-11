@@ -24,6 +24,10 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - Tested here: Claude Code (plugin install), `npx skills` (discovery + install into `.agents/skills/`). Not tested (not installed on the author's PC): Codex, Copilot, Gemini CLI and dsh themselves; their routes follow their documentation and the mattpocock/skills README.
 - Later, if needed: a dsh npm plugin (`package.json` with `dsh.plugin` + a skills provider, like sikadi233-hub/minecraft-dev) so dsh users get updates through `dsh plugin`; only if `npx skills` proves awkward for them.
 
+## Beta bucket (0.3.0, 2026-12-11)
+
+- `game-balancing` added as beta (author: not designed for Minecraft). Graduates to a topic bucket once it has Minecraft-specific guidance used in a real mod (e.g. drop rates, mob stats, server economies like Monumenta's).
+
 ## Phase 2: tools inside the skills (after phase 1 has been used for a while)
 
 Only for things a skill keeps having to rebuild by hand:

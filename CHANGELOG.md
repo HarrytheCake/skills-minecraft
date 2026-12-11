@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (2026-12-11)
+
+- New `beta` bucket: general game-development skills not written for Minecraft.
+- `game-balancing` (beta): research-backed balancing rules, a standard-library Python toolkit (`scripts/balance_tools.py`) with a worked example, research findings with DOIs and a playtest template.
+- `check_skills.py` flags unquoted frontmatter values with `: ` (strict YAML parsers such as `npx skills` skip such a skill; Claude Code doesn't).
+
 ## 0.2.0 (2026-12-11)
 
 - Works beyond Claude Code: install routes for Codex, GitHub Copilot, Gemini CLI, DeepSeek Harness (via `.agents/skills/`) and every agent `npx skills` supports; a note for agents without skill support.

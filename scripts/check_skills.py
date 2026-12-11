@@ -4,7 +4,7 @@ DeepSeek Harness and the agents `npx skills` installs for.
     python scripts/check_skills.py
 
 Checks per skill folder (any folder under skills/ that holds a SKILL.md):
-  - frontmatter between --- lines at the top, with `name` and `description`
+  - frontmatter between --- lines at the top, with `name` and `description`; values with ': ' quoted (strict YAML)
   - `name` = the folder name, lowercase letters/digits/hyphens, at most 64 characters
   - `description` non-empty, at most 1024 characters, one line
   - only known frontmatter keys (the standard's plus the invocation keys Claude Code and DSH read)
@@ -55,6 +55,9 @@ def frontmatter(path):
         value = value.strip()
         if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
             value = value[1:-1]
+        elif value and (": " in value or " #" in value or value[0] in "&*!|>%@`{[\"'"):
+            # strict YAML parsers (npx skills, Gemini CLI, dsh) reject or misread this; Claude Code tolerates it
+            err(path, f"frontmatter {key.strip()!r} needs quotes (contains ': ', ' #' or starts with a YAML symbol)")
         fields[key.strip()] = value
     return fields, "\n".join(lines[end + 1:])
 

@@ -18,6 +18,10 @@ A new skill or a change goes in when it clears all three:
 - Licences and permissions around mods, modpacks and content.
 - Any agent that reads Agent Skills (Claude Code, Codex, Copilot, Gemini CLI, DeepSeek Harness, the `npx skills` family). A skill that needs one agent's own features goes in that agent's project files instead.
 
+## Beta
+
+General game-development skills (balancing, design, playtesting) are welcome in `skills/beta/` when they help mod work, even though they aren't Minecraft-specific. They clear the same bar, and graduate to a topic bucket once they carry Minecraft-specific guidance that was used in a real mod.
+
 ## Out of scope (for now)
 
 - Bukkit/Spigot/Paper plugins.

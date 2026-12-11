@@ -5,7 +5,7 @@ For anyone (person or agent) adding or changing a skill.
 ## Layout
 
 - One skill = one folder `skills/<bucket>/<name>/` with a `SKILL.md`; long reference goes in a sibling file the `SKILL.md` points at (e.g. `mc-porting/BOUNDARIES.md`), scripts in `scripts/` inside the skill folder.
-- Buckets: `dev` (code, builds, tests, instances), `art` (models, textures, sounds). A new bucket needs a reason in `SCOPE.md`.
+- Buckets: `dev` (code, builds, tests, instances), `art` (models, textures, sounds), `beta` (general game-development skills not written for Minecraft, or skills still settling; frontmatter `metadata:` → `status: beta` and a **Beta** note under the title). A skill leaves `beta` by moving to its topic bucket and dropping both marks. A new bucket needs a reason in `SCOPE.md`.
 - Every skill folder is listed in `.claude-plugin/plugin.json` `skills` (Claude Code, Codex and Copilot all read this manifest), and in the README table. Bump `version` in `plugin.json` **and** `marketplace.json` and add a `CHANGELOG.md` line for every change that ships.
 - `python scripts/check_skills.py` passes before every commit (CI runs it too).
 

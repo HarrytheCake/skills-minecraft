@@ -8,6 +8,10 @@ Credits for material used:
 - skills/art/minecraft-style-art: rules summarised from the Blockbench Wiki "Minecraft Style Guide"
   by MasterianoX (https://www.blockbench.net/wiki/guides/minecraft-style-guide), using the Chinese
   translation on Bilibili by 爱喝咖啡的当麻.
+- skills/beta/game-balancing: formulas and rules cite their sources in the skill (references/research-findings.md, with DOIs).
+  Practitioner sources used: Jamey Pittman, "The Pac-Man Dossier" (ghost timings); Anthony Pecorella, "The Math of Idle Games"
+  (Kongregate, 2016-17); Valve's Left 4 Dead AI Director (GDC 2009 talk). Game names (Frostpunk, Pac-Man, Left 4 Dead, Dota 2,
+  Antimatter Dimensions, Cookie Clicker) are their owners' trademarks and are used only as examples.
 - Repository layout and plugin packaging follow mattpocock/skills (MIT, https://github.com/mattpocock/skills).
 - The idea of a batched intake step and of version "bands" came from sikadi233-hub/minecraft-dev
   (Apache-2.0) and sikadi233-hub/mc-dev (MIT). No text or code was copied from either.
