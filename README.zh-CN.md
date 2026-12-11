@@ -94,6 +94,8 @@ npx skills@latest update                                          # 以后更新
 | 技能 | 什么时候用 |
 |---|---|
 | [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | 设计或评审模组的界面、菜单和 HUD：按缩放后的网格布局、原版面板和精灵图尺寸、适应各种语言长度的文字、在每档界面尺寸下检查 |
+| [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | 自动构建和发布模组：GitHub Actions、每个版本一次的 GitHub Release、发布到 Modrinth/CurseForge、密钥管理；附工作流模板和发布配置检查脚本 |
+| [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | 用 packwiz 自动发布整合包：更新渠道、导出 `.mrpack`、GitHub Release、上传 Modrinth（含可测试令牌的空跑），发布后核对结果 |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | 平衡数值、难度、经济系统、掉落率或对局，附带 Python 工具包（胜率、Elo、蒙特卡洛模拟、漏洞策略搜索、玩家测试） |
 
 ## 参与贡献

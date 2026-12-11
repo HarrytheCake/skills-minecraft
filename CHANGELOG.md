@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 (2026-12-11)
+
+- `mc-mod-ci` (beta): release model, reproducible build, workflow, tokens as secrets, check, first release with the user's go; `templates/build-release.yml` (build every push, GitHub release once per version, optional Modrinth/CurseForge via mc-publish).
+- `mc-pack-ci` (beta): packwiz update channel, byte-exact pack, `.mrpack` export, release, Modrinth upload, install test and post-release check; `templates/pack-release.yml`; `scripts/modrinth_upload.py` (once per version, dry run that tests the token without creating anything).
+- `scripts/ci_check.py` (shared by both): tracked jars, committed tokens, inline tokens, echoed secrets, pull_request_target, unpinned actions, missing permissions, unguarded publish steps, unquoted `: ` in workflow YAML, packwiz index/hash freshness, .mrpack download hosts, `.gitattributes`. 0 errors on a real modpack repo and its mod workflows; catches every planted fault.
+- Both skills ask the user before anything that publishes for real.
+
 ## 0.5.0 (2026-12-11)
 
 - `mc-resource-pack` and `mc-datapack` (dev): steps from target version to in-game check, a layout and version-boundary file each with every boundary read from the vanilla jars 1.19.3-26.1.2, and `scripts/pack_check.py` (one script, a copy in each skill): pack.mcmeta formats against the target jar's `version.json`, JSON (strict, then lenient like the game), lowercase names, model/texture/blockstate/item-definition/sound references (atlas-generated textures included), nine-slice borders, untranslated lang keys, the 1.21 plural→singular folder rename, recipe `item`/`id`, function syntax and calls, function tags. Zero errors on the vanilla jars 1.20.1-26.1.2 checked against themselves.

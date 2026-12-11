@@ -1,0 +1,106 @@
+# Template: build + test on every push and pull request; a push to main whose version has no release yet creates
+# GitHub release v<version> with the jars, then (optional) publishes the same jars to Modrinth / CurseForge.
+# Copy to .github/workflows/build-release.yml and fill every "EDIT:" line. Run scripts/ci_check.py after.
+#
+# Secrets (repo Settings > Secrets and variables > Actions):   MODRINTH_TOKEN, CURSEFORGE_TOKEN   (only if used)
+# Variables (same page, "Variables" tab):                      MODRINTH_ID, CURSEFORGE_ID          (only if used)
+# Leave a variable unset and that platform is skipped. Action versions: check each action's README for the
+# current major before copying (they move).
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read            # the default token reads only; the release job asks for write itself
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21    # EDIT: 17 for 1.18-1.20.4, 21 for 1.20.5-1.21.x, 25 for 26.x; several lines for multi-version builds
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build and test
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Read the version from gradle.properties
+        id: version
+        run: echo "version=$(grep '^mod_version=' gradle.properties | cut -d= -f2)" >> "$GITHUB_OUTPUT"   # EDIT: your property name
+
+      - name: Check the jars are there
+        run: |
+          ls -l build/libs
+          ls build/libs/*-"${{ steps.version.outputs.version }}".jar   # EDIT: the jar name pattern your build makes
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jars
+          path: build/libs/*.jar   # EDIT: exclude -sources/-dev jars if your build makes them
+          if-no-files-found: error
+
+  release:
+    needs: build
+    # only a push to main releases: pull requests (and forks) never reach this job
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'   # EDIT: your release branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      new: ${{ steps.release.outputs.new }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: jars
+
+      - name: GitHub release (once per version)
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "v$VERSION is already released: bump the version for a new release."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          printf '**SHA-256**\n```\n%s\n```\n' "$(sha256sum *.jar)" > notes.md
+          gh release create "v$VERSION" *.jar --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$VERSION" --generate-notes --notes-file notes.md
+          echo "new=true" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: [build, release]
+    # only a version that was just released; skipped when neither platform is set up
+    if: needs.release.outputs.new == 'true' && (vars.MODRINTH_ID != '' || vars.CURSEFORGE_ID != '')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: jars
+
+      # mc-publish reads loaders, game versions and dependencies from fabric.mod.json / mods.toml inside the jar;
+      # set them here when it guesses wrong. https://github.com/Kira-NT/mc-publish
+      - uses: Kira-NT/mc-publish@v3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: ${{ vars.CURSEFORGE_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: "*.jar"                       # EDIT: one loader's jar per step if you build several
+          version: ${{ needs.build.outputs.version }}
+          changelog-file: CHANGELOG.md         # EDIT: or `changelog:`; needs actions/checkout in this job if it's a repo file
+          # game-versions: 1.21.1             # EDIT if needed
+          # loaders: neoforge                 # EDIT if needed

@@ -40,6 +40,12 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - Facts come from the vanilla jars on this PC, not memory: Prism `libraries/com/mojang/minecraft/<v>/`, and 26.1.2's unobfuscated bytecode for code constants. Re-read them when a new version is added.
 - Next: try each on a real task (a Cake mod's screen for `mc-gui-design`; a pack port for the pack skills), then drop beta.
 
+## Mod and pack CI (0.6.0, 2026-12-11)
+
+- Author: both as beta. Drafted from Cakedition's real release tooling, made project-neutral. Untested routes are named in each skill's Beta note (mods to Modrinth/CurseForge via mc-publish; `packwiz modrinth export`).
+- Both stop and ask before anything that publishes for real; dry runs and checks run freely.
+- Graduate after a second project uses them (e.g. a Cake mod's first Modrinth release, or another pack).
+
 ## Phase 2: tools inside the skills (after phase 1 has been used for a while)
 
 Only for things a skill keeps having to rebuild by hand:

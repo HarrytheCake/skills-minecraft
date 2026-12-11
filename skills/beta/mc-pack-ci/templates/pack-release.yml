@@ -1,0 +1,85 @@
+# Template: a packwiz modpack. Every push that changes the pack is checked; a push to the release branch whose
+# pack version has no release yet exports the .mrpack, creates GitHub release v<version> with it, and uploads it
+# to Modrinth (other runs: a dry run that tests the token). A released file never changes: bump the version.
+# Copy to .github/workflows/pack-release.yml, fill every "EDIT:" line, copy scripts/ci_check.py and
+# scripts/modrinth_upload.py into the repo (EDIT: the paths below), then run ci_check.py.
+#
+# Secret: MODRINTH_TOKEN (Create versions scope). Variable: MODRINTH_ID (unset = Modrinth skipped).
+# NOTE: players on packwiz-installer update from the branch's pack.toml URL: a push to that branch is a release.
+name: Pack
+
+on:
+  push:
+    paths: ["pack/**", ".github/workflows/pack-release.yml"]   # EDIT: your pack folder
+  pull_request:
+    paths: ["pack/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"     # 3.11+ for tomllib
+
+      - name: Check (index fresh, hashes, hosts, workflow hygiene)
+        run: python tools/ci_check.py .          # EDIT: where you put ci_check.py
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+
+      - name: Install packwiz
+        run: go install github.com/packwiz/packwiz@latest   # or pin a commit instead of @latest
+
+      - name: Export .mrpack
+        id: build
+        working-directory: pack                  # EDIT
+        run: |
+          packwiz modrinth export -y
+          echo "version=$(grep -m1 '^version' pack.toml | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
+          echo "file=pack/$(ls *.mrpack | head -1)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mrpack
+          path: ${{ steps.build.outputs.file }}
+
+      - name: GitHub release (once per version, release branch only)
+        id: release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'   # EDIT: your release branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.build.outputs.version }}
+          FILE: ${{ steps.build.outputs.file }}
+        run: |
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "::warning::v$VERSION is already released; its file stays as it is. Bump the version to release changes."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          printf '**SHA-256**\n```\n%s\n```\n' "$(sha256sum "$FILE")" > notes.md
+          gh release create "v$VERSION" "$FILE" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$VERSION" --notes-file notes.md
+          echo "new=true" >> "$GITHUB_OUTPUT"
+
+      - name: Modrinth (upload a new release; dry run otherwise)
+        if: vars.MODRINTH_ID != '' && github.event_name != 'pull_request'
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          ARGS="--project ${{ vars.MODRINTH_ID }} --file ${{ steps.build.outputs.file }} --pack pack/pack.toml"
+          # EDIT: add --changelog <file.md> for this version's notes
+          if [ "${{ steps.release.outputs.new }}" = "true" ]; then
+            python tools/modrinth_upload.py $ARGS --publish      # EDIT: path
+          else
+            python tools/modrinth_upload.py $ARGS
+          fi
