@@ -14,11 +14,14 @@ Checks per skill folder (any folder under skills/ that holds a SKILL.md):
 And for the repo:
   - .claude-plugin/plugin.json lists exactly the skill folders, its version matches marketplace.json
   - the README and every translation (README.<lang>.md) link every skill
+  - nothing `git add -A` would publish is build output (.pyc, __pycache__, .class, .jar) or holds an absolute
+    local path (C:\\…, /home/…, /Users/…)
 Exit code 1 on any error. Standard library only.
 """
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -123,6 +126,24 @@ for readme_path in [ROOT / "README.md", *sorted(ROOT.glob("README.*.md"))]:  # e
     for folder in sorted(actual):
         if f"({folder}/SKILL.md)" not in readme:
             err(readme_path, f"no link to {folder}/SKILL.md")
+
+# What `git add -A` would publish: no build output, no paths from the machine it was written on
+try:
+    out = subprocess.run(["git", "-c", f"safe.directory={ROOT.as_posix()}", "ls-files", "--cached", "--others",
+                          "--exclude-standard"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    publish = [ROOT / p for p in out.splitlines() if (ROOT / p).is_file()]
+except (OSError, subprocess.CalledProcessError):
+    publish = [p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts]
+BUILD_OUTPUT = (".pyc", ".pyo", ".class", ".jar", ".DS_Store")
+LOCAL_PATH = re.compile(r"\b[A-Za-z]:[\\/]+[A-Za-z]|(?<![\w.])/(?:home|Users)/[A-Za-z]")
+for p in publish:
+    if p.name.endswith(BUILD_OUTPUT) or "__pycache__" in p.parts:
+        err(p, "build output (compiled files embed local paths): delete it; .gitignore should cover it")
+    elif p.suffix in (".md", ".py", ".json", ".yml", ".yaml", ".txt", ".toml", ".sh", ".cmd", "") or p.name == "NOTICE":
+        for n, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            if LOCAL_PATH.search(line):
+                err(p, f"line {n}: an absolute local path; use a placeholder like <instance>/mods")
+                break
 
 if errors:
     print("\n".join(errors))
