@@ -8,8 +8,8 @@
     {
       "name": "mc-modding",
       "source": "./",
-      "version": "0.3.0",
-      "description": "Minecraft modding skills: project intake, porting across versions and loaders, dev-client testing, crash diagnosis, Prism instances, licences, vanilla-style art; beta: game balancing.",
+      "version": "0.4.0",
+      "description": "Minecraft modding skills: project intake, porting across versions and loaders, dev-client testing, crash diagnosis, Prism instances, licences, library choice by scope, vanilla-style art; beta: game balancing.",
       "category": "development",
       "keywords": [
         "minecraft",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 (2026-12-11)
+
+- `mc-library-choice` (dev): pick libraries by scope tier (loader API only → one library per need → systems → addon to a big mod → pack tools), answered as one recommendation from the request plus a table of options with their costs.
+- Its `CATALOGUE.md` lists about 70 libraries by need (built-in APIs, transfer incl. NeoForge's 1.21.9 transfer rework, multiloader, config, UI, rendering, entities, worldgen, slots, guides, machines and multiblocks, Create/AE2/GTM/Mekanism addons, KubeJS/ProbeJS/CraftTweaker/packwiz) with targets for Forge 1.20.1, NeoForge 1.21.1, Fabric 1.20.1/1.21.1 and 26.x, licences, name traps and a source on every fact (checked 2026-12-11).
+- `scripts/lib_facts.py` (standard library): live Modrinth facts per loader and version with dependencies, an all-targets matrix, Maven metadata and GitHub licence checks.
+
 ## 0.3.0 (2026-12-11)
 
 - New `beta` bucket: general game-development skills not written for Minecraft.

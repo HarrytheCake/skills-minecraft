@@ -73,6 +73,7 @@ All skills can be picked up by the agent when the task matches; you can also cal
 | [`mc-crash-diagnosis`](skills/dev/mc-crash-diagnosis/SKILL.md) | A crash, a mixin failure, a mod that won't load, or a mod conflict |
 | [`mc-instance`](skills/dev/mc-instance/SKILL.md) | Reading or changing a Prism Launcher instance: mods, configs, logs |
 | [`mc-licence-check`](skills/dev/mc-licence-check/SKILL.md) | Shipping, bundling, porting or borrowing from someone else's mod, code, art or text |
+| [`mc-library-choice`](skills/dev/mc-library-choice/SKILL.md) | Choosing libraries and APIs for a mod or pack by scope: loader API only, or config/UI/transfer/multiblock/rendering libraries, Create/AE2/GregTech addons, KubeJS/ProbeJS/packwiz; a catalogue by need with a live-check script |
 
 ### art
 

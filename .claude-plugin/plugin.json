@@ -1,7 +1,7 @@
 {
   "name": "mc-modding",
-  "version": "0.3.0",
-  "description": "Minecraft modding agent skills (Claude Code, Codex, Copilot, Gemini CLI, DeepSeek Harness, any Agent Skills reader): project intake, porting across versions and loaders, dev-client testing, crash diagnosis, Prism instances, licences, vanilla-style art; beta: game balancing.",
+  "version": "0.4.0",
+  "description": "Minecraft modding agent skills (Claude Code, Codex, Copilot, Gemini CLI, DeepSeek Harness, any Agent Skills reader): project intake, porting across versions and loaders, dev-client testing, crash diagnosis, Prism instances, licences, library choice by scope, vanilla-style art; beta: game balancing.",
   "author": {
     "name": "HarrytheCake"
   },
@@ -25,6 +25,7 @@
     "./skills/dev/mc-crash-diagnosis",
     "./skills/dev/mc-instance",
     "./skills/dev/mc-licence-check",
+    "./skills/dev/mc-library-choice",
     "./skills/art/minecraft-style-art",
     "./skills/beta/game-balancing"
   ]

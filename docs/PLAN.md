@@ -28,6 +28,12 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 
 - `game-balancing` added as beta (author: not designed for Minecraft). Graduates to a topic bucket once it has Minecraft-specific guidance used in a real mod (e.g. drop rates, mob stats, server economies like Monumenta's).
 
+## Library choice (0.4.0, 2026-12-11)
+
+- `mc-library-choice` in `dev` (author's format choices: tiers in SKILL.md, catalogue by need, cached facts with a checked date + a live-check script, recommendation from the user's request plus an options list, pack tools included, focus Forge 1.20.1 / NeoForge 1.21.1 / Fabric 1.20.x–1.21.x / 26.x, Create and AE2 addon APIs).
+- Research pass done: Modrinth library rankings per loader/version, CurseForge "API and Library" by popularity (its web filters were ignored when fetched, so per-version CurseForge lists are still open), GitHub/Maven code-only libraries, loader docs and community lists, cross-check of every row. The "Not checked yet" list in the catalogue is the backlog; add a row when a real request needs one.
+- Later: a CurseForge check in `lib_facts.py` once a CurseForge API key is available (needs the user's key; never stored in the repo).
+
 ## Phase 2: tools inside the skills (after phase 1 has been used for a while)
 
 Only for things a skill keeps having to rebuild by hand:

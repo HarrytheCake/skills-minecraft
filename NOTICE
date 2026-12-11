@@ -12,6 +12,10 @@ Credits for material used:
   Practitioner sources used: Jamey Pittman, "The Pac-Man Dossier" (ghost timings); Anthony Pecorella, "The Math of Idle Games"
   (Kongregate, 2016-17); Valve's Left 4 Dead AI Director (GDC 2009 talk). Game names (Frostpunk, Pac-Man, Left 4 Dead, Dota 2,
   Antimatter Dimensions, Cookie Clicker) are their owners' trademarks and are used only as examples.
+- skills/dev/mc-library-choice: facts (licences, versions, loaders, Maven coordinates) gathered on 2026-12-11 from the
+  Modrinth API, CurseForge project pages, the libraries' GitHub repos and Maven repositories, NeoForge's docs and the
+  "Transfer Rework" news post, the Create wiki (addon setup), and community lists (Siphalor/awesome-fabric). Facts only;
+  no text was copied. Library and mod names belong to their authors.
 - Repository layout and plugin packaging follow mattpocock/skills (MIT, https://github.com/mattpocock/skills).
 - The idea of a batched intake step and of version "bands" came from sikadi233-hub/minecraft-dev
   (Apache-2.0) and sikadi233-hub/mc-dev (MIT). No text or code was copied from either.
