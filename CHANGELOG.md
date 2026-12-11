@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0 (2026-12-11)
+
+- `mc-mixin` (dev): API first, injector order (accessors, `@Inject`, MixinExtras, then `@Redirect`/`@Overwrite` only with a reason), precise targets, loud failures, mixing into other mods, side-correct configs; points at the Mixin, MixinExtras, Fabric and NeoForge/Forge docs. `scripts/mixin_check.py` reads mixin configs and the annotations in class files or sources (nested jars, lenient configs). Zero errors on 265 published jars; flags their `@Overwrite`/`@Redirect` and client mixins in common lists.
+- `mc-performance` (dev): scene, baseline ×3, spark/JFR/vanilla profiling (`--save-to-file` keeps profiles private), fixes, comparison against noise, pack candidate method. `REFERENCE.md` with the usual render, tick, waiting and memory causes. `scripts/frametimes.py`: PresentMon CSV, JSON or plain lists; avg, 1% low, P99, worst, frames over 50/100 ms; verdict against the baseline's spread.
+- `mc-translation` (dev): keys through `Component.translatable`, vanilla key patterns (incl. the 1.21.9 key-category change, Mod Menu and NeoForge mod-list keys), arguments (only `%s`, `%n$s`, `%%`; checked in 26.1.2 code), layouts, server-only text, translators. `scripts/lang_check.py`: invalid files, capitals, duplicates, unsupported conversions, argument differences, stale keys, keys used in code but missing, coverage.
+- `mc-mod-compat` (dev): declare, compile-only, isolate behind is-loaded checks, plugin entrypoints (verified in published jars), surviving updates. `scripts/compat_check.py`: other mods' classes used but undeclared, optional mods named in always-loaded classes.
+- `mc-gametest` and `mc-datagen` (beta): which API each loader and version uses (read from the published jars), setup through the official docs, writing, running in CI, keeping generated files in step.
+
 ## 0.7.0 (2026-12-11)
 
 - `mc-sides` (beta): name a mod's side, declare it (Fabric `environment`, NeoForge `dist`/`displayTest`/dependency `side`, Modrinth fields), keep client code off servers, networking with one side missing, a real server boot, pack side flags. `REFERENCE.md` with loader messages and metadata values read from the loader jars and real mods.

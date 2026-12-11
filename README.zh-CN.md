@@ -80,6 +80,10 @@ npx skills@latest update                                          # 以后更新
 | [`mc-library-choice`](skills/dev/mc-library-choice/SKILL.md) | 按项目规模为模组或整合包挑选前置库和 API：只用加载器自带的 API，还是用配置、界面、物品/流体/能量传输、多方块、渲染等库，做 Create/AE2/格雷科技附属，或用 KubeJS/ProbeJS/packwiz；附按需求分类的库目录和实时查询脚本 |
 | [`mc-resource-pack`](skills/dev/mc-resource-pack/SKILL.md) | 制作、移植或修复资源包或模组的 `assets/`：包格式、模型、物品模型定义、GUI 精灵图、声音、语言文件；贴图显示紫黑格或模型丢失；附带可检查资源包、zip 和模组 jar 的检查脚本 |
 | [`mc-datapack`](skills/dev/mc-datapack/SKILL.md) | 制作、移植或修复数据包或模组的 `data/`：函数、标签、配方、战利品表、世界生成、1.21 的文件夹改名；使用同一个检查脚本 |
+| [`mc-mixin`](skills/dev/mc-mixin/SKILL.md) | 编写或评审 Mixin：先找 API、选最轻的注入方式（先用 MixinExtras，`@Redirect`/`@Overwrite` 最后才用）、失败时要报错、注入其他模组、按端分好配置；附官方文档链接和检查配置与高风险注入的脚本 |
+| [`mc-performance`](skills/dev/mc-performance/SKILL.md) | 卡顿、掉帧、FPS 或 TPS 低：可重复的测试场景、基准多次测量、用 spark/JFR 分析、渲染和 tick 代码的常见修复，以及考虑误差的帧时间对比 |
+| [`mc-translation`](skills/dev/mc-translation/SKILL.md) | 玩家能看到的文字及其翻译：键名规范、`Component.translatable` 的参数、回退到 en_us、适应长文本和中日韩文字的布局、译者协作；附检查所有语言文件的脚本 |
+| [`mc-mod-compat`](skills/dev/mc-mod-compat/SKILL.md) | 与其他模组联动但不强制依赖：声明依赖、只编译不打包、隔离联动代码、插件入口（Mod Menu、JEI、REI、EMI、Jade）；附检查未声明和不安全引用的脚本 |
 
 ### art（美术）
 
@@ -95,6 +99,8 @@ npx skills@latest update                                          # 以后更新
 |---|---|
 | [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | 设计或评审模组的界面、菜单和 HUD：按缩放后的网格布局、原版面板和精灵图尺寸、适应各种语言长度的文字、在每档界面尺寸下检查 |
 | [`mc-sides`](skills/beta/mc-sides/SKILL.md) | 处理客户端和服务端的区别：不让客户端代码在专用服务器上加载、声明模组运行在哪一端、一端没装模组时的网络通信、整合包里的端标记；附检查脚本，对比 jar、packwiz/`.mrpack` 的标记和 Modrinth 上填写的端信息 |
+| [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | 自动化测试：逻辑用 JUnit、在无界面世界里跑 GameTest、Fabric 客户端测试、接入 CI；各加载器和版本用哪套 API |
+| [`mc-datagen`](skills/beta/mc-datagen/SKILL.md) | 用代码生成模型、战利品表、配方、标签和语言文件，并让生成结果和代码保持一致 |
 | [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | 自动构建和发布模组：GitHub Actions、每个版本一次的 GitHub Release、发布到 Modrinth/CurseForge、密钥管理；附工作流模板和发布配置检查脚本 |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | 用 packwiz 自动发布整合包：更新渠道、导出 `.mrpack`、GitHub Release、上传 Modrinth（含可测试令牌的空跑），发布后核对结果 |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | 平衡数值、难度、经济系统、掉落率或对局，附带 Python 工具包（胜率、Elo、蒙特卡洛模拟、漏洞策略搜索、玩家测试） |

@@ -29,6 +29,11 @@ Credits for material used:
 - skills/beta/mc-sides: loader behaviour and log messages were read from Fabric Loader, NeoForge FML and Forge
   fmlloader jars; metadata values from published mod jars' fabric.mod.json and mods.toml files; side fields from
   Modrinth's API. Facts only; no loader or mod code is included.
+- skills/dev/mc-mixin, mc-performance, mc-translation, mc-mod-compat, skills/beta/mc-gametest, mc-datagen: API facts
+  are pointed at the official documentation (SpongePowered Mixin wiki, MixinExtras wiki, docs.fabricmc.net,
+  wiki.fabricmc.net, docs.neoforged.net, docs.minecraftforge.net, spark docs); no text was copied. Version boundaries
+  and conventions were read from published loader, Fabric API and mod jars and Minecraft's client jars; no code or
+  file from them is included. mixin-cheatsheet (2xsaiko) and the Minecraft Development IntelliJ plugin are linked.
 - Repository layout and plugin packaging follow mattpocock/skills (MIT, https://github.com/mattpocock/skills).
 - The idea of a batched intake step and of version "bands" came from sikadi233-hub/minecraft-dev
   (Apache-2.0) and sikadi233-hub/mc-dev (MIT). No text or code was copied from either.

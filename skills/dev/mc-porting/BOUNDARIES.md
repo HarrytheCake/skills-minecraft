@@ -1,6 +1,6 @@
 # Version and loader boundaries
 
-What changes when a port crosses a line. Items marked **(checked)** were confirmed in the author's own multiloader builds (Fabric + NeoForge, 1.20.4 / 1.21.1 / 1.21.11 / 26.1.2); items marked *(unchecked)* are well known but not yet confirmed in a build here: confirm, then mark them checked.
+What changes when a port crosses a line. Items marked **(checked)** were confirmed in real multiloader builds (Fabric + NeoForge, 1.20.4 / 1.21.1 / 1.21.11 / 26.1.2); items marked *(unchecked)* are well known but not yet confirmed in a build here: confirm, then mark them checked.
 
 Library versions (Fabric API, Mod Menu, NeoForge, MixinExtras) are not listed: read them from the project's version files or the loaders' meta APIs.
 

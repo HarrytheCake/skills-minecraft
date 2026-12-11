@@ -17,7 +17,7 @@ Every later step (which API, which mappings, which Java, how to test) depends on
    - Side: client-only, server-only or both; does it touch gameplay or only the client's view
    - Mods it depends on, bridges to, or must run beside (a modpack's mod list counts)
    - Where it runs: dev client (`runClient`), a Prism instance, a server
-   - How it's tested: unit tests, a self-test mode, the author's game test
+   - How it's tested: unit tests, a self-test mode, the user's own game test
    - Licence of the project, and of any code it builds on
-3. **Ask in one batch** everything still open, each question with your recommended answer, so the author can answer "all yes".
+3. **Ask in one batch** everything still open, each question with your recommended answer, so the user can answer "all yes".
 4. **Record** the sheet in the project's agent file (`AGENTS.md`, `CLAUDE.md`, … whichever the project uses; create `AGENTS.md` if none) under "Stack". Done = every line above has a value with its source, and nothing on the sheet came from a guess.

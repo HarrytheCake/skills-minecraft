@@ -78,6 +78,10 @@ All skills can be picked up by the agent when the task matches; you can also cal
 | [`mc-library-choice`](skills/dev/mc-library-choice/SKILL.md) | Choosing libraries and APIs for a mod or pack by scope: loader API only, or config/UI/transfer/multiblock/rendering libraries, Create/AE2/GregTech addons, KubeJS/ProbeJS/packwiz; a catalogue by need with a live-check script |
 | [`mc-resource-pack`](skills/dev/mc-resource-pack/SKILL.md) | Making, porting or fixing a resource pack or a mod's `assets/`: pack formats, models, item definitions, GUI sprites, sounds, lang; missing textures or models; a checker for packs, zips and mod jars |
 | [`mc-datapack`](skills/dev/mc-datapack/SKILL.md) | Making, porting or fixing a datapack or a mod's `data/`: functions, tags, recipes, loot tables, worldgen, the 1.21 folder renames; with the same checker |
+| [`mc-mixin`](skills/dev/mc-mixin/SKILL.md) | Writing or reviewing mixins: API first, the lightest injector (MixinExtras before `@Redirect`/`@Overwrite`), loud failures, mixing into other mods, side-correct configs; links to the official docs and a checker for configs and risky injectors |
+| [`mc-performance`](skills/dev/mc-performance/SKILL.md) | Lag, stutter, low FPS or TPS: a repeatable scene, baseline runs, spark/JFR profiling, the usual fixes in render and tick code, and a frame-time comparison that knows the noise |
+| [`mc-translation`](skills/dev/mc-translation/SKILL.md) | Player-visible text and its languages: key naming, `Component.translatable` arguments, en_us fallback, layouts for long and CJK text, translators; a checker for every lang file |
+| [`mc-mod-compat`](skills/dev/mc-mod-compat/SKILL.md) | Working with other mods without requiring them: declaring them, compile-only dependencies, isolated compat code, plugin entrypoints (Mod Menu, JEI, REI, EMI, Jade); a checker for undeclared and unsafe references |
 
 ### art
 
@@ -93,6 +97,8 @@ First drafts and general game-development skills that weren't written for Minecr
 |---|---|
 | [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | Designing or reviewing a mod's screens, menus and HUD: scaled-grid layout, vanilla panel and sprite metrics, text that fits every language, checks at every GUI scale |
 | [`mc-sides`](skills/beta/mc-sides/SKILL.md) | Getting client and server sides right: client code kept off dedicated servers, a mod's side declarations, networking when one side lacks the mod, pack side flags; a checker that compares jars, packwiz/`.mrpack` flags and Modrinth's side fields |
+| [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | Automated tests: JUnit for logic, GameTests in a headless world, Fabric client game tests, CI; which API each loader and version uses |
+| [`mc-datagen`](skills/beta/mc-datagen/SKILL.md) | Generating models, loot tables, recipes, tags and lang from code, and keeping the output in step with it |
 | [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | Automating a mod's builds and releases: GitHub Actions, GitHub releases once per version, Modrinth/CurseForge publishing, secrets; a workflow template and a release-setup checker |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | Automating a modpack's releases with packwiz: update channel, `.mrpack` export, GitHub release, Modrinth upload with a token-testing dry run, checking the release after it's out |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | Balancing numbers, difficulty, economies, drop rates or matchups, with a Python toolkit (win rates, Elo, Monte Carlo, exploit search, playtests) |

@@ -52,6 +52,12 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - Drafted from client-only mods and a client-only pack; server-side mod work and the server-pack route are unchecked here.
 - Graduate after a mod that runs on a dedicated server (or a pack with a server install) has used it.
 
+## Mixins, performance, translation, compat; game tests and datagen (0.8.0, 2026-12-11)
+
+- Author picked all six; asked that mixin guidance lean on the official Fabric/NeoForge/Forge/Mixin docs. Each skill now links the docs for API facts and keeps only choices, habits and checks.
+- Four as dev (drafted from the author's mods' real mixins, benchmarks, lang files and integrations); `mc-gametest` and `mc-datagen` as beta (no real project uses them yet).
+- Followed by a whole-repo review for project-specific wording and private data.
+
 ## Phase 2: tools inside the skills (after phase 1 has been used for a while)
 
 Only for things a skill keeps having to rebuild by hand:

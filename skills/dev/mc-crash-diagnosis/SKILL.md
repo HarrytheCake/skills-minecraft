@@ -16,7 +16,7 @@ description: Find the cause of a Minecraft crash, mixin failure, mod that won't 
    - `NoSuchMethodError` / `NoClassDefFoundError` naming another mod's class: version mismatch between two mods; find which mod calls which.
    - **Only on a dedicated server:** `Attempted to load class <class> for invalid dist DEDICATED_SERVER` (NeoForge/Forge), `Cannot load class <class> in environment type SERVER` (Fabric), or `NoClassDefFoundError` naming `net/minecraft/client/…`: a mod reaches client code on the server. Either the mod is client-only and belongs off the server (its side metadata or the pack's side flag is wrong), or its code needs a side guard. `mc-sides` covers both. A Fabric log line `… environment disabled: <mods>` isn't an error; it lists mods skipped on purpose.
    - Renderer crashes with Sodium/Iris/Embeddium installed: check the mod's declared compatibility with that renderer's version first.
-4. **Narrow it down** when the cause isn't named: in a copy of the instance (never the author's only copy), disable half the non-library mods (`.jar` → `.jar.disabled`), launch, and repeat on the half that still crashes. Done = the smallest mod set that still crashes, with each step written down.
+4. **Narrow it down** when the cause isn't named: in a copy of the instance (never the user's only copy), disable half the non-library mods (`.jar` → `.jar.disabled`), launch, and repeat on the half that still crashes. Done = the smallest mod set that still crashes, with each step written down.
 5. **Report:** the cause in one sentence, the evidence lines quoted, the fix (version, config, removal, or a code fix with the file and line), and how to confirm it.
 
 ## Licences while diagnosing

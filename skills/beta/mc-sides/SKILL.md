@@ -46,6 +46,6 @@ Most mods ship one jar for both sides. That jar only works on a dedicated server
 ## Rules
 
 - Singleplayer passing proves nothing about a dedicated server. Only a server boot does.
-- The jar's own metadata is what the loader acts on. A Modrinth page's side fields are the author's statement and are often loose for libraries. When they disagree, test, then fix whichever is wrong.
+- The jar's own metadata is what the loader acts on. A Modrinth page's side fields are its owner's statement and are often loose for libraries. When they disagree, test, then fix whichever is wrong.
 - Fabric skips a mod whose `environment` doesn't match the side ("… environment disabled" in the log). A jar that doesn't declare its side is loaded everywhere, which is how client-only jars crash servers.
 - A client-only pack (players join someone else's server, e.g. a Paper server) never installs server-side. Its side flags matter only for launchers, so `--sides client` is the honest check.
