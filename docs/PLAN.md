@@ -1,0 +1,31 @@
+# Plan
+
+Goal: one place for the Minecraft modding know-how that the author's projects share (Monumenta Cakedition and the Cake series first, other Fabric / NeoForge / Forge projects later), loaded by Claude Code as a plugin instead of being re-explained in each project.
+
+## Decisions (2026-12-11)
+
+- Repo: `HarrytheCake/skills-minecraft`, public. Licence Apache-2.0.
+- Outside material is credited in `NOTICE` (the art skill's style guide included); no further permission check needed for the art skill.
+- Installed in Monumenta Cakedition only for now; other projects later.
+- Cakedition's own `dev-client-selftest` skill keeps only its project-specific parts and points at `mc-dev-client-test`.
+
+## Phase 1: draft → in use (now)
+
+1. ✅ Repo skeleton in the mattpocock/skills layout: marketplace + plugin manifests, README, AGENTS.md, SCOPE.md, LICENSE, NOTICE, CHANGELOG.
+2. ✅ Draft skills: `mc-intake`, `mc-porting` (+ `BOUNDARIES.md`), `mc-dev-client-test`, `mc-crash-diagnosis`, `mc-instance`, `mc-licence-check`; `minecraft-style-art` moved in.
+3. ✅ Author's answers to the draft questions (above).
+4. ⬜ Installed in Cakedition (project scope). The standalone `minecraft-style-art` plugin is still installed for the author's other projects, so in Cakedition the art skill shows twice until that one is removed.
+5. ⬜ Try each skill on real Cakedition tasks (AGENTS.md "Checking a change"); fix what misfires. Mark the *(unchecked)* lines of `BOUNDARIES.md` as they get confirmed.
+6. ⬜ Other projects (a NeoForge 1.21.1 project, a Forge 1.20.1 project) when the author says.
+
+## Phase 2: tools inside the skills (after phase 1 has been used for a while)
+
+Only for things a skill keeps having to rebuild by hand:
+- Generic `smoke.py` (dev client runner with self-test verdict and a two-client limit) and `winshot.py` (PrintWindow capture) as `scripts/` in `mc-dev-client-test`, from the Cake multiloader kit's tools.
+- `yarn2moj.py` (Yarn names left in mixin strings) as a script in `mc-porting`.
+- A self-test mode template (small Java class per loader) for projects that don't have one.
+- Candidate skills, each waiting for an observed need (SCOPE.md): `mc-multiloader-kit`, `mc-mixin` (writing and debugging mixins, MixinExtras), `mc-modpack` (packwiz / `.mrpack` / Prism pre-launch updates), `mc-major-mods` (hooking into JEI/REI/EMI, Create, AE2, Mekanism: Maven coordinates, optional-dependency pattern), art follow-ups (`mc-sound`, item/block model JSON).
+
+## Phase 3: MCP game bridge (only if the dev-client loop is the slow part)
+
+A dev-only mod + local MCP server: `start_client`, `run_command`, `screenshot`, `read_chat`, `wait_for_log`, `open_screen`, `stop_client` against one running dev client. Decide after phase 2, from how much time restart-per-check self-tests cost. Fabric 1.20.4 first.

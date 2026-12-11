@@ -1,0 +1,135 @@
+---
+name: "minecraft-style-art"
+description: "Use when creating, critiquing or fixing Minecraft-style (vanilla-look) models and pixel textures: items, blocks, entities, Blockbench models and UVs."
+---
+
+# Minecraft Style Art Guide
+
+Rules for making models and textures that fit the vanilla Minecraft look. Source: the Blockbench Wiki "Minecraft Style Guide" by MasterianoX (translated on Bilibili by 爱喝咖啡的当麻).
+
+**Scope:** These rules are for vanilla-style Minecraft art. They don't automatically apply to non-Minecraft art or to deliberately stylized packs. If the user wants a different style, say which rules you are setting aside.
+
+**Terms:** "Texture" here means what many Minecraft players call a "material" (材质). One Blockbench unit = one model pixel.
+
+---
+
+## 1. Modeling
+
+### Element count
+- The **model defines the overall shape**. The **texture carries the detail**.
+- Use as few elements as you can while keeping the shape accurate. Don't simplify so far that the object stops being recognizable.
+
+### Shapes, slopes and curves
+- **Don't build slopes or curves out of stair-steps.** Use one rotated element for a slope instead.
+- **Rotate only for a clear reason.** Rotating a row of neighboring elements to fake a smooth curve does not fit the Minecraft look.
+- **Round or cylindrical objects are usually one element.** Vanilla examples: barrel, cake, log, grindstone, pumpkin, melon, cocoa beans.
+- **Flat planes plus transparency:** for a small part, use one larger flat element with some pixels made transparent. This is better than many tiny voxels.
+
+### UV mapping
+- **1 texture pixel = 1 model pixel.** Keep this ratio the same everywhere so textures are never squashed or stretched.
+- For single-face UVs, use Blockbench's **Auto UV**.
+- Box UV face colors in Blockbench:
+  - Blue = **North**. This is usually the "front", such as a face or a cabinet door.
+  - Yellow = South
+  - Pink = West
+  - Green = East
+  - White = Top
+  - Grey = Bottom
+
+### Mixels (mixed resolutions)
+- A mixel is an element whose resolution does not match the rest of the model. Avoid them. The only exception is an element that is **slightly** inflated.
+- Two common forms:
+  1. Elements **smaller than 1 px** (less than one Blockbench unit)
+  2. Elements that are **inflated too much**
+- Spread detail evenly across the model. A model with very detailed parts next to plain parts looks unbalanced.
+
+### Scale and proportion
+- 1 block = 16×16×16 px = 1 m³. So **1 px ≈ 6.25 cm**.
+- **Recognizability beats real-world proportion**, especially for small things. A bee at true scale would be smaller than 1 px, so it is drawn larger.
+- **Gameplay comes before realism.** Steve is bulkier than a real person, so interactive objects (doors, chairs, tools) must fit the player model, not a real human.
+- **Exaggerated proportions change how a mob feels:**
+  - Big head on a small body reads as cute (e.g. the Education Edition Agent).
+  - Large torso and arms read as strong (e.g. the iron golem).
+
+---
+
+## 2. Texturing
+
+### Color basics (HSV)
+- Hue is 0–360° and wraps around. Saturation is 0–100. Value is 0–100.
+- A **palette** is the set of all color ramps used in one texture file.
+
+### Building color ramps
+1. Start each ramp from a **middle color**.
+2. Add **one shadow, one highlight and a base shadow**.
+3. Then add more colors in between or beyond as needed.
+- Make shadows and highlights by shifting **hue, saturation and value together**. Keep the steps between neighboring colors even.
+- A **straight ramp** only changes value. It is easy to make but looks dull, and it only suits some materials.
+- A **hue-shifted ramp** also changes hue and saturation. It looks more alive (e.g. honeycomb).
+- The source does not set a fixed palette size or a required hue direction. Choose what fits the material and keep the palette small.
+
+### Shading tools and techniques
+- Use a **deliberately limited palette**.
+- Use only hard-edged tools: pencil, shape, fill bucket, eraser. **Never use soft or smoothing brushes.**
+- Make each material's properties clear: is it metal, wood, cloth, gem?
+- **Anti-aliasing (AA):** place edge pixels by hand in in-between colors to smooth a shape (e.g. the egg).
+- **Dithering:** alternate pixels of two colors to make a transition. Checkerboard dithering is the most common kind. Use it sparingly.
+
+### Common mistakes to look for and fix
+| Problem | What it looks like | Fix |
+|---|---|---|
+| **Noise** | Random brush texture with no meaning | Replace it with detail that tells you what the material is |
+| **Banding** | Light-to-dark pixel runs lined up along edges, diagonals or corners. It shows the pixel grid and bends the shape. It often comes from trying to AA or shade hard shapes (e.g. a diamond sword) | Break up the lines and shift where each tone sits |
+| **Pillow shading** | Shading that rings outward from the center, ignoring the light direction (e.g. a bucket) | Shade from one fixed light source |
+| **Pancake shading** | Highlight and shadow on opposite edges, so the object looks flat (e.g. an apple) | Shade by the object's form, with light from the top-left |
+| **Unneeded dithering** | Dithering that is too wide, used where no transition is needed, or applied unevenly (e.g. kelp) | Use it only where needed, and apply it consistently |
+| **Texture mixels** | Detail at a finer resolution, added while zoomed in (e.g. Heart of the Sea) | If 16×16 can't hold the detail, simplify or stop adding detail |
+| **Jaggies** | Rough step patterns on lines or edges | Keep the steps on a straight line the same length. Smooth curves with even steps and AA |
+
+---
+
+## 3. Workflows
+
+### Item textures (must fit a 16×16 grid)
+1. **Base shape:** fill it with a mid-tone and add a dark outline.
+2. **Light and shadow:** light comes from the **top-left**. Add highlights and shadows, and recolor the outline to match.
+3. **Detail:** add the rest of the palette and finer highlight and shadow detail.
+4. **Surface properties:** show what the surface is like, such as translucent and smooth (emerald), rough, cracked, wrinkled or dirty.
+
+### Block textures
+- A block must look good **on its own and when placed next to copies of itself**.
+- **Tiling:** repeated blocks must not show an obvious repeating pattern. Fix any spot that gives the repeat away.
+- **Check tiling on a 3×3 wall.** Use Blockbench Paint mode, or preview an external texture in real-time 3D.
+- **Check tiling early,** with a 2–3 tone version, before heavy shading. Keep re-checking as you add shading.
+
+### Entity textures (box UV)
+- **Tops and fronts are lighter than bottoms and backs.** This holds within each face and between faces. For example, the top should be clearly lighter than the bottom.
+1. **Generate a texture template.** Blockbench lays out the elements automatically.
+2. **Paint the color areas,** then add shadows and highlights.
+3. **Add more tones.**
+4. **Define the material** by moving where each tone sits. Remove banding and other shading artifacts.
+
+---
+
+## 4. Review checklist
+
+Use this when critiquing or finishing a model or texture:
+
+- [ ] Is the element count as low as possible while the object is still recognizable?
+- [ ] Are there stair-stepped slopes or curves? Are all rotations justified?
+- [ ] Is UV scale exactly 1:1 everywhere, with nothing stretched or squashed?
+- [ ] Are there elements under 1 px, or inflated too much?
+- [ ] Does the scale make sense against Steve and the 16 px block? Is it still readable?
+- [ ] Is the palette small? Are the ramps hue-shifted where that suits the material?
+- [ ] Is there any soft brushing or noise?
+- [ ] Is there banding, pillow shading or pancake shading?
+- [ ] Is dithering used only where needed, and evenly?
+- [ ] Is there any detail finer than the texture grid?
+- [ ] Are lines and curves clean, with even steps?
+- [ ] Items: does it fit 16×16, with light from the top-left?
+- [ ] Blocks: did you test it on a 3×3 wall, with no visible repeat?
+- [ ] Entities: are tops and fronts lighter than bottoms and backs?
+
+When giving feedback, name the problem (e.g. "pillow shading on the left face"), say where it is, and give the fix from the tables above.
+
+Reference: https://www.blockbench.net/wiki/guides/minecraft-style-guide

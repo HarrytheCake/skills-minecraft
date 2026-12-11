@@ -1,0 +1,15 @@
+mc-modding: Claude Code skills for Minecraft mod development
+Copyright 2026 HarrytheCake
+
+Written with the help of AI (Claude by Anthropic).
+
+Credits for material used:
+
+- skills/art/minecraft-style-art: rules summarised from the Blockbench Wiki "Minecraft Style Guide"
+  by MasterianoX (https://www.blockbench.net/wiki/guides/minecraft-style-guide), using the Chinese
+  translation on Bilibili by 爱喝咖啡的当麻.
+- Repository layout and plugin packaging follow mattpocock/skills (MIT, https://github.com/mattpocock/skills).
+- The idea of a batched intake step and of version "bands" came from sikadi233-hub/minecraft-dev
+  (Apache-2.0) and sikadi233-hub/mc-dev (MIT). No text or code was copied from either.
+
+Minecraft is a trademark of Mojang Synergies AB. This project is not affiliated with Mojang or Microsoft.

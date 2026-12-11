@@ -1,0 +1,24 @@
+{
+  "name": "skills-minecraft",
+  "owner": {
+    "name": "HarrytheCake"
+  },
+  "description": "HarrytheCake's Claude Code skills for Minecraft mod and modpack development.",
+  "plugins": [
+    {
+      "name": "mc-modding",
+      "source": "./",
+      "description": "Minecraft modding skills: project intake, porting across versions and loaders, dev-client testing, crash diagnosis, Prism instances, licences, vanilla-style art.",
+      "category": "development",
+      "keywords": [
+        "minecraft",
+        "fabric",
+        "neoforge",
+        "forge",
+        "modding",
+        "modpack",
+        "pixel-art"
+      ]
+    }
+  ]
+}

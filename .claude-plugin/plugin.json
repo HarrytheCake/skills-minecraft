@@ -1,0 +1,29 @@
+{
+  "name": "mc-modding",
+  "version": "0.1.0",
+  "description": "Minecraft modding skills for Claude Code: project intake, porting across versions and loaders, dev-client testing, crash diagnosis, Prism instances, licences, vanilla-style art.",
+  "author": {
+    "name": "HarrytheCake"
+  },
+  "homepage": "https://github.com/HarrytheCake/skills-minecraft",
+  "repository": "https://github.com/HarrytheCake/skills-minecraft",
+  "license": "Apache-2.0",
+  "keywords": [
+    "minecraft",
+    "fabric",
+    "neoforge",
+    "forge",
+    "modding",
+    "modpack",
+    "pixel-art"
+  ],
+  "skills": [
+    "./skills/dev/mc-intake",
+    "./skills/dev/mc-porting",
+    "./skills/dev/mc-dev-client-test",
+    "./skills/dev/mc-crash-diagnosis",
+    "./skills/dev/mc-instance",
+    "./skills/dev/mc-licence-check",
+    "./skills/art/minecraft-style-art"
+  ]
+}
