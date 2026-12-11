@@ -12,7 +12,7 @@ Checks per skill folder (any folder under skills/ that holds a SKILL.md):
   - links to files inside the skill folder point at files that exist
 And for the repo:
   - .claude-plugin/plugin.json lists exactly the skill folders, its version matches marketplace.json
-  - the README links every skill
+  - the README and every translation (README.<lang>.md) link every skill
 Exit code 1 on any error. Standard library only.
 """
 import json
@@ -106,10 +106,11 @@ for entry in market.get("plugins", []):
     if entry.get("name") == plugin["name"] and entry.get("version", plugin["version"]) != plugin["version"]:
         err(market_path, f"version {entry.get('version')} differs from plugin.json {plugin['version']}")
 
-readme = (ROOT / "README.md").read_text(encoding="utf-8")
-for folder in sorted(actual):
-    if f"({folder}/SKILL.md)" not in readme:
-        err(ROOT / "README.md", f"no link to {folder}/SKILL.md")
+for readme_path in [ROOT / "README.md", *sorted(ROOT.glob("README.*.md"))]:  # every translation too
+    readme = readme_path.read_text(encoding="utf-8")
+    for folder in sorted(actual):
+        if f"({folder}/SKILL.md)" not in readme:
+            err(readme_path, f"no link to {folder}/SKILL.md")
 
 if errors:
     print("\n".join(errors))

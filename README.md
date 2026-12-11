@@ -1,5 +1,7 @@
 # skills-minecraft: agent skills for Minecraft mod development
 
+English | [简体中文](README.zh-CN.md)
+
 Skills for working on Minecraft mods and modpacks across projects, loaders and versions: Fabric, NeoForge and Forge, from 1.20.1 to 26.x. They hold what is the same in every project. Each project's own agent file (`AGENTS.md`, `CLAUDE.md`, …) holds its remotes, release steps and rules.
 
 The skills use the open **Agent Skills** format (one folder per skill with a `SKILL.md`: `name` + `description` frontmatter, then plain Markdown), so they work with any model and any agent that reads skills. Pick **one** install route per agent: two routes give every skill twice.

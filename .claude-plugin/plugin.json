@@ -1,6 +1,6 @@
 {
   "name": "mc-modding",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Minecraft modding agent skills (Claude Code, Codex, Copilot, Gemini CLI, DeepSeek Harness, any Agent Skills reader): project intake, porting across versions and loaders, dev-client testing, crash diagnosis, Prism instances, licences, library choice by scope, vanilla-style art; beta: game balancing.",
   "author": {
     "name": "HarrytheCake"

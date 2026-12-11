@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 (2026-12-11)
+
+- Simplified Chinese README (`README.zh-CN.md`), linked from the English one; `check_skills.py` checks that every README translation lists every skill.
+
 ## 0.4.0 (2026-12-11)
 
 - `mc-library-choice` (dev): pick libraries by scope tier (loader API only → one library per need → systems → addon to a big mod → pack tools), answered as one recommendation from the request plus a table of options with their costs.

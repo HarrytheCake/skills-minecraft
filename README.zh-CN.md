@@ -1,0 +1,102 @@
+# skills-minecraft：Minecraft 模组开发用的 AI 智能体技能
+
+[English](README.md) | 简体中文
+
+这是一套给 AI 编程智能体用的技能，帮你跨项目、跨加载器、跨版本开发 Minecraft 模组和整合包：支持 Fabric、NeoForge 和 Forge，版本从 1.20.1 到 26.x。技能里只放每个项目都通用的知识；各项目自己的远程仓库、发布流程和规则，写在项目自己的智能体说明文件（`AGENTS.md`、`CLAUDE.md` 等）里。
+
+技能使用开放的 **Agent Skills** 格式：每个技能一个文件夹，里面一个 `SKILL.md`（开头是 `name` + `description` 元数据，后面是普通 Markdown）。因此不限模型，任何能读取技能的智能体都能用。每个智能体**只选一种**安装方式，装两种会让每个技能出现两次。
+
+技能正文是英文写的。用中文提问一般也能触发对应技能，智能体通常会用你提问的语言回答。
+
+## 安装
+
+### Claude Code（插件，自动更新）
+
+```
+claude plugin marketplace add HarrytheCake/skills-minecraft
+claude plugin install mc-modding@skills-minecraft
+```
+
+加 `--scope project`（写进项目共享设置）或 `--scope local`（只对当前这份代码生效），就只在一个项目里启用。
+
+### Codex（插件，启动时更新）
+
+```
+codex plugin marketplace add HarrytheCake/skills-minecraft
+codex plugin add mc-modding@skills-minecraft
+```
+
+### GitHub Copilot（CLI 和 VS Code）
+
+```
+copilot plugin marketplace add HarrytheCake/skills-minecraft
+copilot plugin install mc-modding@skills-minecraft
+```
+
+在 VS Code 里：运行 **Chat: Install Plugin From Source**，填入 `https://github.com/HarrytheCake/skills-minecraft`。
+
+### Gemini CLI（重新运行即可更新）
+
+```
+gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/dev
+gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/art
+gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/beta   # 可选
+```
+
+### DeepSeek Harness（dsh）
+
+dsh 会读取项目里的 `.agents/skills/` 和用户目录下的 `~/.agents/skills/`，`npx skills` 正好装到这两个位置：
+
+```
+npx skills@latest add HarrytheCake/skills-minecraft -a universal       # 当前项目：.agents/skills/
+npx skills@latest add HarrytheCake/skills-minecraft -a codex -g        # 所有项目：~/.agents/skills/
+```
+
+### 其他智能体（Cursor、OpenCode、Windsurf、Amp、Cline、Goose 等）
+
+```
+npx skills@latest add HarrytheCake/skills-minecraft -a <智能体>   # 不写 -a 会让你选；加 -g 对所有项目生效
+npx skills@latest update                                          # 以后更新用
+```
+
+### 不支持技能的智能体
+
+在项目的智能体说明文件里指向需要的技能，例如在 `AGENTS.md` 里写：“移植模组前，先读 `https://github.com/HarrytheCake/skills-minecraft/blob/main/skills/dev/mc-porting/SKILL.md`。”也可以直接把 `SKILL.md` 的内容贴进对话。
+
+## 技能列表
+
+任务对得上时，智能体会自己调用技能；你也可以按名字直接调用（支持的智能体里用 `/<技能名>`）。
+
+### dev（开发）
+
+| 技能 | 什么时候用 |
+|---|---|
+| [`mc-intake`](skills/dev/mc-intake/SKILL.md) | 智能体第一次接触某个 Minecraft 项目，或者请求里没说版本和加载器 |
+| [`mc-porting`](skills/dev/mc-porting/SKILL.md) | 把模组移植到别的 Minecraft 版本或加载器，或者代码换了版本就出错 |
+| [`mc-dev-client-test`](skills/dev/mc-dev-client-test/SKILL.md) | 在运行中的开发客户端里检查模组：冒烟测试、自测模式、截图 |
+| [`mc-crash-diagnosis`](skills/dev/mc-crash-diagnosis/SKILL.md) | 游戏崩溃、Mixin 注入失败、模组加载不了，或者模组之间冲突 |
+| [`mc-instance`](skills/dev/mc-instance/SKILL.md) | 查看或修改 Prism Launcher 实例：模组、配置、日志 |
+| [`mc-licence-check`](skills/dev/mc-licence-check/SKILL.md) | 要发布、打包、移植或借用别人的模组、代码、美术素材或文本 |
+| [`mc-library-choice`](skills/dev/mc-library-choice/SKILL.md) | 按项目规模为模组或整合包挑选前置库和 API：只用加载器自带的 API，还是用配置、界面、物品/流体/能量传输、多方块、渲染等库，做 Create/AE2/格雷科技附属，或用 KubeJS/ProbeJS/packwiz；附按需求分类的库目录和实时查询脚本 |
+
+### art（美术）
+
+| 技能 | 什么时候用 |
+|---|---|
+| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 制作或评审原版风格的模型和像素贴图 |
+
+### beta（测试中）
+
+通用的游戏开发技能：对模组有用，但不是专为 Minecraft 写的。能用，不过以后可能会改、会加入 Minecraft 专属内容，或者移到别的分类。
+
+| 技能 | 什么时候用 |
+|---|---|
+| [`game-balancing`](skills/beta/game-balancing/SKILL.md) | 平衡数值、难度、经济系统、掉落率或对局，附带 Python 工具包（胜率、Elo、蒙特卡洛模拟、漏洞策略搜索、玩家测试） |
+
+## 参与贡献
+
+请先读 [`AGENTS.md`](AGENTS.md)（技能怎么写）和 [`SCOPE.md`](SCOPE.md)（什么内容可以收录），这两份文件是英文的。`python scripts/check_skills.py` 会检查格式，每次推送 CI 都会运行它。后续计划见 [`docs/PLAN.md`](docs/PLAN.md)。
+
+## 许可证和致谢
+
+Apache-2.0（见 [`LICENSE`](LICENSE)）。外部素材的致谢写在 [`NOTICE`](NOTICE) 里，其中包括美术技能所依据的 Blockbench Wiki《Minecraft Style Guide》（作者 MasterianoX，参考了 B 站用户“爱喝咖啡的当麻”的中文翻译）。Minecraft 是 Mojang Synergies AB 的商标；本项目与 Mojang 和 Microsoft 没有关联。
