@@ -16,6 +16,12 @@ Credits for material used:
   Modrinth API, CurseForge project pages, the libraries' GitHub repos and Maven repositories, NeoForge's docs and the
   "Transfer Rework" news post, the Create wiki (addon setup), and community lists (Siphalor/awesome-fabric). Facts only;
   no text was copied. Library and mod names belong to their authors.
+- skills/art/minecraft-style-art/scripts/check_texture.py: the idea of an automatic texture checker came from
+  PrYuan05/minecraft-texture-crafter (MIT) and JasonQ1123/mc-pixel-art-skills (MIT); no code was copied. Its thresholds
+  were measured on Minecraft's own textures, which are not included.
+- skills/dev/mc-resource-pack, mc-datapack, skills/beta/mc-gui-design: layouts, formats and measurements were read from
+  Minecraft's client jars (version.json, file listings, image sizes, .mcmeta files, bytecode constants); no Mojang file
+  is included.
 - Repository layout and plugin packaging follow mattpocock/skills (MIT, https://github.com/mattpocock/skills).
 - The idea of a batched intake step and of version "bands" came from sikadi233-hub/minecraft-dev
   (Apache-2.0) and sikadi233-hub/mc-dev (MIT). No text or code was copied from either.

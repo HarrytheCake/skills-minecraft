@@ -164,6 +164,8 @@ def cmd_github(repos):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")  # project titles with emoji on a Windows console
     if len(sys.argv) < 3 or sys.argv[1] not in ("modrinth", "matrix", "maven", "github"):
         print(__doc__)
         sys.exit(2)

@@ -15,12 +15,14 @@ A new skill or a change goes in when it clears all three:
 - Fabric, NeoForge, Forge (1.20.1 and newer first; older lines only when a project needs them).
 - Client and server mods, modpacks (Prism Launcher, packwiz, `.mrpack`), mod testing and crash diagnosis.
 - Vanilla-style art: models, textures, later sounds.
+- Resource packs and datapacks, standalone or as a mod's `assets/` and `data/`.
+- Mod screens, menus and HUDs.
 - Licences and permissions around mods, modpacks and content.
 - Any agent that reads Agent Skills (Claude Code, Codex, Copilot, Gemini CLI, DeepSeek Harness, the `npx skills` family). A skill that needs one agent's own features goes in that agent's project files instead.
 
 ## Beta
 
-General game-development skills (balancing, design, playtesting) are welcome in `skills/beta/` when they help mod work, even though they aren't Minecraft-specific. They clear the same bar, and graduate to a topic bucket once they carry Minecraft-specific guidance that was used in a real mod.
+`skills/beta/` holds two kinds: general game-development skills (balancing, design, playtesting) that help mod work although they aren't Minecraft-specific, and Minecraft skills drafted before a real session used them (`mc-gui-design`). Both clear the same bar otherwise. A general skill graduates once it carries Minecraft-specific guidance used in a real mod; a draft graduates once real sessions used it and its fixes are in.
 
 ## Out of scope (for now)
 

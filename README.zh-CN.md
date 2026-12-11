@@ -78,19 +78,22 @@ npx skills@latest update                                          # 以后更新
 | [`mc-instance`](skills/dev/mc-instance/SKILL.md) | 查看或修改 Prism Launcher 实例：模组、配置、日志 |
 | [`mc-licence-check`](skills/dev/mc-licence-check/SKILL.md) | 要发布、打包、移植或借用别人的模组、代码、美术素材或文本 |
 | [`mc-library-choice`](skills/dev/mc-library-choice/SKILL.md) | 按项目规模为模组或整合包挑选前置库和 API：只用加载器自带的 API，还是用配置、界面、物品/流体/能量传输、多方块、渲染等库，做 Create/AE2/格雷科技附属，或用 KubeJS/ProbeJS/packwiz；附按需求分类的库目录和实时查询脚本 |
+| [`mc-resource-pack`](skills/dev/mc-resource-pack/SKILL.md) | 制作、移植或修复资源包或模组的 `assets/`：包格式、模型、物品模型定义、GUI 精灵图、声音、语言文件；贴图显示紫黑格或模型丢失；附带可检查资源包、zip 和模组 jar 的检查脚本 |
+| [`mc-datapack`](skills/dev/mc-datapack/SKILL.md) | 制作、移植或修复数据包或模组的 `data/`：函数、标签、配方、战利品表、世界生成、1.21 的文件夹改名；使用同一个检查脚本 |
 
 ### art（美术）
 
 | 技能 | 什么时候用 |
 |---|---|
-| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 制作或评审原版风格的模型和像素贴图 |
+| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 制作或评审原版风格的模型和像素贴图，附带贴图检查脚本（尺寸、动画、调色板、噪点、光照方向；生成放大预览和 3×3 平铺墙） |
 
 ### beta（测试中）
 
-通用的游戏开发技能：对模组有用，但不是专为 Minecraft 写的。能用，不过以后可能会改、会加入 Minecraft 专属内容，或者移到别的分类。
+初稿，以及不是专为 Minecraft 写的通用游戏开发技能。能用，不过以后可能会改、会加入 Minecraft 专属内容，或者移到别的分类。
 
 | 技能 | 什么时候用 |
 |---|---|
+| [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | 设计或评审模组的界面、菜单和 HUD：按缩放后的网格布局、原版面板和精灵图尺寸、适应各种语言长度的文字、在每档界面尺寸下检查 |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | 平衡数值、难度、经济系统、掉落率或对局，附带 Python 工具包（胜率、Elo、蒙特卡洛模拟、漏洞策略搜索、玩家测试） |
 
 ## 参与贡献

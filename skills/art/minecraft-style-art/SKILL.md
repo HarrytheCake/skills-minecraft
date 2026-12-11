@@ -111,7 +111,22 @@ Rules for making models and textures that fit the vanilla Minecraft look. Source
 
 ---
 
-## 4. Review checklist
+## 4. Automatic check
+
+Before the review checklist, run [`scripts/check_texture.py`](scripts/check_texture.py) on the PNG or its folder:
+
+```
+python scripts/check_texture.py <file.png | folder> --preview <out folder>    # --kind item|block|entity|gui if the path doesn't say
+```
+
+- **ERR** lines break in game (wrong size, an animation strip without its `.png.mcmeta`, unreadable file): fix them.
+- **WARN** lines mean the texture is outside what 95% of vanilla 1.21.1 textures of that kind do: semi-transparent pixels, too many or near-duplicate colours, noise, light not from the top-left. Look at each one. Some are right on purpose (glass is translucent).
+- **INFO** shows the palette from dark to light, to check the ramps.
+- Open the previews: `<name>.x8.png` (scaled up) and, for blocks, `<name>.3x3.png` (the 3×3 wall).
+
+The script can't see banding, pillow shading or form. That's what the checklist below is for. Done = no ERR, every WARN fixed or explained, and the checklist gone through.
+
+## 5. Review checklist
 
 Use this when critiquing or finishing a model or texture:
 

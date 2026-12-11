@@ -10,6 +10,7 @@ Checks per skill folder (any folder under skills/ that holds a SKILL.md):
   - only known frontmatter keys (the standard's plus the invocation keys Claude Code and DSH read)
   - names unique across buckets (agents that install skills flat would clash otherwise)
   - links to files inside the skill folder point at files that exist
+  - scripts with the same file name in several skills are identical copies
 And for the repo:
   - .claude-plugin/plugin.json lists exactly the skill folders, its version matches marketplace.json
   - the README and every translation (README.<lang>.md) link every skill
@@ -91,6 +92,17 @@ for skill_md in skill_files:
             err(skill_md, f"link to missing file {target}")
         elif not (folder / target).resolve().is_relative_to(folder.resolve()):
             err(skill_md, f"link {target} leaves the skill folder (installers copy one folder at a time)")
+
+# a script that two skills both need is copied into each (installers copy one folder at a time):
+# same file name under scripts/ in two skills = the copies must be identical
+copies = {}
+for f in sorted((ROOT / "skills").glob("*/*/scripts/*")):
+    if f.is_file() and f.suffix != ".pyc":
+        copies.setdefault(f.name, []).append(f)
+for name, files in copies.items():
+    if len(files) > 1 and len({f.read_bytes().replace(b"\r\n", b"\n") for f in files}) > 1:
+        err(files[0], f"differs from {', '.join(x.relative_to(ROOT).as_posix() for x in files[1:])}: "
+                      "shared scripts are edited in one place and copied to the others")
 
 plugin_path = ROOT / ".claude-plugin" / "plugin.json"
 market_path = ROOT / ".claude-plugin" / "marketplace.json"

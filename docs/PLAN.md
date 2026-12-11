@@ -34,6 +34,12 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - Research pass done: Modrinth library rankings per loader/version, CurseForge "API and Library" by popularity (its web filters were ignored when fetched, so per-version CurseForge lists are still open), GitHub/Maven code-only libraries, loader docs and community lists, cross-check of every row. The "Not checked yet" list in the catalogue is the backlog; add a row when a real request needs one.
 - Later: a CurseForge check in `lib_facts.py` once a CurseForge API key is available (needs the user's key; never stored in the repo).
 
+## Packs, GUI and texture checks (0.5.0, 2026-12-11)
+
+- Author: `mc-gui-design` as beta; a texture checker; resource-pack and datapack skills. Checked against existing public skills first (Jahrome907/minecraft-agent-skills covers resource packs broadly; ours adds the version boundaries read from real jars and a checker); README could point there too.
+- Facts come from the vanilla jars on this PC, not memory: Prism `libraries/com/mojang/minecraft/<v>/`, and 26.1.2's unobfuscated bytecode for code constants. Re-read them when a new version is added.
+- Next: try each on a real task (a Cake mod's screen for `mc-gui-design`; a pack port for the pack skills), then drop beta.
+
 ## Phase 2: tools inside the skills (after phase 1 has been used for a while)
 
 Only for things a skill keeps having to rebuild by hand:

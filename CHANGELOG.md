@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 (2026-12-11)
+
+- `mc-resource-pack` and `mc-datapack` (dev): steps from target version to in-game check, a layout and version-boundary file each with every boundary read from the vanilla jars 1.19.3-26.1.2, and `scripts/pack_check.py` (one script, a copy in each skill): pack.mcmeta formats against the target jar's `version.json`, JSON (strict, then lenient like the game), lowercase names, model/texture/blockstate/item-definition/sound references (atlas-generated textures included), nine-slice borders, untranslated lang keys, the 1.21 plural→singular folder rename, recipe `item`/`id`, function syntax and calls, function tags. Zero errors on the vanilla jars 1.20.1-26.1.2 checked against themselves.
+- `mc-gui-design` (beta): screens, menus and HUDs: purpose list, screen kind, scaled-grid layout, style states, building with nine-slice sprites, checks across GUI scales, languages and HUD clutter; `REFERENCE.md` with vanilla measurements read from the jars and 26.1.2 bytecode.
+- `minecraft-style-art`: `scripts/check_texture.py` (standard library PNG reader): size and animation strips, semi-transparency, palette size, near-duplicate colours, noise, light direction, palette listing, x8 and 3x3 tiling previews. Warning thresholds set so 95% of vanilla 1.21.1 textures of each kind pass.
+- `check_skills.py`: scripts with the same name in several skills must be identical copies.
+- The beta bucket also holds Minecraft skills drafted before real use.
+
 ## 0.4.1 (2026-12-11)
 
 - Simplified Chinese README (`README.zh-CN.md`), linked from the English one; `check_skills.py` checks that every README translation lists every skill.
