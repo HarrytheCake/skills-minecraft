@@ -1,6 +1,6 @@
 ---
 name: "minecraft-style-art"
-description: "Use when creating, critiquing or fixing Minecraft-style (vanilla-look) models and pixel textures: items, blocks, entities, Blockbench models and UVs."
+description: "Use when creating, critiquing or fixing Minecraft-style models and pixel textures (items, blocks, entities, Blockbench models and UVs), in the vanilla look or in a mod's look: GregTech, Mekanism, AE2, Create, generic tech or magic, including multiblock design."
 ---
 
 # Minecraft Style Art Guide
@@ -8,6 +8,19 @@ description: "Use when creating, critiquing or fixing Minecraft-style (vanilla-l
 Rules for making models and textures that fit the vanilla Minecraft look. Source: the Blockbench Wiki "Minecraft Style Guide" by MasterianoX (translated on Bilibili by 爱喝咖啡的当麻).
 
 **Scope:** These rules are for vanilla-style Minecraft art. They don't automatically apply to non-Minecraft art or to deliberately stylized packs. If the user wants a different style, say which rules you are setting aside.
+
+**Mod styles:** when the new art must sit next to a mod with its own look, read that style's file too. It lists which vanilla rules it overrides and keeps the rest. Each was measured from the mods' own textures and multiblock definitions and reviewed; its "Not measured yet" list is what to ask the user about (in-game screenshots) rather than guess.
+
+| Look | File | For |
+|---|---|---|
+| GregTech | [`styles/gregtech.md`](styles/gregtech.md) | GregTech CEu machines, casings, overlays, material items, GT-style multiblocks |
+| Mekanism | [`styles/mekanism.md`](styles/mekanism.md) | Mekanism machines, factories, tiers, transmitters, modules |
+| AE2 | [`styles/ae2.md`](styles/ae2.md) | Applied Energistics 2 blocks, storage cells, cards, crafting CPU, pylons |
+| Create | [`styles/create.md`](styles/create.md) | Create machinery, building palettes, copper, belts, connected blocks |
+| Generic tech | [`styles/tech.md`](styles/tech.md) | Machines and components that fit Thermal, Immersive Engineering, Industrial Foregoing, Powah, PneumaticCraft, Ender IO |
+| Generic magic | [`styles/magic.md`](styles/magic.md) | Altars, rituals, spell items that fit Botania, Ars Nouveau, Blood Magic, Nature's Aura, Eidolon, Forbidden Arcanus, Iron's Spells |
+
+No file for the look you need (Thaumcraft, a realistic or modern pack, another mod)? Measure it the same way with the `mc-inspect` skill (its style steps), and say which vanilla rules you set aside. The automatic check below compares with vanilla, so its WARN lines about colours, noise or light are expected in a mod style when the style file says so.
 
 **Terms:** "Texture" here means what many Minecraft players call a "material" (材质). One Blockbench unit = one model pixel.
 

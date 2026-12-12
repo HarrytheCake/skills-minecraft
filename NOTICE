@@ -34,6 +34,13 @@ Credits for material used:
   wiki.fabricmc.net, docs.neoforged.net, docs.minecraftforge.net, spark docs); no text was copied. Version boundaries
   and conventions were read from published loader, Fabric API and mod jars and Minecraft's client jars; no code or
   file from them is included. mixin-cheatsheet (2xsaiko) and the Minecraft Development IntelliJ plugin are linked.
+- skills/art/minecraft-style-art/styles: descriptions of the look of GregTech CEu, Mekanism (and Mekanism
+  Generators), Applied Energistics 2, Create, Thermal Series, Immersive Engineering, Industrial Foregoing, Powah,
+  PneumaticCraft: Repressurized, Ender IO, Botania, Ars Nouveau, Blood Magic, Nature's Aura, Eidolon: Repraised,
+  Forbidden & Arcanus and Iron's Spells 'n Spellbooks, from numbers measured on their published Minecraft 1.20.1 jars
+  and on Minecraft's own textures (mc-inspect's inspect_textures.py and inspect_multiblock.py). Drafted by an outside
+  AI agent from those numbers and contact sheets, then reviewed. No texture, model or text from any mod is included;
+  mod names belong to their authors.
 - Repository layout and plugin packaging follow mattpocock/skills (MIT, https://github.com/mattpocock/skills).
 - The idea of a batched intake step and of version "bands" came from sikadi233-hub/minecraft-dev
   (Apache-2.0) and sikadi233-hub/mc-dev (MIT). No text or code was copied from either.

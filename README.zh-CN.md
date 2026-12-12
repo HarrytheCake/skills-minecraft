@@ -100,7 +100,7 @@ npx skills@latest update                                          # 以后更新
 
 | 技能 | 什么时候用 |
 |---|---|
-| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 制作或评审原版风格的模型和像素贴图，附带贴图检查脚本（尺寸、动画、调色板、噪点、光照方向；生成放大预览和 3×3 平铺墙） |
+| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 制作或评审原版风格的模型和像素贴图，附带贴图检查脚本（尺寸、动画、调色板、噪点、光照方向；生成放大预览和 3×3 平铺墙）；另有格雷科技、通用机械、应用能源 2、机械动力、通用科技和通用魔法的风格文件，均从模组本身测量得出，含多方块结构 |
 
 ### beta（测试中）
 

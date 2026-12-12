@@ -136,7 +136,28 @@ def make_pack(root):
     return root
 
 
+def adam7_png(rows):
+    """Encode RGBA rows as an interlaced (Adam7) PNG, filter 0 on every line."""
+    import zlib
+    h, w = len(rows), len(rows[0])
+    raw = b""
+    for x0, y0, dx, dy in ((0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4), (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2)):
+        for y in range(y0, h, dy):
+            line = [rows[y][x] for x in range(x0, w, dx)]
+            if line:
+                raw += b"\x00" + bytes(v for p in line for v in p)
+
+    def chunk(kind, body):
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body) & 0xFFFFFFFF)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 1))
+            + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+
 class PngNbtTest(unittest.TestCase):
+    def test_interlaced(self):
+        rows = [[(x * 16, y * 16, (x + y) * 8, 255 if (x + y) % 3 else 0) for x in range(13)] for y in range(11)]
+        self.assertEqual(png.read_png(adam7_png(rows)), (13, 11, rows))
+
     def test_png_round_trip(self):
         rows = outlined_item()
         w, h, back = png.read_png(png_bytes(rows))

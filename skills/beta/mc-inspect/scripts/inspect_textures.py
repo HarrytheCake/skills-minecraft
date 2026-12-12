@@ -3,13 +3,16 @@ sizes, per folder (block/casings, block/machines, item, …). Numbers for descri
 sheets to look at. Read-only, standard library only (Python 3.9+).
 
     python scripts/inspect_textures.py <instance or game folder> --mod gtceu[,ae2] [--out mc-inspect-out]
-                                       [--kinds block,item] [--sheet 64]
+                                       [--kinds block,item] [--sheet 64] [--jars-only]
     python scripts/inspect_textures.py list <instance or game folder>      # namespaces with texture counts
 
 Writes <out>/textures/<ns>.json (every texture's numbers + per-folder summary), <out>/textures/<ns>.md (the
 summary to read) and <out>/textures/sheets/<ns>/<folder>.png (up to --sheet textures per folder, scaled up on a
-grey checkerboard; the .md lists which cell is which file). Sources: enabled mod jars (and jars nested in them),
-then kubejs/assets/ (the pack's own textures, which replace a jar's at the same path).
+grey checkerboard; the .md lists which cell is which file). Sources: the vanilla client jar (Prism layout, so
+`--mod minecraft` gives the vanilla baseline to compare with), enabled mod jars (and jars nested in them),
+then kubejs/assets/ (the pack's own textures, which replace a jar's at the same path and add new ones; leave them
+out with --jars-only to describe the mod's own look rather than the pack's; with it, `minecraft` is the vanilla
+jar alone, without mods' replacements).
 
 Per folder also the words most file names share (overlay, front, active, emissive, …). Measured per texture
 (first animation frame): size, frames, share of clear and semi-clear pixels, colour count,
@@ -31,7 +34,7 @@ import zlib
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import png  # noqa: E402  (same folder)
-from inspect_pack import game_dir  # noqa: E402
+from inspect_pack import game_dir, vanilla_jar, versions  # noqa: E402
 
 TEX = re.compile(r"^assets/([a-z0-9_.\-]+)/textures/(.+)\.png$")
 HUES = ["red", "orange", "yellow", "lime", "green", "teal", "cyan", "azure", "blue", "violet", "magenta", "pink"]
@@ -57,12 +60,16 @@ def jar_textures(data_or_path, source, want, out, depth=0):
                     jar_textures(z.read(n), f"{source}!{n.rsplit('/', 1)[-1]}", want, out, depth + 1)
 
 
-def find_textures(gd, want):
+def find_textures(gd, want, jars_only=False, instance=None):
     out = {}  # (ns, path) -> (source, png bytes, mcmeta bytes)
+    vj = vanilla_jar(instance, versions(instance)["minecraft"]) if instance else None
+    if vj:
+        jar_textures(vj, f"vanilla {vj.name}", want, out)
+    mod_want = (lambda ns, p: ns != "minecraft" and want(ns, p)) if jars_only and vj else want  # pure vanilla baseline
     for j in sorted((gd / "mods").glob("*.jar")):
-        jar_textures(j, f"mods/{j.name}", want, out)
+        jar_textures(j, f"mods/{j.name}", mod_want, out)
     root = gd / "kubejs" / "assets"
-    for f in sorted(root.rglob("*.png")) if root.is_dir() else []:
+    for f in sorted(root.rglob("*.png")) if root.is_dir() and not jars_only else []:
         m = TEX.match("assets/" + f.relative_to(root).as_posix())
         if m and want(m.group(1), m.group(2)):
             meta = f.with_name(f.name + ".mcmeta")
@@ -198,11 +205,13 @@ def summarise(entries, palettes):
             "semi_transparent": round(sum(1 for x in m if x["semi"] > 0) / max(1, len(m)), 2),
             "colours_median": median([x["colours"] for x in m]),
             "value_mean_median": median([x["v_mean"] for x in m]),
-            "value_range_median": median([x["v_max"] - x["v_min"] for x in m]),
+            "value_range_median": median([round(x["v_max"] - x["v_min"], 1) for x in m]),
             "saturation_median": median([x["s_mean"] for x in m]),
             "hues": {k: round(v, 2) for k, v in sorted(hues.items(), key=lambda kv: -kv[1]) if v >= 0.03},
             "edge_median": median([x.get("edge") for x in m]), "dark_outline_share": share("edge", lambda v: v <= -10),
+            "edge_n": sum(1 for x in m if "edge" in x),
             "ring_median": median([x.get("ring") for x in m]), "framed_share": share("ring", lambda v: v <= -8),
+            "ring_n": sum(1 for x in m if "ring" in x),
             "light_median": median([x.get("light") for x in m]), "lone_median": median([x.get("lone") for x in m]),
             "ramp_median": median([x.get("ramp") for x in m]),
             "name_words": {k: v for k, v in sorted(words.items(), key=lambda kv: -kv[1])[:12] if v > 1},
@@ -243,8 +252,9 @@ def report_md(ns, summary, total, sheets, mods_hint):
               f"saturation {s['saturation_median']}, ramp {s['ramp_median']}, noise (lone) {s['lone_median']}",
               "- Words in file names: " + (", ".join(f"{k} {v}" for k, v in s["name_words"].items()) or "-"),
               f"- Hues: {', '.join(f'{k} {v:.0%}' for k, v in s['hues'].items()) or '-'}",
-              f"- Outline: edge {s['edge_median']} (dark-outline share {s['dark_outline_share']}); "
-              f"frame: ring {s['ring_median']} (framed share {s['framed_share']}); light {s['light_median']}",
+              f"- Outline: edge {s['edge_median']} (dark-outline share {s['dark_outline_share']} of {s['edge_n']} cut-out "
+              f"textures); frame: ring {s['ring_median']} (framed share {s['framed_share']} of {s['ring_n']} solid "
+              f"textures); light {s['light_median']}",
               "- Palette (4-bit, by pixels): " + " ".join(f"{p['colour']} {p['share']:.0%}" for p in s["palette"][:12])]
         if g in sheets:
             p, names = sheets[g]
@@ -270,12 +280,12 @@ def main(argv):
         return
     if "--mod" not in argv:
         sys.exit("--mod <namespace>[,<namespace>] is required (see `list`).\n" + __doc__)
-    gd, _ = game_dir(argv[0])
+    gd, instance = game_dir(argv[0])
     mods = argv[argv.index("--mod") + 1].split(",")
     kinds = argv[argv.index("--kinds") + 1].split(",") if "--kinds" in argv else ["block", "item"]
     per_sheet = int(argv[argv.index("--sheet") + 1]) if "--sheet" in argv else 64
     out = pathlib.Path(argv[argv.index("--out") + 1]) if "--out" in argv else pathlib.Path("mc-inspect-out")
-    found = find_textures(gd, lambda ns, p: ns in mods and p.split("/")[0] in kinds)
+    found = find_textures(gd, lambda ns, p: ns in mods and p.split("/")[0] in kinds, "--jars-only" in argv, instance)
     for ns in mods:
         entries, palettes, decoded, bad = [], {}, {}, []
         for (n, path), (source, data, meta) in sorted(found.items()):

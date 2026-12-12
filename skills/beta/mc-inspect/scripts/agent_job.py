@@ -36,8 +36,8 @@ ABS_PATH = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\s`'\")\]]*|(?<![\w.])/(
 EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 UUID = re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b")
 PROMPT = ("Read brief.md in the current folder and the files under inputs/ that it lists (look at the .png sheets "
-          "too). Then reply with the report exactly in the format brief.md gives, and nothing else. Do not create, "
-          "change or delete any file.")
+          "too). Then reply with the report exactly in the format brief.md gives, and nothing else. Only read files: "
+          "do not run shell commands, and do not create, change or delete any file.")
 
 BRIEF = """# Job: {name}
 
@@ -195,6 +195,12 @@ def run(job, timeout):
     (job / "raw.json").write_text(p.stdout, encoding="utf-8")
     text = answer_text(p.stdout)
     if p.returncode != 0 or not text:
+        try:
+            denied = [a.get("display_name") or a.get("action") for a in json.loads(p.stdout).get("denied_actions", [])]
+        except (ValueError, AttributeError):
+            denied = []
+        if denied:  # read-only mode held; the agent tried a tool it may not use: running again usually works
+            print(f"agy tried {', '.join(denied)}, which plan mode refuses; no answer. Run again (never widen its permissions).")
         print(f"agy ended with code {p.returncode}; no answer text. raw.json kept. stderr:\n{p.stderr[-2000:]}")
         sys.exit(1)
     (job / "report.md").write_text(text.strip() + "\n", encoding="utf-8")

@@ -9,7 +9,7 @@ metadata:
 
 **Beta:** a first draft. Its rules come from vanilla's own GUI files and from real mod UI work, but it hasn't been used across many projects yet. Expect changes.
 
-Measurements and vanilla facts are in [`REFERENCE.md`](REFERENCE.md). Pick the UI library with `mc-library-choice`. Draw the textures with `minecraft-style-art`, and check their files with `mc-resource-pack`.
+Measurements and vanilla facts are in [`REFERENCE.md`](REFERENCE.md). Pick the UI library with `mc-library-choice`. Draw the textures with `minecraft-style-art`, and check their files with `mc-resource-pack`. A screen that belongs to a mod with its own look (GregTech, Mekanism, AE2, Create, a tech or magic mod) follows that look: `minecraft-style-art` has a style file per look (`styles/`), and its palette and frame rules apply to panels and slots too.
 
 ## Steps
 

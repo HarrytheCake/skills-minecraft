@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0 (2026-12-12)
+
+- `minecraft-style-art`: style files in `styles/` for GregTech (CEu), Mekanism, AE2, Create, generic tech (Thermal, Immersive Engineering, Industrial Foregoing, Powah, PneumaticCraft, Ender IO) and generic magic (Botania, Ars Nouveau, Blood Magic, Nature's Aura, Eidolon, Forbidden Arcanus, Iron's Spells). Each lists the vanilla rules it overrides: palette, outline and shading, shapes, overlays and states, icon layout, multiblock look and layout, don'ts, and what isn't measured yet. Measured on the mods' 1.20.1 jars (about 13,000 textures, vanilla as the baseline) and 270 multiblock definitions, described by an outside agent and reviewed against the numbers and contact sheets (claims resting on a handful of textures dropped; tier colours read from the jar). The description now also triggers on mod styles.
+- `check_texture.py` and `mc-inspect`'s `png.py` read interlaced PNGs (Adam7; same pixels as PIL on 76 Mekanism files). Interlacing is no longer reported as an error: mods ship such files and the game reads them.
+- `mc-inspect`: `--jars-only` (the mods' own textures, without the pack's `kubejs/assets`; `minecraft` is then pure vanilla), the vanilla jar as a source (`--mod minecraft` for the baseline), and the number of textures behind each outline and frame share. `agent_job.py run` tells the agent not to run commands and names any action plan mode refused.
+- `mc-gui-design` points at the style files for screens of mods with their own look.
+
 ## 0.10.0 (2026-12-12)
 
 - `mc-inspect` (beta) gets its style parts:

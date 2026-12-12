@@ -98,7 +98,7 @@ All skills can be picked up by the agent when the task matches; you can also cal
 
 | Skill | Use it when |
 |---|---|
-| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | Making or reviewing vanilla-style models and pixel textures, with a texture checker (size, animation, palette, noise, light direction; previews and a 3×3 tiling wall) |
+| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | Making or reviewing vanilla-style models and pixel textures, with a texture checker (size, animation, palette, noise, light direction; previews and a 3×3 tiling wall); style files for GregTech, Mekanism, AE2, Create, generic tech and magic, measured from the mods themselves, multiblocks included |
 
 ### beta
 
