@@ -66,6 +66,14 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - Quest books mix hand, in-game and script edits: `mc-quests` never overwrites them (three-way merge, plan before `--apply`, backups, refuse on conflict). Keep that guarantee in any change.
 - Packs used for testing are other people's work: findings in them stay out of reports and fixtures; only numbers are measured from them.
 
+## Art comparison (`evals/art/`, pilot 2026-12-12)
+
+- Author: show users what the skills add, mainly for GUI, block and item art: same model (Opus 5.5), same prompt, A = no skills, B = art skills without style files, C = with style files; scripts score + a blind ranking; one comparison image for the README.
+- Pilot ✅: 9 tasks × A/B/C × 3 = 81 runs, all produced a PNG; every B/C run loaded the skill, every C run on a mod task read its style file. Median style distance (lower = closer): Mekanism front 2.04/2.08/**0.84**, GT casing 0.52/0.94/0.59, GT circuit 0.59/0.71/0.59, AE2 cell 0.43/0.48/0.51, Create stone 0.82/0.69/0.67, wrench 0.99/0.94/0.88, tin ore **0.94**/1.29/1.40.
+- Found: (a) the skills make block textures noisier than vanilla ores (lone pixels at the cap in most B/C tin ores): check the block advice; (b) the GregTech GUI looks vanilla in every condition: style files have no GUI rules (GUI textures never measured); (c) B applies vanilla top-left light to GT casings, C fixes it.
+- Claude's blind ranking (2 points for first, 1 for second): A 11, B 9, C 7. C won tin ore, GT casing and the GT GUI; A won wrench, AE2 cell, Mekanism front and Create stone. On the Mekanism front, taste and the measured style disagree: C's dark front is closest by numbers but ranked last. The author's own ranking is still to come.
+- Next: the author's blind ranking → `score.py reveal` → `score.py figure` → README image; then fix (a) and (b) and rerun those tasks; then guide-derived rules (Derek Yu, Slynyrd, saint11, Lospec; techniques only, in our own words, each checked against vanilla's numbers, credited in `NOTICE`) as condition D on the same tasks, kept only if they help.
+
 ## Lite and Full (0.12.0)
 
 - Lite = `mc-modding`. Full adds `mc-creator` without replacing or duplicating development skills. Use the plugin manifests for discovery and `scripts/export_profile.py` for filtered folder installs. The add-on is optional even for release automation.

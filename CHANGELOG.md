@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `evals/art/`: an A/B/C comparison of the art skills (no skills, art skills, art skills + style files) on the same model and prompts: 9 item, block and GUI tasks, isolated `claude -p` runs, a style distance measured against the mods' real textures, checker counts, blind ranking sheets and a comparison image. Not part of any skill.
+
 ## 0.14.0 (2026-12-14, mc-modding)
 
 - `mc-readme` (beta, Lite and Full): write or audit project READMEs and mod listings, collect listed Modrinth versions from a snapshot, check local links, and refresh marked status sections without replacing handwritten text.
