@@ -1,21 +1,24 @@
 ---
 name: mc-inspect
-description: "Inspect a Minecraft modpack instance read-only: mods, item and fluid IDs with names, tags, recipes (what makes or uses an item), existing FTB Quests and their broken references. Use before writing quests, recipes or scripts for a pack, when an agent needs a pack's real item IDs, or to hand a pack's facts to a subagent."
+description: "Inspect a Minecraft modpack instance read-only: mods, item and fluid IDs with names, tags, recipes (what makes or uses an item), FTB Quests and their broken references; a mod's texture style measured (palette, outlines, overlays) and its file-defined multiblocks (size, roles, controller and port placement). Use before writing quests, recipes or scripts for a pack, before drawing textures or designing multiblocks in a mod's style, or to hand a pack's facts to a subagent or outside agent."
 metadata:
   status: beta
 ---
 
 # Inspecting a modpack
 
-**Beta:** drafted on four real packs (Forge 1.20.1 and NeoForge 1.21.1, 166–238 mods, FTB Quests 2001 and 2101, up to 1,934 quests). Reading the KubeJS export is *(unchecked)*: no export from a real pack has been read yet.
+**Beta:** the pack part was drafted on four real packs (Forge 1.20.1 and NeoForge 1.21.1, 166–238 mods, FTB Quests 2001 and 2101, up to 1,934 quests); the texture and multiblock parts on three (GregTech CEu with 107 KubeJS multiblocks, Immersive Engineering templates, Patchouli books), with one outside-agent run through the Antigravity CLI. Reading the KubeJS export is *(unchecked)*: no export from a real pack has been read yet.
 
-The inspector is **read-only**: it reads jars, data folders and quest files, and writes only its own report folder. Nothing leaves the machine.
+The inspector is **read-only**: it reads jars, data folders, scripts and quest files, and writes only its own report folder. Only `agent_job.py run` sends anything off the machine, and only the scrubbed job folder.
 
 Files:
-- [`scripts/inspect_pack.py`](scripts/inspect_pack.py): builds the report, answers queries, checks freshness. Its docstring lists every source it reads.
-- [`scripts/snbt.py`](scripts/snbt.py): reads and writes FTB Quests SNBT byte-identically (same file as in `mc-quests`).
+- [`scripts/inspect_pack.py`](scripts/inspect_pack.py): mods, items, tags, recipes, quests; queries; freshness check. Its docstring lists every source it reads.
+- [`scripts/inspect_textures.py`](scripts/inspect_textures.py): a mod's textures measured per folder, with contact sheets.
+- [`scripts/inspect_multiblock.py`](scripts/inspect_multiblock.py): multiblocks defined in files (structure templates, Patchouli pages, KubeJS GregTech-style patterns), measured and drawn layer by layer.
+- [`scripts/agent_job.py`](scripts/agent_job.py): scrubbed brief → read-only outside-agent run → checked report.
+- [`scripts/snbt.py`](scripts/snbt.py), [`scripts/png.py`](scripts/png.py), [`scripts/nbt.py`](scripts/nbt.py): readers (SNBT byte-identical, as in `mc-quests`).
 
-## Steps
+## Pack: IDs, recipes, quests
 
 1. **Find the instance folder.** A Prism/MultiMC instance holds `instance.cfg` and `minecraft/` or `.minecraft/`; a plain game folder holds `mods/`. Done = a folder the script accepts.
 2. **Report:** `python scripts/inspect_pack.py <instance> --out mc-inspect-out` (add `--lang en_us,zh_cn` for names in more languages). In a git repo, add `mc-inspect-out/` to `.gitignore`. Done = `pack-report.md` printed, its Sources line naming the vanilla jar and the mod jars.
@@ -27,6 +30,18 @@ Files:
    Done = every ID the work writes (quest task, recipe, script) was found by `item` or `search`.
 5. **Before reusing an old report:** `check mc-inspect-out <instance>` prints FRESH or STALE (the mod list changed). STALE → rerun step 2.
 
+## Style: textures and multiblocks
+
+For drawing textures or designing multiblocks that fit a mod (GregTech, Mekanism, AE2, Create, …). Scripts measure; a second agent may describe; the main agent reviews before anything is used.
+
+1. **Pick the namespaces:** `python scripts/inspect_textures.py list <instance>` lists namespaces with texture counts. Done = the namespaces whose look the task follows.
+2. **Measure textures:** `python scripts/inspect_textures.py <instance> --mod <ns>[,<ns>] --out mc-inspect-out` (`--kinds block,item` by default; add `gui` or `entity` when the task needs them). Done = `textures/<ns>.md` per namespace. Read it, then open the sheets of the folders the task touches: the numbers say what is typical, the sheets show it.
+3. **Measure multiblocks:** `python scripts/inspect_multiblock.py <instance> --out mc-inspect-out`. Done = `multiblocks/summary.md`. Multiblocks a mod builds in Java (GregTech CEu's own, Mekanism's) aren't in files: the summary lists what it couldn't read; for those, ask the user for in-game screenshots (JEI/EMI multiblock previews) instead of guessing. KubeJS-defined machines show as `kubejs/<registry>`: the pack's own designs, a sample of the style, not the mod's.
+4. **Describe (optional, outside agent).** For a written style description, build a job:
+   `python scripts/agent_job.py brief mc-inspect-out --name <job> --pack <instance> --about "<what to describe>" --input mc-inspect-out/textures/<ns>.md --input <sheet.png> … --input mc-inspect-out/multiblocks/summary.md`
+   It refuses on any path, e-mail, UUID or account name left in the inputs: fix the source or leave the file out, never edit the check. Read `brief.md`, then `python scripts/agent_job.py run mc-inspect-out/jobs/<job>` (Antigravity CLI `agy`, read-only plan mode, several minutes; ask the user before the first run in a project, since it sends the job folder to their outside agent). Without `agy`, the script prints the manual route for any other agent. Done = `check` prints PASS.
+5. **Review before use.** The main agent checks each rule of `report.md` against the numbers and sheets it cites, drops what they don't show, and keeps the Open questions for the user. Done = every kept rule traced to its source. Only then does it feed art work (`minecraft-style-art`) or a multiblock design.
+
 ## Reading the findings
 
 - **Items of mods not in the pack:** quests (or scripts) name items of a mod that isn't installed. Those tasks can't complete; report them to the user with the mod names.
@@ -35,7 +50,9 @@ Files:
 - **Files with `//` comments:** hand-written SNBT; any tool that rewrites the file drops the comments.
 - **`conditional` recipes** load only when their condition holds (a mod present, a config on); check the condition before relying on one.
 - Recipe inputs and outputs are found by walking the recipe JSON, so recipe types with unusual shapes can show empty `in`/`out`. Confirm such a recipe with the user or in game (JEI/EMI) before writing a quest around it.
+- **Texture numbers** are medians per folder: a folder that mixes kinds (overlays and full faces) shows in its `with clear pixels` share; read the sheet before trusting one median. `ring` applies to solid textures, `edge` to ones with clear pixels.
+- **Multiblock roles** come from words in block IDs; `other` means the mod names its parts differently: read the legend in `multiblocks/<mod>.md`.
 
 ## Handing it to a subagent
 
-The inspection fits a subagent well: its output is files, so the main agent's context stays small. Brief it with: the instance path, the out folder, steps 2–4 above, the questions to answer, and the reply format: the `pack-report.md` path, each answer with the query that produced it, and every Notes line verbatim. The subagent asks the user nothing; a needed `/kubejs export` comes back as a note for the main agent to raise.
+The inspection fits a subagent well: its output is files, so the main agent's context stays small. Brief it with: the instance path, the out folder, the steps above that the task needs, the questions to answer, and the reply format: the report paths, each answer with the query or file that produced it, and every Notes line verbatim. The subagent asks the user nothing and runs no `agent_job.py run`; a needed `/kubejs export` or outside-agent run comes back as a note for the main agent to raise.

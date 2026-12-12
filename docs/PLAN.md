@@ -58,6 +58,14 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - Four as dev (drafted from the author's mods' real mixins, benchmarks, lang files and integrations); `mc-gametest` and `mc-datagen` as beta (no real project uses them yet).
 - Followed by a whole-repo review for project-specific wording and private data.
 
+## Inspector, quests and style files (0.9.0–0.10.0, 2026-12-12)
+
+- Author: questing, the inspector and mod-specific art styles, all as beta; each graduates after a real session in a GregTech or Mekanism pack has used it.
+- Build order: (1) ✅ `mc-inspect` pack part + `mc-quests` (0.9.0) → (2) ✅ `mc-inspect` texture and multiblock parts + outside-agent jobs (0.10.0) → (3) ⬜ style files `minecraft-style-art/styles/<style>.md` (GregTech, Mekanism, AE2, Create, generic tech, magic first; realistic, modern, Thaumcraft on request), each overriding the vanilla rules: palette, outline and shading, shape language, overlays, icon layout, multiblock look and layout, don'ts → (4) ⬜ `mc-gui-design` points at the style files. Writing multiblock structure definitions is a separate later skill (code or KubeJS, not art).
+- Scripts measure, an outside agent describes (Antigravity CLI, read-only, scrubbed brief, no model in the skill), the main agent reviews. No copied textures; sources credited in `NOTICE`.
+- Quest books mix hand, in-game and script edits: `mc-quests` never overwrites them (three-way merge, plan before `--apply`, backups, refuse on conflict). Keep that guarantee in any change.
+- Packs used for testing are other people's work: findings in them stay out of reports and fixtures; only numbers are measured from them.
+
 ## Phase 2: tools inside the skills (after phase 1 has been used for a while)
 
 Only for things a skill keeps having to rebuild by hand:

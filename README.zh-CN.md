@@ -114,7 +114,7 @@ npx skills@latest update                                          # 以后更新
 | [`mc-datagen`](skills/beta/mc-datagen/SKILL.md) | 用代码生成模型、战利品表、配方、标签和语言文件，并让生成结果和代码保持一致 |
 | [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | 自动构建和发布模组：GitHub Actions、每个版本一次的 GitHub Release、发布到 Modrinth/CurseForge、密钥管理；附工作流模板和发布配置检查脚本 |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | 用 packwiz 自动发布整合包：更新渠道、导出 `.mrpack`、GitHub Release、上传 Modrinth（含可测试令牌的空跑），发布后核对结果 |
-| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | 动手前先摸清整合包：模组、真实的物品和流体 ID 及名称、标签、配方（某物品由什么合成、又用在哪里）、现有 FTB 任务及其失效引用；只读，可查询，可检查报告是否过期 |
+| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | 动手前先摸清整合包：模组、真实的物品和流体 ID 及名称、标签、配方（某物品由什么合成、又用在哪里）、现有 FTB 任务及其失效引用；测量某个模组的贴图风格和以文件定义的多方块结构，并可脱敏后交给外部代理描述；只读，可查询，可检查报告是否过期 |
 | [`mc-quests`](skills/beta/mc-quests/SKILL.md) | 通过 JSON 工作副本编写或修改 FTB 任务书（1.20.1 和 1.21.1 两条版本线）：三方合并，绝不覆盖手动或游戏内的修改；新任务自动排版（学习本章节或其他整合包的布局）；检查失效依赖和未知物品 |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | 平衡数值、难度、经济系统、掉落率或对局，附带 Python 工具包（胜率、Elo、蒙特卡洛模拟、漏洞策略搜索、玩家测试） |
 

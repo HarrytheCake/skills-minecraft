@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0 (2026-12-12)
+
+- `mc-inspect` (beta) gets its style parts:
+  - `inspect_textures.py`: a mod's textures measured per folder (palette, hue mix, value range, colour count, dark outlines, framed panels, light direction, noise, shading ramp, sizes, animation, words shared by file names) with contact sheets on a checkerboard; `list` shows namespaces. GregTech CEu (3,452 textures) and AE2 measured in about 30 s.
+  - `inspect_multiblock.py`: multiblocks defined in files (structure templates such as Immersive Engineering's, inline Patchouli pages, KubeJS GregTech-style `.aisle()` patterns and `'row|row'` arrays) measured: size, fill, hollowness, roles (casing, casing+port, glass, frame, coil, port, controller, Patchouli centre), controller and port placement, symmetry; drawn layer by layer. Code-defined ones (`multiblock_id`, GregTech CEu's own, Mekanism) listed as not readable. Read 108 structures in one pack and 161 in another.
+  - `agent_job.py`: brief for an outside agent with scrubbing (own paths made relative; refuses absolute paths, e-mails, UUIDs, the account name and files like `options.txt`), a read-only run through the Antigravity CLI (`agy -p … --mode plan --output-format json`, no model hard-coded), the manual route for any other agent, and `check` (all sections, every rule sourced). First real run: a GregTech style description that passed `check` and cited sheet cells.
+  - `png.py` (the reader from `check_texture.py`, taking bytes) and `nbt.py` (binary NBT, structure templates).
+- `tests/test_inspect_style.py`: made-up textures, templates, Patchouli pages and scripts.
+
 ## 0.9.0 (2026-12-12)
 
 - `mc-inspect` (beta): read-only pack report: mods (nested jars too), item and fluid IDs with names, tags, recipes, existing FTB Quests. Sources: the vanilla client jar, mod jars, KubeJS data folders and startup-script registries, datapack folders, and the `/kubejs export` output (runtime items and recipes; layout read loosely, unchecked). `query` (what makes or uses an item, tag contents, search) and `check` (FRESH/STALE against the mod list). Run on four real packs (166–238 mods, 15–20k recipes, 14–21 s); it found quests naming items of uninstalled mods and dependencies on quests that don't exist.
