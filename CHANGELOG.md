@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 (2026-12-12)
+
+- `mc-inspect` (beta): read-only pack report: mods (nested jars too), item and fluid IDs with names, tags, recipes, existing FTB Quests. Sources: the vanilla client jar, mod jars, KubeJS data folders and startup-script registries, datapack folders, and the `/kubejs export` output (runtime items and recipes; layout read loosely, unchecked). `query` (what makes or uses an item, tag contents, search) and `check` (FRESH/STALE against the mod list). Run on four real packs (166–238 mods, 15–20k recipes, 14–21 s); it found quests naming items of uninstalled mods and dependencies on quests that don't exist.
+- `mc-quests` (beta): FTB Quests 2001 (1.20.1) and 2101 (1.21.1) books through a JSON working copy: three-way merge per field (import snapshot, spec, files now) that refuses conflicts and leaves hand and in-game edits alone, local IDs for new objects, automatic layout from the chapter's own spacing and direction or from `layout-study` of other books (8,487 quests measured), plan before `--apply`, backups, verification after writing. `check`: duplicate IDs, dangling dependencies, cycles, overlaps, unknown items against the `mc-inspect` report.
+- `snbt.py` (shared by both): FTB's SNBT read and written byte-identically; 431 of 433 real quest files round-trip unchanged (the other two have `//` comments, reported).
+- Antigravity CLI: `.antigravity-plugin/plugin.json` (passes `agy plugin validate`), install route in the README; `check_skills.py` keeps it in step with the Claude manifest.
+- `tests/`: unit tests on made-up packs and quest books, run in CI.
+
 ## 0.8.0 (2026-12-11)
 
 - `mc-mixin` (dev): API first, injector order (accessors, `@Inject`, MixinExtras, then `@Redirect`/`@Overwrite` only with a reason), precise targets, loud failures, mixing into other mods, side-correct configs; points at the Mixin, MixinExtras, Fabric and NeoForge/Forge docs. `scripts/mixin_check.py` reads mixin configs and the annotations in class files or sources (nested jars, lenient configs). Zero errors on 265 published jars; flags their `@Overwrite`/`@Redirect` and client mixins in common lists.

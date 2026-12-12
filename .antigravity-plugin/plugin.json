@@ -1,0 +1,49 @@
+{
+  "name": "mc-modding",
+  "version": "0.9.0",
+  "description": "Minecraft modding agent skills (Claude Code, Codex, Copilot, Gemini CLI, Antigravity, DeepSeek Harness, any Agent Skills reader): project intake, porting across versions and loaders, dev-client testing, crash diagnosis, Prism instances, licences, library choice by scope, mixins, performance, translations, mod compatibility, resource packs, datapacks, vanilla-style art with a texture checker; beta: GUI design, client/server sides, game tests, datagen, mod and modpack CI/auto-publishing, modpack inspection, FTB Quests editing, game balancing.",
+  "author": {
+    "name": "HarrytheCake"
+  },
+  "homepage": "https://github.com/HarrytheCake/skills-minecraft",
+  "repository": "https://github.com/HarrytheCake/skills-minecraft",
+  "license": "Apache-2.0",
+  "keywords": [
+    "minecraft",
+    "fabric",
+    "neoforge",
+    "forge",
+    "modding",
+    "modpack",
+    "pixel-art",
+    "resource-pack",
+    "datapack",
+    "ftb-quests",
+    "agent-skills"
+  ],
+  "skills": [
+    "./skills/dev/mc-intake",
+    "./skills/dev/mc-porting",
+    "./skills/dev/mc-dev-client-test",
+    "./skills/dev/mc-crash-diagnosis",
+    "./skills/dev/mc-instance",
+    "./skills/dev/mc-licence-check",
+    "./skills/dev/mc-library-choice",
+    "./skills/dev/mc-resource-pack",
+    "./skills/dev/mc-datapack",
+    "./skills/dev/mc-mixin",
+    "./skills/dev/mc-performance",
+    "./skills/dev/mc-translation",
+    "./skills/dev/mc-mod-compat",
+    "./skills/art/minecraft-style-art",
+    "./skills/beta/mc-gui-design",
+    "./skills/beta/mc-sides",
+    "./skills/beta/mc-gametest",
+    "./skills/beta/mc-datagen",
+    "./skills/beta/mc-mod-ci",
+    "./skills/beta/mc-pack-ci",
+    "./skills/beta/mc-inspect",
+    "./skills/beta/mc-quests",
+    "./skills/beta/game-balancing"
+  ]
+}

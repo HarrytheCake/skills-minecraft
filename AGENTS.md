@@ -6,7 +6,7 @@ For anyone (person or agent) adding or changing a skill.
 
 - One skill = one folder `skills/<bucket>/<name>/` with a `SKILL.md`; long reference goes in a sibling file the `SKILL.md` points at (e.g. `mc-porting/BOUNDARIES.md`), scripts in `scripts/` inside the skill folder.
 - Buckets: `dev` (code, builds, tests, instances), `art` (models, textures, sounds), `beta` (general game-development skills not written for Minecraft, or skills still settling; frontmatter `metadata:` → `status: beta` and a **Beta** note under the title). A skill leaves `beta` by moving to its topic bucket and dropping both marks. A new bucket needs a reason in `SCOPE.md`.
-- Every skill folder is listed in `.claude-plugin/plugin.json` `skills` (Claude Code, Codex and Copilot all read this manifest), and in the README table of `README.md` and every translation (`README.zh-CN.md`). Bump `version` in `plugin.json` **and** `marketplace.json` and add a `CHANGELOG.md` line for every change that ships.
+- Every skill folder is listed in `.claude-plugin/plugin.json` `skills` (Claude Code, Codex and Copilot all read this manifest) and in its copy `.antigravity-plugin/plugin.json` (Antigravity), and in the README table of `README.md` and every translation (`README.zh-CN.md`). Bump `version` in `plugin.json` **and** `marketplace.json` and add a `CHANGELOG.md` line for every change that ships.
 - `python scripts/check_skills.py` passes before every commit (CI runs it too).
 
 ## How a skill is written
@@ -21,7 +21,7 @@ Follow the `writing-for-agents` skill (mattpocock-skills). In short:
 
 ## Works in every agent
 
-The repo serves Claude Code, Codex, Copilot, Gemini CLI, DeepSeek Harness and every agent `npx skills` installs for. They share the Agent Skills format and little else, so:
+The repo serves Claude Code, Codex, Copilot, Gemini CLI, Antigravity, DeepSeek Harness and every agent `npx skills` installs for. They share the Agent Skills format and little else, so:
 
 - **Frontmatter:** `name` (= folder name, lowercase-hyphen, ≤ 64 characters) and `description` (one line, ≤ 1024 characters). Add other keys only when needed; `disable-model-invocation` is read by Claude Code and dsh and ignored elsewhere, so a skill must still make sense when the agent loads it on its own.
 - **Names are unique across buckets.** Installers copy skills flat into one folder (dsh reads only `<root>/<name>/SKILL.md`).

@@ -41,6 +41,17 @@ gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --pat
 gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/beta   # optional
 ```
 
+### Antigravity CLI (`agy`)
+
+The repo is an Antigravity plugin (`.antigravity-plugin/plugin.json`); install it from a clone:
+
+```
+git clone https://github.com/HarrytheCake/skills-minecraft.git
+agy plugin install ./skills-minecraft      # to update: git -C skills-minecraft pull, then install again
+```
+
+Already using the Claude Code plugin? `agy plugin import claude` copies it over instead.
+
 ### DeepSeek Harness (dsh)
 
 dsh reads skill folders from `.agents/skills/` in a project and `~/.agents/skills/` for the user, which is where `npx skills` puts them:
@@ -101,6 +112,8 @@ First drafts and general game-development skills that weren't written for Minecr
 | [`mc-datagen`](skills/beta/mc-datagen/SKILL.md) | Generating models, loot tables, recipes, tags and lang from code, and keeping the output in step with it |
 | [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | Automating a mod's builds and releases: GitHub Actions, GitHub releases once per version, Modrinth/CurseForge publishing, secrets; a workflow template and a release-setup checker |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | Automating a modpack's releases with packwiz: update channel, `.mrpack` export, GitHub release, Modrinth upload with a token-testing dry run, checking the release after it's out |
+| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | Getting a modpack's facts before writing for it: mods, real item and fluid IDs with names, tags, recipes (what makes or uses an item), existing FTB Quests and their broken references; read-only, with queries and a freshness check |
+| [`mc-quests`](skills/beta/mc-quests/SKILL.md) | Writing or changing FTB Quests books (1.20.1 and 1.21.1 lines) through a JSON working copy: three-way merge that never overwrites hand or in-game edits, new quests with automatic layout learned from the chapter or from other packs, checks for broken dependencies and unknown items |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | Balancing numbers, difficulty, economies, drop rates or matchups, with a Python toolkit (win rates, Elo, Monte Carlo, exploit search, playtests) |
 
 ## Contributing

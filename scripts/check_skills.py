@@ -1,5 +1,5 @@
 """Check every skill against the Agent Skills format, so it loads in Claude Code, Codex, Copilot, Gemini CLI,
-DeepSeek Harness and the agents `npx skills` installs for.
+Antigravity, DeepSeek Harness and the agents `npx skills` installs for.
 
     python scripts/check_skills.py
 
@@ -12,7 +12,8 @@ Checks per skill folder (any folder under skills/ that holds a SKILL.md):
   - links to files inside the skill folder point at files that exist
   - scripts with the same file name in several skills are identical copies
 And for the repo:
-  - .claude-plugin/plugin.json lists exactly the skill folders, its version matches marketplace.json
+  - .claude-plugin/plugin.json lists exactly the skill folders, its version matches marketplace.json, and
+    .antigravity-plugin/plugin.json (Antigravity's copy) has the same name, version and skill list
   - the README and every translation (README.<lang>.md) link every skill
   - nothing `git add -A` would publish is build output (.pyc, __pycache__, .class, .jar) or holds an absolute
     local path (C:\\…, /home/…, /Users/…)
@@ -120,6 +121,12 @@ market = json.loads(market_path.read_text(encoding="utf-8"))
 for entry in market.get("plugins", []):
     if entry.get("name") == plugin["name"] and entry.get("version", plugin["version"]) != plugin["version"]:
         err(market_path, f"version {entry.get('version')} differs from plugin.json {plugin['version']}")
+ag_path = ROOT / ".antigravity-plugin" / "plugin.json"  # Antigravity (agy) reads its own copy of the manifest
+if ag_path.exists():
+    ag = json.loads(ag_path.read_text(encoding="utf-8"))
+    for key in ("name", "version", "skills"):
+        if ag.get(key) != plugin.get(key):
+            err(ag_path, f"{key!r} differs from .claude-plugin/plugin.json (keep the two manifests in step)")
 
 for readme_path in [ROOT / "README.md", *sorted(ROOT.glob("README.*.md"))]:  # every translation too
     readme = readme_path.read_text(encoding="utf-8")
