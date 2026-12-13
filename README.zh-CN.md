@@ -8,13 +8,24 @@
 
 技能正文是英文写的。用中文提问一般也能触发对应技能，智能体通常会用你提问的语言回答。
 
+## 选择版本
+
+- **Lite**（`mc-modding`）：开发、测试和发布模组与整合包，包含游戏内美术、任务、平衡和自动发布。已装原插件的用户就是 Lite。
+- **Full**：在 Lite 上加装 `mc-creator`，用于[玩家指南、镜头编排、视频剪辑和社交平台公告](#full-专属创作工具beta)。两个插件各装一次。要退回 Lite，只需在原安装范围内卸载 `mc-creator` 并重启智能体。两种版本都不会自动启动 MCP 服务器或连接社交账号。
+
+安装时选版本，而不是在提示词中切换。完整克隆含两者。Beta 表示技能尚在完善，不代表仅限 Full。
+
 ## 安装
+
+下面先装 Lite，需要 Full 时在同一范围内加装创作插件。已用 Claude Code 本地市场核对两个插件的技能清单；其他客户端的 Full 安装方式尚未验证，需要精确筛选时请用下方的导出脚本。
 
 ### Claude Code（插件，自动更新）
 
 ```
 claude plugin marketplace add HarrytheCake/skills-minecraft
 claude plugin install mc-modding@skills-minecraft
+# 仅 Full：
+claude plugin install mc-creator@skills-minecraft
 ```
 
 加 `--scope project`（写进项目共享设置）或 `--scope local`（只对当前这份代码生效），就只在一个项目里启用。
@@ -24,6 +35,8 @@ claude plugin install mc-modding@skills-minecraft
 ```
 codex plugin marketplace add HarrytheCake/skills-minecraft
 codex plugin add mc-modding@skills-minecraft
+# 仅 Full：
+codex plugin add mc-creator@skills-minecraft
 ```
 
 ### GitHub Copilot（CLI 和 VS Code）
@@ -31,6 +44,8 @@ codex plugin add mc-modding@skills-minecraft
 ```
 copilot plugin marketplace add HarrytheCake/skills-minecraft
 copilot plugin install mc-modding@skills-minecraft
+# 仅 Full：
+copilot plugin install mc-creator@skills-minecraft
 ```
 
 在 VS Code 里：运行 **Chat: Install Plugin From Source**，填入 `https://github.com/HarrytheCake/skills-minecraft`。
@@ -41,6 +56,8 @@ copilot plugin install mc-modding@skills-minecraft
 gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/dev
 gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/art
 gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/beta   # 可选
+# 仅 Full：
+gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path creator/skills/beta
 ```
 
 ### Antigravity CLI（`agy`）
@@ -50,25 +67,22 @@ gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --pat
 ```
 git clone https://github.com/HarrytheCake/skills-minecraft.git
 agy plugin install ./skills-minecraft      # 更新：git -C skills-minecraft pull，然后重新安装
+# 仅 Full：
+agy plugin install ./skills-minecraft/creator
 ```
 
 已经在 Claude Code 里装了插件？用 `agy plugin import claude` 直接导入即可。
 
-### DeepSeek Harness（dsh）
+### 文件夹安装（DeepSeek Harness、npx skills 等）
 
-dsh 会读取项目里的 `.agents/skills/` 和用户目录下的 `~/.agents/skills/`，`npx skills` 正好装到这两个位置：
+在克隆仓库根目录，用 Python 3.9+ 运行下面一条命令。输出目录必须为空或不存在，建议放在仓库外：
 
-```
-npx skills@latest add HarrytheCake/skills-minecraft -a universal       # 当前项目：.agents/skills/
-npx skills@latest add HarrytheCake/skills-minecraft -a codex -g        # 所有项目：~/.agents/skills/
+```sh
+python scripts/export_profile.py lite --out ../mc-lite
+python scripts/export_profile.py full --out ../mc-full
 ```
 
-### 其他智能体（Cursor、OpenCode、Windsurf、Amp、Cline、Goose 等）
-
-```
-npx skills@latest add HarrytheCake/skills-minecraft -a <智能体>   # 不写 -a 会让你选；加 -g 对所有项目生效
-npx skills@latest update                                          # 以后更新用
-```
+把所选版本导出的 `skills/` 下的技能文件夹复制到智能体的技能目录（dsh 项目用 `.agents/skills/`），或用 `npx skills@latest add ../mc-full -a universal` 安装 Full（Lite 改用 `../mc-lite`）。保留导出包的 `LICENSE` 和 `NOTICE`。递归安装整个仓库可能发现两个插件的技能。切换或更新时重新导出至新目录，只替换本仓库安装的技能；退回 Lite 时同时移除下表中的创作技能。
 
 ### 不支持技能的智能体
 
@@ -118,10 +132,29 @@ npx skills@latest update                                          # 以后更新
 | [`mc-quests`](skills/beta/mc-quests/SKILL.md) | 通过 JSON 工作副本编写或修改 FTB 任务书（1.20.1 和 1.21.1 两条版本线）：三方合并，绝不覆盖手动或游戏内的修改；新任务自动排版（学习本章节或其他整合包的布局）；检查失效依赖和未知物品 |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | 平衡数值、难度、经济系统、掉落率或对局，附带 Python 工具包（胜率、Elo、蒙特卡洛模拟、漏洞策略搜索、玩家测试） |
 
+### Full 专属：创作工具（beta）
+
+| 技能 | 什么时候用 |
+|---|---|
+| [`mc-guide`](creator/skills/beta/mc-guide/SKILL.md) | 为特定版本编写玩家指南，核对前置条件、操作步骤和游戏内结果 |
+| [`mc-cinematics`](creator/skills/beta/mc-cinematics/SKILL.md) | 录制前规划运镜，可通过 ImmersiveCinematics Editor 的 MCP 服务编辑展示片时间轴 |
+| [`mc-video`](creator/skills/beta/mc-video/SKILL.md) | 剪辑录屏并生成 SRT 字幕；本地渲染 MP4 需另装 FFmpeg（含 libx264）和 ffprobe |
+| [`mc-social-publish`](creator/skills/beta/mc-social-publish/SKILL.md) | 按目标账号离线预览，明确批准后通过 AiToEarn MCP 交给智能体发布，或用 Social-Auto-Upload 投稿 |
+
+### 可选集成与致谢
+
+Full 不连接账号也能使用。以下项目均未打包进插件，安装时不会自动启动。编辑器实机连接和真实投稿尚未验证。
+
+- **运镜：** [SanZiNEO/ImmersiveCinematics](https://github.com/SanZiNEO/ImmersiveCinematics) 提供游戏内镜头，[SanZiNEO/ImmersiveCinematicsEditor](https://github.com/SanZiNEO/ImmersiveCinematicsEditor) 提供时间轴和本地 MCP 服务。[连接编辑器](creator/skills/beta/mc-cinematics/MCP.md) 后可编辑关键帧，录屏需另行完成。录制后由 [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) 渲染和检查视频。
+- **联网发布：** [yikart/AiToEarn](https://github.com/yikart/AiToEarn) 提供[分区 MCP 连接](creator/skills/beta/mc-social-publish/aitoearn.md)。本地脚本登记待处理任务，由已获授权的智能体核对渠道能力并提交。
+- **本地命令行：** [dreammis/social-auto-upload](https://github.com/dreammis/social-auto-upload) 提供[可选上传工具](creator/skills/beta/mc-social-publish/SAU.md)，此处仅支持立即公开发布 MP4 到抖音、小红书、快手和 YouTube。需另行核对账号和发布结果。未集成 B 站上传工具。
+
 ## 参与贡献
 
 请先读 [`AGENTS.md`](AGENTS.md)（技能怎么写）和 [`SCOPE.md`](SCOPE.md)（什么内容可以收录），这两份文件是英文的。`python scripts/check_skills.py` 会检查格式，每次推送 CI 都会运行它。后续计划见 [`docs/PLAN.md`](docs/PLAN.md)。
 
 ## 许可证和致谢
+
+插件布局参考了 [mattpocock/skills](https://github.com/mattpocock/skills)。项目初始问题和版本分组的思路来自 [sikadi233-hub/minecraft-dev](https://github.com/sikadi233-hub/minecraft-dev) 和 [mc-dev](https://github.com/sikadi233-hub/mc-dev)。投稿与正式发布的状态区分参考了 [biliup/biliup](https://github.com/biliup/biliup)，本仓库未打包该工具。
 
 Apache-2.0（见 [`LICENSE`](LICENSE)）。外部素材的致谢写在 [`NOTICE`](NOTICE) 里，其中包括美术技能所依据的 Blockbench Wiki《Minecraft Style Guide》（作者 MasterianoX，参考了 B 站用户“爱喝咖啡的当麻”的中文翻译）。Minecraft 是 Mojang Synergies AB 的商标；本项目与 Mojang 和 Microsoft 没有关联。

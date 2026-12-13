@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ic-editor": {
+      "command": "ic-editor-mcp",
+      "args": []
+    }
+  }
+}

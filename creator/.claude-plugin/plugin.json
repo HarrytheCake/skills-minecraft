@@ -1,0 +1,25 @@
+{
+  "name": "mc-creator",
+  "version": "0.13.0",
+  "description": "Full add-on for mc-modding: guides, ImmersiveCinematics Editor MCP, local video editing and approved posts via AiToEarn MCP or Social-Auto-Upload.",
+  "author": {
+    "name": "HarrytheCake"
+  },
+  "homepage": "https://github.com/HarrytheCake/skills-minecraft",
+  "repository": "https://github.com/HarrytheCake/skills-minecraft",
+  "license": "Apache-2.0",
+  "keywords": [
+    "minecraft",
+    "guides",
+    "video",
+    "social",
+    "cinematics",
+    "mcp"
+  ],
+  "skills": [
+    "./skills/beta/mc-guide",
+    "./skills/beta/mc-cinematics",
+    "./skills/beta/mc-video",
+    "./skills/beta/mc-social-publish"
+  ]
+}

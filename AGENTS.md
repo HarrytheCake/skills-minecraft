@@ -4,9 +4,10 @@ For anyone (person or agent) adding or changing a skill.
 
 ## Layout
 
-- One skill = one folder `skills/<bucket>/<name>/` with a `SKILL.md`; long reference goes in a sibling file the `SKILL.md` points at (e.g. `mc-porting/BOUNDARIES.md`), scripts in `scripts/` inside the skill folder.
+- Choose the plugin root by the deliverable: `.` (`mc-modding`, Lite) for the playable mod/pack and its release; `creator/` (`mc-creator`, added in Full) for external guides, video and promotion. Full is the union. Keep publisher credentials, optional editor tools and creator MCP integrations out of Lite.
+- Within that root, one skill = one folder `skills/<bucket>/<name>/` with a `SKILL.md`; long reference goes in a sibling file the `SKILL.md` points at (e.g. `mc-porting/BOUNDARIES.md`), scripts in `scripts/` inside the skill folder.
 - Buckets: `dev` (code, builds, tests, instances), `art` (models, textures, sounds), `beta` (general game-development skills not written for Minecraft, or skills still settling; frontmatter `metadata:` → `status: beta` and a **Beta** note under the title). A skill leaves `beta` by moving to its topic bucket and dropping both marks. A new bucket needs a reason in `SCOPE.md`.
-- Every skill folder is listed in `.claude-plugin/plugin.json` `skills` (Claude Code, Codex and Copilot all read this manifest) and in its copy `.antigravity-plugin/plugin.json` (Antigravity), and in the README table of `README.md` and every translation (`README.zh-CN.md`). Bump `version` in `plugin.json` **and** `marketplace.json` and add a `CHANGELOG.md` line for every change that ships.
+- List each skill in its own plugin's `.claude-plugin/plugin.json` and matching `.antigravity-plugin/plugin.json` using plugin-relative paths. Link it from the repository's `README.md` and every translation (`README.zh-CN.md`). Bump both copies of the affected plugin version and its entry in the root `.claude-plugin/marketplace.json`; add a `CHANGELOG.md` line for every change that ships.
 - `python scripts/check_skills.py` passes before every commit (CI runs it too).
 
 ## How a skill is written
@@ -35,10 +36,10 @@ The repo serves Claude Code, Codex, Copilot, Gemini CLI, Antigravity, DeepSeek H
 - Personal data of any kind: names, UUIDs, e-mail addresses, Windows user names, server logs with players in them. Examples use made-up names (`Mock_Pl4yer`).
 - Text copied from other people's docs or repos, unless their licence allows it. Ideas are fine; wording is rewritten.
 
-**Every outside source gets a credit** in `NOTICE` (author, title, link), and the skill names its source in its first lines, like `minecraft-style-art` does.
+**Every outside source gets a credit** in `NOTICE` (author, title, link), and the skill names its source in its first lines, like `minecraft-style-art` does. When using another repository's work, also link the upstream repository in the GitHub README and every translation, and say what it contributed.
 
 ## Checking a change
 
-1. `python scripts/check_skills.py` passes.
-2. Install the local copy in one agent (Claude Code: `claude plugin marketplace add <this folder>` + `claude plugin install mc-modding@skills-minecraft`; any other: `npx skills@latest add <this folder> -a <agent>`), start a new session in a real Minecraft project, and give it a task that should trigger the skill.
+1. `python scripts/check_skills.py` and `python -m unittest discover -s tests` pass.
+2. Install the local copy in one agent (Claude Code: `claude plugin marketplace add <this folder>` + `claude plugin install mc-modding@skills-minecraft`, plus `claude plugin install mc-creator@skills-minecraft` for Full; folder installs: `python scripts/export_profile.py lite --out <empty folder>` or replace `lite` with `full`). Start a new session in a real Minecraft project and give it a task that should trigger the skill. For profile changes, verify Lite, Full and the return to Lite in fresh sessions.
 3. Done = the skill fired on its own and the session followed its steps. Note the agent used and anything it skipped or got wrong in the commit message.

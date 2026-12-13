@@ -1,0 +1,18 @@
+# ImmersiveCinematics Editor MCP
+
+The [editor's stdio server](https://github.com/SanZiNEO/ImmersiveCinematicsEditor/tree/main/tool/mcp) talks to the **editor** over authenticated loopback HTTP. The editor's game preview WebSocket is a different connection. Do not point the server at the game socket.
+
+## Connect explicitly
+
+1. Check the [mod](https://github.com/SanZiNEO/ImmersiveCinematics) against the target loader and game. Start a compatible [editor](https://github.com/SanZiNEO/ImmersiveCinematicsEditor), select the intended game directory and enable its local bridge. Use the editor's current URL and token. Keep `IC_EDITOR_URL` (HTTP or HTTPS on literal `127.0.0.1`) and `IC_EDITOR_TOKEN` in the MCP host's private environment or secret store, outside version control and chat.
+2. Register the upstream server **only in the opted-in client**. For hosts accepting `mcpServers` JSON, adapt [the example](editor.example.json) to a trusted executable, forwarding both environment variables. If using an installed source checkout instead, use `node` with the absolute path to `tool/mcp/index.js` as its only argument. Check the required Node version and dependencies in the upstream package. Registration must not install packages or open a workspace automatically.
+3. Refresh the client's tools. Call `editor_context` with `{}`. Expect an `electron` or `aui` host and a methods list. Match the workspace to the selected instance; if none is open, select it in the editor or use `workspace_open` only on the agreed directory without initialization. If the tool is missing, [the diagnostic](scripts/check_editor.py) can test the underlying editor bridge separately: `python scripts/check_editor.py`. `PASS` verifies a read-only bridge response, not stdio registration, a loaded world or permission to edit. On failure check the editor instance and private environment; never print the token.
+
+## Edit one shot
+
+The upstream [tool declarations](https://github.com/SanZiNEO/ImmersiveCinematicsEditor/blob/main/tool/mcp/index.js) vary by build *(unchecked)*. Use only tools present on both sides. Use the installed input schemas for exact fields, units, enums and ranges.
+
+1. List with `script_list`. Open the exact workspace-relative `path` via `script_open` (`create` only for an agreed new script). Inspect `script_read` with the returned `documentId` and `section: timeline`. Keep its current revision. If the editor has unsaved user changes, use a separate script or stop for reconciliation.
+2. Discover camera track types with `schema_query`. Use `script_edit` for `track.add` then `clip.add`, supplying the latest `expectedRevision` each time. Read back the actual track and clip IDs between calls. For an existing clip, start with `clip_inspect`; resolve ambiguous matches by track and time.
+3. Pass the returned `clipRef` to `object_schema`. Use only field paths it declares. In `object_edit`, supply `documentId`, the clip identifier expected by the installed tool, `expectedRevision`, `schemaRevision` and a narrow `objects` patch. For a single keyframe prefer `keyframes.mode: patch` with an `upsert` operation to replacing a curve. Re-read the clip after each edit; previous references can expire.
+4. Compare `script_read` with the intended change. Call `script_save` with the latest `documentId` and `expectedRevision` only on a match. If a revision conflicts or a call times out, read the document again and reconcile before another write. Never replay an uncertain add operation blindly. If tools are missing, retain the shot plan and finish in the editor rather than rewriting a live file on disk.

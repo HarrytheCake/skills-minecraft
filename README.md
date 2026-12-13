@@ -6,13 +6,24 @@ Skills for working on Minecraft mods and modpacks across projects, loaders and v
 
 The skills use the open **Agent Skills** format (one folder per skill with a `SKILL.md`: `name` + `description` frontmatter, then plain Markdown), so they work with any model and any agent that reads skills. Pick **one** install route per agent: two routes give every skill twice.
 
+## Choose a profile
+
+- **Lite** (`mc-modding`) builds, tests and publishes mods and modpacks. It includes in-game art, quests, balancing and release automation. Existing plugin users already have Lite.
+- **Full** adds `mc-creator` for [player guides, cinematic shots, video editing and social announcements](#full-only-creator-beta). Install both plugins, once each. To return to Lite, uninstall only `mc-creator` in the same scope and restart the agent. Neither profile starts an MCP server or connects a social account.
+
+These are install choices, not modes you switch in a prompt. A clone contains both. Beta means a skill is still settling, not that it requires Full.
+
 ## Install
+
+The commands below start with Lite. For Full, add the creator plugin in the same scope. Both plugin inventories were checked with a local Claude Code marketplace. The other client-specific Full routes are unverified; use the filtered export for an exact selection.
 
 ### Claude Code (plugin, updates itself)
 
 ```
 claude plugin marketplace add HarrytheCake/skills-minecraft
 claude plugin install mc-modding@skills-minecraft
+# Full only:
+claude plugin install mc-creator@skills-minecraft
 ```
 
 Add `--scope project` (shared settings) or `--scope local` (this checkout only) to turn it on for one project.
@@ -22,6 +33,8 @@ Add `--scope project` (shared settings) or `--scope local` (this checkout only) 
 ```
 codex plugin marketplace add HarrytheCake/skills-minecraft
 codex plugin add mc-modding@skills-minecraft
+# Full only:
+codex plugin add mc-creator@skills-minecraft
 ```
 
 ### GitHub Copilot (CLI and VS Code)
@@ -29,6 +42,8 @@ codex plugin add mc-modding@skills-minecraft
 ```
 copilot plugin marketplace add HarrytheCake/skills-minecraft
 copilot plugin install mc-modding@skills-minecraft
+# Full only:
+copilot plugin install mc-creator@skills-minecraft
 ```
 
 In VS Code: **Chat: Install Plugin From Source**, then `https://github.com/HarrytheCake/skills-minecraft`.
@@ -39,6 +54,8 @@ In VS Code: **Chat: Install Plugin From Source**, then `https://github.com/Harry
 gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/dev
 gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/art
 gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/beta   # optional
+# Full only:
+gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path creator/skills/beta
 ```
 
 ### Antigravity CLI (`agy`)
@@ -48,25 +65,22 @@ The repo is an Antigravity plugin (`.antigravity-plugin/plugin.json`); install i
 ```
 git clone https://github.com/HarrytheCake/skills-minecraft.git
 agy plugin install ./skills-minecraft      # to update: git -C skills-minecraft pull, then install again
+# Full only:
+agy plugin install ./skills-minecraft/creator
 ```
 
 Already using the Claude Code plugin? `agy plugin import claude` copies it over instead.
 
-### DeepSeek Harness (dsh)
+### Folder installs (DeepSeek Harness, npx skills and others)
 
-dsh reads skill folders from `.agents/skills/` in a project and `~/.agents/skills/` for the user, which is where `npx skills` puts them:
+From a clone with Python 3.9+, run **one** command. Choose a new or empty output directory outside the checkout:
 
-```
-npx skills@latest add HarrytheCake/skills-minecraft -a universal       # this project: .agents/skills/
-npx skills@latest add HarrytheCake/skills-minecraft -a codex -g        # every project: ~/.agents/skills/
+```sh
+python scripts/export_profile.py lite --out ../mc-lite
+python scripts/export_profile.py full --out ../mc-full
 ```
 
-### Any other agent (Cursor, OpenCode, Windsurf, Amp, Cline, Goose, …)
-
-```
-npx skills@latest add HarrytheCake/skills-minecraft -a <agent>   # omit -a to choose; -g for all projects
-npx skills@latest update                                         # later, to update
-```
+Copy the folders inside the exported `skills/` into your agent's skills directory (`.agents/skills/` for a dsh project), or use `npx skills@latest add ../mc-full -a universal` for Full (replace `../mc-full` with `../mc-lite` for Lite). Keep the exported `LICENSE` and `NOTICE`. Recursive installs from the repository may find both plugins. To update or switch, export to a fresh directory and replace only the skills installed from this collection. Remove the creator skills listed below when switching back to Lite.
 
 ### Agents without skill support
 
@@ -116,10 +130,29 @@ First drafts and general game-development skills that weren't written for Minecr
 | [`mc-quests`](skills/beta/mc-quests/SKILL.md) | Writing or changing FTB Quests books (1.20.1 and 1.21.1 lines) through a JSON working copy: three-way merge that never overwrites hand or in-game edits, new quests with automatic layout learned from the chapter or from other packs, checks for broken dependencies and unknown items |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | Balancing numbers, difficulty, economies, drop rates or matchups, with a Python toolkit (win rates, Elo, Monte Carlo, exploit search, playtests) |
 
+### Full only: creator (beta)
+
+| Skill | Use it when |
+|---|---|
+| [`mc-guide`](creator/skills/beta/mc-guide/SKILL.md) | Writing a player guide with prerequisites, actions and visible results verified against one release |
+| [`mc-cinematics`](creator/skills/beta/mc-cinematics/SKILL.md) | Planning camera moves and editing showcase timelines with the optional ImmersiveCinematics Editor MCP server before recording |
+| [`mc-video`](creator/skills/beta/mc-video/SKILL.md) | Cutting a gameplay recording and timing SRT captions; local MP4 rendering requires FFmpeg with libx264 and ffprobe |
+| [`mc-social-publish`](creator/skills/beta/mc-social-publish/SKILL.md) | Reviewing one post per destination offline, then handing approved videos to AiToEarn MCP or submitting through Social-Auto-Upload |
+
+### Optional integrations and credits
+
+Full works without connected accounts. None of the following projects is bundled or started on install. Live editor and publishing connections are unverified.
+
+- **Camera direction:** [SanZiNEO/ImmersiveCinematics](https://github.com/SanZiNEO/ImmersiveCinematics) provides the in-game camera and [SanZiNEO/ImmersiveCinematicsEditor](https://github.com/SanZiNEO/ImmersiveCinematicsEditor) provides the timeline and local MCP server. [Connect the editor](creator/skills/beta/mc-cinematics/MCP.md) for keyframes, not video capture. [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) provides rendering and inspection after recording.
+- **Connected publishing:** [yikart/AiToEarn](https://github.com/yikart/AiToEarn) provides the [regional MCP connection](creator/skills/beta/mc-social-publish/aitoearn.md). The local script reserves the job; the authorized agent checks channel capabilities and submits it.
+- **Local CLI:** [dreammis/social-auto-upload](https://github.com/dreammis/social-auto-upload) provides [the optional uploader](creator/skills/beta/mc-social-publish/SAU.md) for immediate public MP4 posts to Douyin, Xiaohongshu, Kuaishou and YouTube. Verify the account and final result separately. No Bilibili uploader is included.
+
 ## Contributing
 
 Read [`AGENTS.md`](AGENTS.md) (how skills here are written) and [`SCOPE.md`](SCOPE.md) (what gets in). `python scripts/check_skills.py` checks the format; CI runs it on every push. Plans: [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Licence and credits
+
+The plugin layout follows [mattpocock/skills](https://github.com/mattpocock/skills). [sikadi233-hub/minecraft-dev](https://github.com/sikadi233-hub/minecraft-dev) and [mc-dev](https://github.com/sikadi233-hub/mc-dev) inspired the intake questions and version groupings. [biliup/biliup](https://github.com/biliup/biliup) informed the distinction between submission and publication; it is not a bundled provider.
 
 Apache-2.0 ([`LICENSE`](LICENSE)). Credits for outside material, including the Blockbench Wiki "Minecraft Style Guide" behind the art skill, are in [`NOTICE`](NOTICE). Minecraft is a trademark of Mojang Synergies AB; this project is not affiliated with Mojang or Microsoft.

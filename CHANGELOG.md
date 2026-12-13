@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.0 (2026-12-14, mc-creator only)
+
+- Full adds `mc-cinematics` (beta): opt-in ImmersiveCinematics Editor MCP setup, local bridge diagnostic, shot planning and revision-aware timeline edits. Recording is separate.
+- `mc-social-publish` now supports approved single-video handoffs to AiToEarn MCP and immediate public submissions through an installed Social-Auto-Upload CLI. Each destination has its own digest and pending marker. Live services are unverified; no integrations start automatically. Lite stays at 0.12.0.
+
+## 0.12.0 (2026-12-14)
+
+- Lite keeps the existing `mc-modding` plugin. Full adds `mc-creator` with beta player guides, local video cuts and captions, and offline social post previews with approval and receipt handling for a separately supplied platform adapter. No account or MCP server is enabled on install.
+- `scripts/export_profile.py` exports one profile for folder-based agents. The checker validates both plugin trees, their manifests and the combined skill list.
+
 ## 0.11.0 (2026-12-12)
 
 - `minecraft-style-art`: style files in `styles/` for GregTech (CEu), Mekanism, AE2, Create, generic tech (Thermal, Immersive Engineering, Industrial Foregoing, Powah, PneumaticCraft, Ender IO) and generic magic (Botania, Ars Nouveau, Blood Magic, Nature's Aura, Eidolon, Forbidden Arcanus, Iron's Spells). Each lists the vanilla rules it overrides: palette, outline and shading, shapes, overlays and states, icon layout, multiblock look and layout, don'ts, and what isn't measured yet. Measured on the mods' 1.20.1 jars (about 13,000 textures, vanilla as the baseline) and 270 multiblock definitions, described by an outside agent and reviewed against the numbers and contact sheets (claims resting on a handful of textures dropped; tier colours read from the jar). The description now also triggers on mod styles.
