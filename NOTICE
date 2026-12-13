@@ -41,6 +41,14 @@ Credits for material used:
   and on Minecraft's own textures (mc-inspect's inspect_textures.py and inspect_multiblock.py). Drafted by an outside
   AI agent from those numbers and contact sheets, then reviewed. No texture, model or text from any mod is included;
   mod names belong to their authors.
+- skills/beta/mc-environment: OpenJDK contributors, JDK archive (https://jdk.java.net/archive/);
+  Gradle contributors, Gradle Wrapper (https://docs.gradle.org/current/userguide/gradle_wrapper.html)
+  and releases (https://gradle.org/releases/). Tool discovery and distribution layout only.
+- skills/beta/mc-scaffold: FabricMC contributors, Fabric Loader (https://github.com/FabricMC/fabric-loader)
+  and Fabric Loom (https://github.com/FabricMC/fabric-loom), initializer interface, metadata and plugin identifiers;
+  Gradle contributors, Gradle (https://github.com/gradle/gradle), Wrapper and distribution layout
+  (https://gradle.org/releases/, https://gradle.org/release-checksums/); OpenJDK contributors, JDK archive
+  (https://jdk.java.net/archive/). Original starter templates; no upstream source or binaries bundled.
 - skills/beta/mc-readme: GitHub, "About READMEs"
   (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes),
   "Adding a workflow status badge" (https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge)
@@ -51,12 +59,40 @@ Credits for material used:
 - creator/skills/beta/mc-cinematics: SanZiNEO and contributors, ImmersiveCinematics
   (https://github.com/SanZiNEO/ImmersiveCinematics) and ImmersiveCinematicsEditor
   (https://github.com/SanZiNEO/ImmersiveCinematicsEditor), editor MCP tool schemas and local bridge protocol.
+  The recording roadmap also references the mod's capture and preview stream design notes
+  (https://github.com/SanZiNEO/ImmersiveCinematics/tree/main/plans/complete/0.3.6/J-media).
 - creator/skills/beta/mc-social-publish: yikart and contributors, AiToEarn (https://github.com/yikart/AiToEarn),
   agent MCP connection, upload and publishing interfaces; dreammis and contributors, social-auto-upload
   (https://github.com/dreammis/social-auto-upload), per-platform CLI flags and account check behavior.
   These optional integrations use separately installed or authorized tools; no upstream software is bundled.
 - docs/PLAN.md: BiliUp contributors, "biliup" (https://github.com/biliup/biliup), README, licence and CLI uploader
   source reviewed as an integration candidate. No code or binaries bundled.
+- creator/skills/beta/mc-recording: SanZiNEO and contributors, ImmersiveCinematics WebUI preview wire format
+  (https://github.com/SanZiNEO/ImmersiveCinematics/tree/main/runtimes/mc-1.20-1.21/src/main/java/com/immersivecinematics/immersive_cinematics/editor/webui).
+  Protocol facts only; no upstream code included. FFmpeg developers, FFmpeg and ffprobe (https://github.com/FFmpeg/FFmpeg),
+  used as external media tools for recording and narration.
+- creator/skills/beta/mc-narration: Microsoft, SpeechSynthesizer class
+  (https://learn.microsoft.com/dotnet/api/system.speech.synthesis.speechsynthesizer), optional installed Windows voices.
+  FFmpeg developers, Flite audio source (https://ffmpeg.org/ffmpeg-filters.html#flite); nazdridoy and contributors,
+  kokoro-tts (https://github.com/nazdridoy/kokoro-tts); OHF-Voice and contributors, Piper CLI
+  (https://github.com/OHF-Voice/piper1-gpl). Command interfaces only; no voices or models bundled.
+- skills/beta/mc-scaffold: Gradle contributors, Gradle Release Checksums (https://gradle.org/release-checksums/).
+- skills/beta/mc-release: GitHub, REST API endpoints for releases (https://docs.github.com/en/rest/releases/releases);
+  Modrinth, List project versions (https://docs.modrinth.com/api/operations/getprojectversions/). Listing fields only.
+- creator/skills/beta/mc-thumbnail and mc-video-review: FFmpeg developers, FFmpeg Filters
+  (https://ffmpeg.org/ffmpeg-filters.html), for glyph measurement, composition, black/freeze and audio detection,
+  and ffprobe Documentation (https://ffmpeg.org/ffprobe.html), for stream metadata.
+- docs/THUMBNAILS.md and creator/skills/beta/mc-thumbnail: optional background research, based on the following materials:
+  OpenMOSS contributors, MOSS-Image (https://github.com/OpenMOSS/MOSS-Image) and MOSS-Image-SFT model card
+  (https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT); Krea, Krea 2 open source (https://www.krea.ai/krea-2-open-source),
+  technical report (https://www.krea.ai/blog/krea-2-technical-report) and licence (https://www.krea.ai/krea-2-licensing);
+  Comfy-Org, ComfyUI (https://github.com/Comfy-Org/ComfyUI), workflow templates (https://github.com/Comfy-Org/workflow_templates),
+  model files (https://huggingface.co/Comfy-Org/MOSS-Image and https://huggingface.co/Comfy-Org/Krea-2) and server routes
+  (https://docs.comfy.org/development/comfyui-server/comms_routes); OpenAI, Image generation
+  (https://developers.openai.com/api/docs/guides/image-generation), Sunburst and Flare model pages
+  (https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst and https://developers.openai.com/api/docs/models/gpt-image-2.6-flare),
+  Services Agreement (https://openai.com/policies/services-agreement/); YouTube Help, Add video thumbnails
+  (https://support.google.com/youtube/answer/72431?hl=en).
 - creator/skills/beta/mc-video: FFmpeg developers, "FFmpeg Filters" (https://ffmpeg.org/ffmpeg-filters.html)
   and "ffprobe Documentation" (https://ffmpeg.org/ffprobe.html). FFmpeg is an optional external program, not bundled.
 - Repository layout and plugin packaging follow mattpocock/skills (MIT, https://github.com/mattpocock/skills).

@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.17.0 (2026-12-14, mc-modding)
+
+- `mc-scaffold`: compare wrapper pins with independent Gradle checksums and smoke-test a Loader-only starter in a temporary directory. Neither check replaces a clean build or a gameplay test.
+- `mc-release` (beta): prepare a first release and compare a tested single-target Fabric jar, notes and destination offline. Reconcile saved GitHub or Modrinth listings and separately downloaded bytes without uploading.
+- `mc-workflow`: keep technical reports and manual review decisions together as media evidence.
+- Profile exports and size measurements exclude local Gradle caches and generated build directories from the starter templates.
+
+## 0.16.0 (2026-12-14, mc-creator only)
+
+- `mc-thumbnail` (beta): compose a JPEG cover and small proof locally from a screenshot or MP4 frame with a licensed font and optional approved background. No image model required.
+- `mc-video-review` (beta): decode the final MP4, check sound, captions, cut timing and optional JPEG cover, and flag black frames, freezes and silence for review. Includes input hashes and an optional contact sheet, not upload approval.
+
+## 0.16.0 (2026-12-14, mc-modding)
+
+- `mc-workflow` (beta): track release preparation, optional Full handoffs, blockers and per-attempt costs. Recheck evidence on resume and invalidate dependent stages without triggering publication.
+- `mc-environment` (beta): locate JDK and Gradle candidates without installing anything and estimate cold and incremental download, installed size and temporary disk needs.
+- `scripts/export_profile.py --size` measures the selected uncompressed folder payload. Scope and evaluation now account for the entire toolchain, including optional models.
+
+## 0.15.0 (2026-12-14, mc-creator only)
+
+- `mc-narration`: named CLI and Windows voice profiles, one-run model and speaker overrides, single-cut samples, and starter presets for FFmpeg builds with Flite. Existing `--voice` and `--clips` workflows still work.
+- Research only: [thumbnail candidates](docs/THUMBNAILS.md) compares MOSS-Image, Krea 2 and hosted GPT Image in ComfyUI. No image service is enabled.
+
+## 0.14.0 (2026-12-14, mc-creator only)
+
+- `mc-recording` (beta): opt-in, silent ImmersiveCinematics WebUI H.264 preview capture to timestamp-checked MP4. Synthetic stream tested; live game unverified. The roadmap records separate mod and editor forks for possible upstream work.
+- `mc-narration` (beta): timed WAV and MP4 voiceovers from installed Windows voices or local numbered WAVs, spoken overrides, a pronunciation glossary and optional game audio mixing. `mc-video` now prints non-ASCII subtitles as UTF-8 on Windows.
+
+## 0.15.0 (2026-12-14, mc-modding)
+
+- `mc-scaffold` (beta, Lite and Full): check local JDK and Gradle files, turn an idea into a feature brief and a pinned Fabric Java starter in an empty directory, and compare jar contents and SHA-256 with the project and tested artifact. Gradle build and gameplay remain unverified. `mc-intake` now targets existing projects.
+- Scope and roadmap define token and time goals and separate stage checks from fresh-install acceptance trials.
+
 ## 0.14.0 (2026-12-14, mc-modding)
 
 - `mc-readme` (beta, Lite and Full): write or audit project READMEs and mod listings, collect listed Modrinth versions from a snapshot, check local links, and refresh marked status sections without replacing handwritten text.

@@ -1,0 +1,25 @@
+{
+  "kokoro": {
+    "engine": "cli",
+    "locale": "en-US",
+    "model": "<models>/kokoro-v1.0.onnx",
+    "speaker": "af_sarah",
+    "command": ["<bin>/kokoro-tts", "{input}", "{output}", "--model", "{model}", "--voices", "<models>/voices-v1.0.bin", "--voice", "{speaker}", "--lang", "en-us"]
+  },
+  "piper": {
+    "engine": "cli",
+    "locale": "en-US",
+    "model": "<models>/en_US-lessac-medium.onnx",
+    "command": ["<bin>/python", "-I", "-m", "piper_tts", "--model", "{model}", "--input-file", "{input}", "--output-file", "{output}"]
+  },
+  "flite": {
+    "engine": "cli",
+    "locale": "en-US",
+    "command": ["<bin>/ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi", "-i", "flite=textfile={input}:voice=slt", "{output}"]
+  },
+  "mandarin-tw": {
+    "engine": "windows",
+    "locale": "zh-TW",
+    "speaker": "Microsoft Hanhan Desktop"
+  }
+}

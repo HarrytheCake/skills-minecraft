@@ -52,7 +52,7 @@ def portable_files(folder):
     files = []
     for path in folder.rglob('*'):
         relative = path.relative_to(folder)
-        if '__pycache__' in relative.parts or path.suffix in ('.pyc', '.pyo'):
+        if {'__pycache__', '.gradle', 'build'}.intersection(relative.parts) or path.suffix in ('.pyc', '.pyo'):
             continue
         if path.is_symlink() or path.resolve() != path:
             raise ValueError(f'redirected skill content: {path}')
@@ -63,17 +63,22 @@ def portable_files(folder):
     return files
 
 
+def payload(root, skills):
+    files = {root / name: Path(name) for name in ('LICENSE', 'NOTICE')}
+    for name, folder in skills.items():
+        for relative in portable_files(folder):
+            files[folder / relative] = Path('skills') / name / relative
+    return files
+
+
 def export(root, profile, out):
     skills = profile_skills(root, profile)
     out = out.resolve()
     if out.exists() and (not out.is_dir() or any(out.iterdir())):
         raise ValueError('output must be a new or empty directory')
-    files = {root / name: Path(name) for name in ('LICENSE', 'NOTICE')}
-    for name, folder in skills.items():
-        if out.is_relative_to(folder):
-            raise ValueError('output cannot be inside a skill')
-        for relative in portable_files(folder):
-            files[folder / relative] = Path('skills') / name / relative
+    if any(out.is_relative_to(folder) for folder in skills.values()):
+        raise ValueError('output cannot be inside a skill')
+    files = payload(root, skills)
     out.mkdir(parents=True, exist_ok=True)
     for src, relative in files.items():
         target = out / relative
@@ -86,9 +91,16 @@ def export(root, profile, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('profile', choices=['lite', 'full'])
-    parser.add_argument('--out', required=True, type=Path)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument('--out', type=Path)
+    action.add_argument('--size', action='store_true', help='measure uncompressed export bytes without writing files')
     args = parser.parse_args()
     try:
+        if args.size:
+            files = payload(ROOT, profile_skills(ROOT, args.profile))
+            size = sum(path.stat().st_size for path in files)
+            print(f'{args.profile}: {size} bytes, {len(files)} files (uncompressed export only; external tools and caches excluded)')
+            return
         count = export(ROOT, args.profile, args.out)
     except (OSError, ValueError, KeyError) as exc:
         parser.error(str(exc))

@@ -4,6 +4,7 @@ import json
 import math
 from pathlib import Path
 import subprocess
+import sys
 
 
 def timestamp(ms):
@@ -83,6 +84,8 @@ def main():
     try:
         cuts = json.loads(args.cuts.read_text(encoding='utf-8'))
         duration, captions = timeline(cuts)
+        if hasattr(sys.stdout, 'reconfigure'):
+            sys.stdout.reconfigure(encoding='utf-8')
         print(captions)
         if args.render:
             render(args.source, cuts, args.render, duration, captions, args.mute)
