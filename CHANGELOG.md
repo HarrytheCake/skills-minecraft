@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0 (2026-12-14, mc-modding)
+
+- `mc-readme` (beta, Lite and Full): write or audit project READMEs and mod listings, collect listed Modrinth versions from a snapshot, check local links, and refresh marked status sections without replacing handwritten text.
+- English and Chinese READMEs now show main-branch CI, manifest-derived profile counts and versions, agent verification and optional integration requirements. `python scripts/readme_status.py --check` detects drift offline.
+
 ## 0.13.0 (2026-12-14, mc-creator only)
 
 - Full adds `mc-cinematics` (beta): opt-in ImmersiveCinematics Editor MCP setup, local bridge diagnostic, shot planning and revision-aware timeline edits. Recording is separate.

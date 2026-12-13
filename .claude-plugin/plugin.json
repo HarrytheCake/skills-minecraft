@@ -1,7 +1,7 @@
 {
   "name": "mc-modding",
-  "version": "0.12.0",
-  "description": "Lite: build, test and publish Minecraft mods and modpacks. Includes in-game art, packs, quests, balancing and release automation. Also the development tools for Full.",
+  "version": "0.14.0",
+  "description": "Lite: build, test, document and publish Minecraft mods and modpacks. Includes in-game art, quests, balancing, GitHub READMEs and release automation. Also the development tools for Full.",
   "author": {
     "name": "HarrytheCake"
   },
@@ -40,6 +40,7 @@
     "./skills/beta/mc-sides",
     "./skills/beta/mc-gametest",
     "./skills/beta/mc-datagen",
+    "./skills/beta/mc-readme",
     "./skills/beta/mc-mod-ci",
     "./skills/beta/mc-pack-ci",
     "./skills/beta/mc-inspect",
