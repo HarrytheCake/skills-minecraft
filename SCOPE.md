@@ -22,7 +22,7 @@ A new skill or a change goes in when it clears all three:
 
 ## Profiles
 
-- **Lite** is the root `mc-modding` plugin. It includes building and publishing the playable mod or pack: in-game art, quests and balance, testing, CI, release notes and artifact uploads.
+- **Lite** is the root `mc-modding` plugin. It includes building and publishing the playable mod or pack: in-game art, quests and balance, testing, CI, project READMEs and storefront descriptions, release notes and artifact uploads.
 - **Full** adds `creator/` (`mc-creator`). Its work starts with explaining or promoting the release outside the game: player tutorials, editing gameplay footage and preparing or delivering approved social posts. A mod upload never authorizes a social post. Keep provider credentials and project-specific automation outside the skills.
 - **MCP is optional.** Add a connector only for a demonstrated gap in the script or CLI workflow. Put a dev-client bridge in Lite, editor and social integrations in the creator add-on. Document opt-in setup, a capability check, separate preview and write operations and a fallback without MCP. Installation must not start a server or authorize publication.
 

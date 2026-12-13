@@ -1,32 +1,62 @@
-# skills-minecraft: agent skills for Minecraft mod development
+# Minecraft Modding Skills
 
-English | [简体中文](README.zh-CN.md)
+<!-- AUTO:badges:start -->
 
-Skills for working on Minecraft mods and modpacks across projects, loaders and versions: Fabric, NeoForge and Forge, from 1.20.1 to 26.x. They hold what is the same in every project. Each project's own agent file (`AGENTS.md`, `CLAUDE.md`, …) holds its remotes, release steps and rules.
+[![Checks on main](https://github.com/HarrytheCake/skills-minecraft/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/HarrytheCake/skills-minecraft/actions/workflows/check.yml)
+[![Lite: 24 skills](https://img.shields.io/badge/Lite-24%20skills-216e4e)](#lite)
+[![Full: 28 skills](https://img.shields.io/badge/Full-28%20skills-5145a5)](#full)
+[![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-40536b)](LICENSE)
 
-The skills use the open **Agent Skills** format (one folder per skill with a `SKILL.md`: `name` + `description` frontmatter, then plain Markdown), so they work with any model and any agent that reads skills. Pick **one** install route per agent: two routes give every skill twice.
+<!-- AUTO:badges:end -->
+
+**English** · [简体中文](README.zh-CN.md) · [Install](#install) · [Skills](#skills) · [Verification](#verification) · [Changelog](CHANGELOG.md)
+
+Give your coding agent a way to check a Minecraft project before it changes it. Port a Fabric mod, trace a NeoForge crash, check a Forge release, or turn a working build into a player guide and a short showcase.
 
 ## Choose a profile
 
-- **Lite** (`mc-modding`) builds, tests and publishes mods and modpacks. It includes in-game art, quests, balancing and release automation. Existing plugin users already have Lite.
-- **Full** adds `mc-creator` for [player guides, cinematic shots, video editing and social announcements](#full-only-creator-beta). Install both plugins, once each. To return to Lite, uninstall only `mc-creator` in the same scope and restart the agent. Neither profile starts an MCP server or connects a social account.
+<!-- AUTO:profiles:start -->
 
-These are install choices, not modes you switch in a prompt. A clone contains both. Beta means a skill is still settling, not that it requires Full.
+| Profile | Plugins in this checkout | Skills | Of which beta |
+|---|---|---:|---:|
+| **Lite** | [`mc-modding` 0.14.0](.claude-plugin/plugin.json) | 24 | 10 |
+| **Full** | [`mc-modding` 0.14.0](.claude-plugin/plugin.json) + [`mc-creator` 0.13.0](creator/.claude-plugin/plugin.json) | 28 | 14 |
+
+<!-- AUTO:profiles:end -->
+
+### Lite
+
+**Build and ship a mod or modpack.** Includes code, tests, in-game art, quests, balancing, READMEs and release workflows. If you already use `mc-modding`, you have Lite.
+
+> Try it: “Check the loaders and versions in our README against the published files. Flag anything we claim to support but haven’t tested.”
+
+### Full
+
+**Add a player guide or showcase.** Full includes Lite and the [creator skills](#full-only-creator-beta) for directing camera shots, editing footage and reviewing social posts. The add-on starts no servers and connects no accounts on install.
+
+> Try it: “Plan a six-second reveal for this machine. Show the input, activation and result. I don’t have an editor connected.”
+
+Choose at install time. **Beta** describes maturity, not the profile. The counts above come from the manifests on this branch; the live check badge tracks pushes to `main`.
 
 ## Install
 
-The commands below start with Lite. For Full, add the creator plugin in the same scope. Both plugin inventories were checked with a local Claude Code marketplace. The other client-specific Full routes are unverified; use the filtered export for an exact selection.
+Use **one** route per agent. With Claude Code, install Lite first:
 
-### Claude Code (plugin, updates itself)
-
-```
+```sh
 claude plugin marketplace add HarrytheCake/skills-minecraft
 claude plugin install mc-modding@skills-minecraft
-# Full only:
+```
+
+For Full, add the creator plugin in the same scope:
+
+```sh
 claude plugin install mc-creator@skills-minecraft
 ```
 
-Add `--scope project` (shared settings) or `--scope local` (this checkout only) to turn it on for one project.
+Add `--scope project` (shared settings) or `--scope local` (this checkout only) for one project. Start a new session and try a prompt above. To return to Lite, uninstall only `mc-creator` in the same scope and restart.
+
+<details>
+<summary><strong>Codex, GitHub Copilot, Gemini CLI and Antigravity</strong></summary>
 
 ### Codex (plugin, updates at startup)
 
@@ -53,7 +83,7 @@ In VS Code: **Chat: Install Plugin From Source**, then `https://github.com/Harry
 ```
 gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/dev
 gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/art
-gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/beta   # optional
+gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path skills/beta
 # Full only:
 gemini skills install https://github.com/HarrytheCake/skills-minecraft.git --path creator/skills/beta
 ```
@@ -71,7 +101,10 @@ agy plugin install ./skills-minecraft/creator
 
 Already using the Claude Code plugin? `agy plugin import claude` copies it over instead.
 
-### Folder installs (DeepSeek Harness, npx skills and others)
+</details>
+
+<details>
+<summary><strong>Folder installs (DeepSeek Harness, npx skills and others)</strong></summary>
 
 From a clone with Python 3.9+, run **one** command. Choose a new or empty output directory outside the checkout:
 
@@ -86,9 +119,22 @@ Copy the folders inside the exported `skills/` into your agent's skills director
 
 Point the agent at the skill it needs from your project's agent file, e.g. in `AGENTS.md`: "Before porting a mod, read `https://github.com/HarrytheCake/skills-minecraft/blob/main/skills/dev/mc-porting/SKILL.md`." Or paste the `SKILL.md` into the conversation.
 
+</details>
+
+## Verification
+
+| Area | Checked | Not verified here |
+|---|---|---|
+| Claude Code | Local marketplace install, automatic triggers and reverting to Lite | Plugin installs in other clients |
+| Folder exports | Exact Lite and Full contents, standalone scripts | Automatic selection in every downstream agent |
+| Video | FFmpeg renders with and without audio, caption timing | Live in-game editor preview |
+| Social posts | Offline previews, simulated submissions, timeout and duplicate handling | Live accounts, delivery and moderation |
+
+See the [test notes](docs/PLAN.md). To [report an issue](https://github.com/HarrytheCake/skills-minecraft/issues), include the agent, install route, game version and loader. Remove personal details from logs first.
+
 ## Skills
 
-All skills can be picked up by the agent when the task matches; you can also call them by name (`/<name>` where the agent supports it).
+Each folder is a standalone **Agent Skill**. Describe the task in plain language, or invoke a skill by name if your agent supports it. Keep project-specific remotes and release rules in your project’s agent file.
 
 ### dev
 
@@ -100,35 +146,36 @@ All skills can be picked up by the agent when the task matches; you can also cal
 | [`mc-crash-diagnosis`](skills/dev/mc-crash-diagnosis/SKILL.md) | A crash, a mixin failure, a mod that won't load, or a mod conflict |
 | [`mc-instance`](skills/dev/mc-instance/SKILL.md) | Reading or changing a Prism Launcher instance: mods, configs, logs |
 | [`mc-licence-check`](skills/dev/mc-licence-check/SKILL.md) | Shipping, bundling, porting or borrowing from someone else's mod, code, art or text |
-| [`mc-library-choice`](skills/dev/mc-library-choice/SKILL.md) | Choosing libraries and APIs for a mod or pack by scope: loader API only, or config/UI/transfer/multiblock/rendering libraries, Create/AE2/GregTech addons, KubeJS/ProbeJS/packwiz; a catalogue by need with a live-check script |
-| [`mc-resource-pack`](skills/dev/mc-resource-pack/SKILL.md) | Making, porting or fixing a resource pack or a mod's `assets/`: pack formats, models, item definitions, GUI sprites, sounds, lang; missing textures or models; a checker for packs, zips and mod jars |
-| [`mc-datapack`](skills/dev/mc-datapack/SKILL.md) | Making, porting or fixing a datapack or a mod's `data/`: functions, tags, recipes, loot tables, worldgen, the 1.21 folder renames; with the same checker |
-| [`mc-mixin`](skills/dev/mc-mixin/SKILL.md) | Writing or reviewing mixins: API first, the lightest injector (MixinExtras before `@Redirect`/`@Overwrite`), loud failures, mixing into other mods, side-correct configs; links to the official docs and a checker for configs and risky injectors |
-| [`mc-performance`](skills/dev/mc-performance/SKILL.md) | Lag, stutter, low FPS or TPS: a repeatable scene, baseline runs, spark/JFR profiling, the usual fixes in render and tick code, and a frame-time comparison that knows the noise |
-| [`mc-translation`](skills/dev/mc-translation/SKILL.md) | Player-visible text and its languages: key naming, `Component.translatable` arguments, en_us fallback, layouts for long and CJK text, translators; a checker for every lang file |
-| [`mc-mod-compat`](skills/dev/mc-mod-compat/SKILL.md) | Working with other mods without requiring them: declaring them, compile-only dependencies, isolated compat code, plugin entrypoints (Mod Menu, JEI, REI, EMI, Jade); a checker for undeclared and unsafe references |
+| [`mc-library-choice`](skills/dev/mc-library-choice/SKILL.md) | Choosing loader APIs, shared libraries or pack tools and checking their current availability |
+| [`mc-resource-pack`](skills/dev/mc-resource-pack/SKILL.md) | Fixing missing textures, models, sprites, sounds or language files in a pack or mod jar |
+| [`mc-datapack`](skills/dev/mc-datapack/SKILL.md) | Checking pack formats, folder names, functions, tags, recipes, loot and world generation |
+| [`mc-mixin`](skills/dev/mc-mixin/SKILL.md) | Choosing an injection point, checking side-specific configs or reviewing risky injectors |
+| [`mc-performance`](skills/dev/mc-performance/SKILL.md) | Reproducing lag, profiling with spark or JFR, and comparing frame times against baseline noise |
+| [`mc-translation`](skills/dev/mc-translation/SKILL.md) | Checking translation keys, arguments, fallback text and layouts for longer strings or CJK |
+| [`mc-mod-compat`](skills/dev/mc-mod-compat/SKILL.md) | Adding optional integrations such as JEI or Jade without introducing a hard dependency |
 
 ### art
 
 | Skill | Use it when |
 |---|---|
-| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | Making or reviewing vanilla-style models and pixel textures, with a texture checker (size, animation, palette, noise, light direction; previews and a 3×3 tiling wall); style files for GregTech, Mekanism, AE2, Create, generic tech and magic, measured from the mods themselves, multiblocks included |
+| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | Creating models and pixel textures in vanilla or mod-specific styles. Check palette, lighting and tiling with generated previews. |
 
 ### beta
 
-First drafts and general game-development skills that weren't written for Minecraft. They work, but may change, gain Minecraft-specific parts, or move out.
+Included in both profiles. These skills are still evolving or apply beyond Minecraft.
 
 | Skill | Use it when |
 |---|---|
-| [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | Designing or reviewing a mod's screens, menus and HUD: scaled-grid layout, vanilla panel and sprite metrics, text that fits every language, checks at every GUI scale |
-| [`mc-sides`](skills/beta/mc-sides/SKILL.md) | Getting client and server sides right: client code kept off dedicated servers, a mod's side declarations, networking when one side lacks the mod, pack side flags; a checker that compares jars, packwiz/`.mrpack` flags and Modrinth's side fields |
-| [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | Automated tests: JUnit for logic, GameTests in a headless world, Fabric client game tests, CI; which API each loader and version uses |
+| [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | Laying out screens, menus and HUDs across GUI scales and languages |
+| [`mc-sides`](skills/beta/mc-sides/SKILL.md) | Checking client-only code, network assumptions and side declarations in jars and packs |
+| [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | Choosing JUnit, headless GameTests or client tests for a loader and wiring them into CI |
 | [`mc-datagen`](skills/beta/mc-datagen/SKILL.md) | Generating models, loot tables, recipes, tags and lang from code, and keeping the output in step with it |
-| [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | Automating a mod's builds and releases: GitHub Actions, GitHub releases once per version, Modrinth/CurseForge publishing, secrets; a workflow template and a release-setup checker |
-| [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | Automating a modpack's releases with packwiz: update channel, `.mrpack` export, GitHub release, Modrinth upload with a token-testing dry run, checking the release after it's out |
-| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | Getting a modpack's facts before writing for it: mods, real item and fluid IDs with names, tags, recipes (what makes or uses an item), existing FTB Quests and their broken references; a mod's texture style and file-defined multiblocks measured, with a scrubbed hand-off to an outside agent; read-only, with queries and a freshness check |
-| [`mc-quests`](skills/beta/mc-quests/SKILL.md) | Writing or changing FTB Quests books (1.20.1 and 1.21.1 lines) through a JSON working copy: three-way merge that never overwrites hand or in-game edits, new quests with automatic layout learned from the chapter or from other packs, checks for broken dependencies and unknown items |
-| [`game-balancing`](skills/beta/game-balancing/SKILL.md) | Balancing numbers, difficulty, economies, drop rates or matchups, with a Python toolkit (win rates, Elo, Monte Carlo, exploit search, playtests) |
+| [`mc-readme`](skills/beta/mc-readme/SKILL.md) | Writing READMEs and mod listings, adding GitHub badges, refreshing compatibility tables and checking local links across translations |
+| [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | Building and publishing a mod to GitHub, Modrinth or CurseForge with release checks |
+| [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | Exporting a packwiz `.mrpack`, testing credentials and verifying a published pack |
+| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | Reading real IDs, recipes, quests, texture patterns and multiblock definitions without editing a pack |
+| [`mc-quests`](skills/beta/mc-quests/SKILL.md) | Editing FTB Quests with automatic layout, three-way merges and reference checks |
+| [`game-balancing`](skills/beta/game-balancing/SKILL.md) | Simulating progression, drop rates, difficulty and economies before a playtest |
 
 ### Full only: creator (beta)
 
@@ -149,9 +196,19 @@ Full works without connected accounts. None of the following projects is bundled
 
 ## Contributing
 
-Read [`AGENTS.md`](AGENTS.md) (how skills here are written) and [`SCOPE.md`](SCOPE.md) (what gets in). `python scripts/check_skills.py` checks the format; CI runs it on every push. Plans: [`docs/PLAN.md`](docs/PLAN.md).
+After a manifest change, preview `python scripts/readme_status.py` and add `--write` to refresh only the marked sections in both languages. CI checks for stale status and broken local links.
+
+```sh
+python scripts/check_skills.py
+python scripts/readme_status.py --check
+python -m unittest discover -s tests
+```
+
+Read [`AGENTS.md`](AGENTS.md) (how skills here are written) and [`SCOPE.md`](SCOPE.md) (what gets in). Plans: [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Licence and credits
+
+Status badges use [GitHub Actions](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge) and [badges/shields](https://github.com/badges/shields). `mc-readme` reads release snapshots using the [Modrinth version schema](https://docs.modrinth.com/api/operations/getprojectversions/).
 
 The plugin layout follows [mattpocock/skills](https://github.com/mattpocock/skills). [sikadi233-hub/minecraft-dev](https://github.com/sikadi233-hub/minecraft-dev) and [mc-dev](https://github.com/sikadi233-hub/mc-dev) inspired the intake questions and version groupings. [biliup/biliup](https://github.com/biliup/biliup) informed the distinction between submission and publication; it is not a bundled provider.
 

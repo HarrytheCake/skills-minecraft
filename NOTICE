@@ -41,6 +41,13 @@ Credits for material used:
   and on Minecraft's own textures (mc-inspect's inspect_textures.py and inspect_multiblock.py). Drafted by an outside
   AI agent from those numbers and contact sheets, then reviewed. No texture, model or text from any mod is included;
   mod names belong to their authors.
+- skills/beta/mc-readme: GitHub, "About READMEs"
+  (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes),
+  "Adding a workflow status badge" (https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge)
+  and "Workflow syntax for GitHub Actions" (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax);
+  Shields.io contributors, "Static Badge" (https://shields.io/badges/static-badge; https://github.com/badges/shields);
+  Modrinth, "List project versions" (https://docs.modrinth.com/api/operations/getprojectversions/).
+  Badge syntax and version fields only; no upstream code or documentation copied.
 - creator/skills/beta/mc-cinematics: SanZiNEO and contributors, ImmersiveCinematics
   (https://github.com/SanZiNEO/ImmersiveCinematics) and ImmersiveCinematicsEditor
   (https://github.com/SanZiNEO/ImmersiveCinematicsEditor), editor MCP tool schemas and local bridge protocol.

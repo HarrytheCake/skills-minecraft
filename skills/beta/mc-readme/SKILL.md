@@ -1,0 +1,16 @@
+---
+name: mc-readme
+description: "Write or audit a repository README, Modrinth or CurseForge description. Add live GitHub badges, generated compatibility or release tables, or synchronize README translations."
+metadata:
+  status: beta
+---
+
+# Write a README people can act on
+
+**Beta:** follows [GitHub’s README guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes), [Actions badges](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge), [Shields.io](https://shields.io/badges/static-badge) and [Modrinth’s version schema](https://docs.modrinth.com/api/operations/getprojectversions/). Live platform responses are *(unchecked)*; the helpers run offline.
+
+1. **Choose the reader and the first successful action.** Read the current README, translations, project instructions, manifests, build configuration, licence, credits and release workflow. Identify the installable artifact and distinguish the checkout from the latest public release. For a mod, verify Minecraft version, loader, required dependencies and which side needs it. For a library, confirm the coordinate and one working call. Done when every proposed claim has a source or is explicitly unknown.
+2. **Write the short route first.** Start with the outcome, an approved screenshot if useful, the supported download and the shortest working install with a visible success check. Pick the closest starting point: [mod](templates/mod.md), [pack](templates/modpack.md), [library](templates/library.md) or [multi-module](templates/multi-module.md). Adapt it rather than replacing an existing README wholesale. For other repositories use their real artifacts and targets. Keep configuration, troubleshooting, build and contribution details below the quick start. Link support, licence, and the upstream repositories behind borrowed work with what each contributed. Done when no sample text, invented features or private details remain.
+3. **Add status when requested.** For live build, release or download indicators, use [badges](BADGES.md). For compatibility, module health or roadmap automation, follow [generated status](STATUS.md). Keep build, tested and released evidence separate. A status without its scope or source isn't ready to show. Keep handwritten sections outside generated markers.
+4. **Adapt the destination.** For multiple languages or storefronts, follow [translations and listings](MULTILINGUAL.md). Preserve local prose and links; align commands, support claims, release channels and credits. Deliver drafts, not a live listing change.
+5. **Check as a new reader.** From this skill directory run `python scripts/check_readme.py <README.md> [<README.zh-CN.md> ...]` ([checker](scripts/check_readme.py)). Review its limits before reporting results. Inspect the rendered Markdown, badges and external links separately where available. Re-run the install/build example in a clean environment when authorized; report what ran and what remains unchecked. Done = local checks exit 0, generated sections are current, and the diff preserves unrelated edits. Never publish or trigger a release just to test the instructions.

@@ -17,5 +17,7 @@ jobs:
           python-version: "3.12"
       - name: Skill format (Agent Skills, all agents)
         run: python scripts/check_skills.py
-      - name: Script tests (made-up packs and quest books)
+      - name: README status and local links (English and Chinese)
+        run: python scripts/readme_status.py --check
+      - name: Script tests
         run: python -m unittest discover -s tests

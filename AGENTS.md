@@ -8,7 +8,7 @@ For anyone (person or agent) adding or changing a skill.
 - Within that root, one skill = one folder `skills/<bucket>/<name>/` with a `SKILL.md`; long reference goes in a sibling file the `SKILL.md` points at (e.g. `mc-porting/BOUNDARIES.md`), scripts in `scripts/` inside the skill folder.
 - Buckets: `dev` (code, builds, tests, instances), `art` (models, textures, sounds), `beta` (general game-development skills not written for Minecraft, or skills still settling; frontmatter `metadata:` → `status: beta` and a **Beta** note under the title). A skill leaves `beta` by moving to its topic bucket and dropping both marks. A new bucket needs a reason in `SCOPE.md`.
 - List each skill in its own plugin's `.claude-plugin/plugin.json` and matching `.antigravity-plugin/plugin.json` using plugin-relative paths. Link it from the repository's `README.md` and every translation (`README.zh-CN.md`). Bump both copies of the affected plugin version and its entry in the root `.claude-plugin/marketplace.json`; add a `CHANGELOG.md` line for every change that ships.
-- `python scripts/check_skills.py` passes before every commit (CI runs it too).
+- After changing a plugin version or skill list, preview `python scripts/readme_status.py`, then use `--write` to refresh the marked sections in both READMEs. `python scripts/readme_status.py --check` and `python scripts/check_skills.py` must pass before a commit; CI checks both.
 
 ## How a skill is written
 

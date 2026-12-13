@@ -1,0 +1,19 @@
+name: README status
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Verify the reviewed Modrinth snapshot and local links
+        env:
+          PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+        run: |
+          python scripts/collect_status.py docs/versions.json --project "$PROJECT_ID" --out "$RUNNER_TEMP/versions.md"
+          python scripts/update_readme.py README.md compatibility "$RUNNER_TEMP/versions.md" --check
+          python scripts/check_readme.py README.md
