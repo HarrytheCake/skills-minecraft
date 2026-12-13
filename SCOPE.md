@@ -10,6 +10,20 @@ A new skill or a change goes in when it clears all three:
 2. **Works in more than one project.** It applies to Minecraft modding in general, or to at least two of the author's projects. One project's procedure belongs in that project's `.claude/skills/`.
 3. **Can't be looked up cheaply.** A fact one command or one file shows (a version number, a pack format) is pointed at, not copied.
 
+## Token efficiency and time to completion
+
+**Fewer agent tokens and less time to the same verified result are product goals for both Lite and Full.** A shorter prompt is not a saving if the agent needs more retries, the user does more work, or a required test is skipped.
+
+- Keep always-loaded descriptions short. Load references only for the task at hand. Use repeatable scripts for measurements and checks; return a concise verdict and the location of detailed evidence rather than entire logs.
+- Reuse verified artifacts while their inputs are unchanged. Invalidate them when the build, configuration or source changes. Preserve review, permission and publication checks even on retries.
+- Compare against the same task without the skills before claiming savings. Report completion, tokens, elapsed time and human intervention together. See the [workflow evaluation criteria](docs/PLAN.md#workflow-readiness-and-efficiency).
+
+## Total toolkit size
+
+**Minimize the total download and disk space needed for the user's task, not just the size of the skills.** Full adds capabilities, not a requirement to install every backend. Count the selected profile, runtimes, build caches, optional tools, model weights and temporary working space. Show the cold setup and what is actually missing on this machine separately. Count shared dependencies once, mark unknowns and ask before substantial downloads.
+
+Reuse suitable installed tools first. For a thumbnail, a real screenshot and local title may suffice. If generation is needed and the user accepts the cost and specific upload, hosted GPT Image can replace a multi-gigabyte local model. Keep local generation available for offline or private work. A disk budget never authorizes a network transfer or spending.
+
 ## In scope
 
 - Fabric, NeoForge, Forge (1.20.1 and newer first; older lines only when a project needs them).

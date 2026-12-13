@@ -1,0 +1,26 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+group = '@PACKAGE@'
+version = mod_version
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+
+tasks.named('wrapper') {
+    gradleVersion = project.gradle_version
+}
+
+tasks.named('processResources') {
+    filteringCharset = 'UTF-8'
+    def pins = [version: mod_version, minecraft: minecraft_version, loader: loader_version, java: java_version]
+    inputs.properties(pins)
+    filesMatching('fabric.mod.json') {
+        filter(org.apache.tools.ant.filters.ReplaceTokens, tokens: pins)
+    }
+}
