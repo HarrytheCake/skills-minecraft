@@ -41,6 +41,17 @@ Credits for material used:
   and on Minecraft's own textures (mc-inspect's inspect_textures.py and inspect_multiblock.py). Drafted by an outside
   AI agent from those numbers and contact sheets, then reviewed. No texture, model or text from any mod is included;
   mod names belong to their authors.
+- creator/skills/beta/mc-cinematics: SanZiNEO and contributors, ImmersiveCinematics
+  (https://github.com/SanZiNEO/ImmersiveCinematics) and ImmersiveCinematicsEditor
+  (https://github.com/SanZiNEO/ImmersiveCinematicsEditor), editor MCP tool schemas and local bridge protocol.
+- creator/skills/beta/mc-social-publish: yikart and contributors, AiToEarn (https://github.com/yikart/AiToEarn),
+  agent MCP connection, upload and publishing interfaces; dreammis and contributors, social-auto-upload
+  (https://github.com/dreammis/social-auto-upload), per-platform CLI flags and account check behavior.
+  These optional integrations use separately installed or authorized tools; no upstream software is bundled.
+- docs/PLAN.md: BiliUp contributors, "biliup" (https://github.com/biliup/biliup), README, licence and CLI uploader
+  source reviewed as an integration candidate. No code or binaries bundled.
+- creator/skills/beta/mc-video: FFmpeg developers, "FFmpeg Filters" (https://ffmpeg.org/ffmpeg-filters.html)
+  and "ffprobe Documentation" (https://ffmpeg.org/ffprobe.html). FFmpeg is an optional external program, not bundled.
 - Repository layout and plugin packaging follow mattpocock/skills (MIT, https://github.com/mattpocock/skills).
 - The idea of a batched intake step and of version "bands" came from sikadi233-hub/minecraft-dev
   (Apache-2.0) and sikadi233-hub/mc-dev (MIT). No text or code was copied from either.

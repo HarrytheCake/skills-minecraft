@@ -66,6 +66,28 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - Quest books mix hand, in-game and script edits: `mc-quests` never overwrites them (three-way merge, plan before `--apply`, backups, refuse on conflict). Keep that guarantee in any change.
 - Packs used for testing are other people's work: findings in them stay out of reports and fixtures; only numbers are measured from them.
 
+## Lite and Full (0.12.0)
+
+- Lite = `mc-modding`. Full adds `mc-creator` without replacing or duplicating development skills. Use the plugin manifests for discovery and `scripts/export_profile.py` for filtered folder installs. The add-on is optional even for release automation.
+- A release has two separate audiences: players need reproducible steps, and an announcement needs matching footage and a verified public link. The beta creator skills take a local release brief or independent inputs. Reuse the version and sources, not private project files. Test the guide against a released build, the edit on approved footage, and the social flow on a user-selected platform before graduating them. The custom adapter contract remains available alongside the opt-in routes below.
+- Local checks: in separate Claude Code sessions with invented release details, `mc-guide` marked a missing replay, the trailer and social requests selected `mc-video` and `mc-social-publish`, and `mc-mod-ci` remained available before and after removing the add-on. The text-only announcement didn't have enough inputs for a digest and wasn't sent. Real-project replay, platform delivery and non-Claude client discovery still need verification.
+- Gate future MCP work on a demonstrated gap. Phase 3 belongs to Lite; optional editor or social connectors belong in `creator/`. Each needs explicit setup, a capability check, a workflow without MCP and a separate authorization step for publication.
+
+### Full integrations (mc-creator 0.13.0)
+
+- Before recording, FFmpeg cannot reposition a Minecraft camera. `mc-cinematics` uses the upstream ImmersiveCinematics Editor MCP tools to direct shots. A saved timeline is not a captured video. Verify a real editor session, script validation and framing before graduating the skill.
+- The original generic publishing adapter had no channel implementation. The first two routes are AiToEarn through an authorized regional MCP client and Social-Auto-Upload through an installed CLI. No services are installed by the skills. An authenticated session does not identify the intended channel, and a successful CLI exit does not prove publication. Require independent account and status checks. Test only with explicit permission for the precise audience; never use a public-only route for a private trial.
+
+- Claude Code local marketplace check: in a fresh session against an isolated datapack validated against a vanilla jar, `mc-cinematics` triggered but initially guessed the function path. After requiring cue lookup and enabling file discovery, it read the correct function and delivered the offline shot list. `mc-social-publish` triggered and rejected a private scheduled CLI job, explaining the missing MCP capabilities and approval. No live editor, login or submission was tested.
+
+### Deferred Bilibili candidate: BiliUp (Full only, unchecked locally)
+
+Consider the external [BiliUp CLI](https://github.com/biliup/biliup) for an operator-selected Bilibili adapter, not its recording service. It is not bundled or enabled. The [MIT licence](https://github.com/biliup/biliup/blob/master/LICENSE) and [README](https://github.com/biliup/biliup/blob/master/README.md) commercial-use warning conflict. Clarify that discrepancy before recommending commercial use.
+
+- Check the installed CLI's help and independently confirm the authenticated account. Keep the cookie file outside the repository, staging directory and logs. Use only footage the user is authorized to publish.
+- Before implementing delivery, extend the approved preview to cover Bilibili-specific metadata (title, category, tags, rights/source, cover and parts). Reject an unsupported audience or schedule instead of substituting a default.
+- The [uploader source](https://github.com/biliup/biliup/blob/master/crates/biliup-cli/src/uploader.rs) distinguishes transfer checkpoints from archive status. Submission isn't publication. Reconcile against the correct account's submissions, save a stable AV/BV identifier and query status until the target state is confirmed. Pending moderation, missing ID or an ambiguous match must block a second upload. Verify this on an authorized test account before shipping an adapter.
+
 ## Phase 2: tools inside the skills (after phase 1 has been used for a while)
 
 Only for things a skill keeps having to rebuild by hand:

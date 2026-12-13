@@ -12,8 +12,8 @@ Checks per skill folder (any folder under skills/ that holds a SKILL.md):
   - links to files inside the skill folder point at files that exist
   - scripts with the same file name in several skills are identical copies
 And for the repo:
-  - .claude-plugin/plugin.json lists exactly the skill folders, its version matches marketplace.json, and
-    .antigravity-plugin/plugin.json (Antigravity's copy) has the same name, version and skill list
+  - each plugin lists exactly its own skill folders, agrees with its mirror and marketplace entry,
+    and Full adds the creator skills to Lite without duplicates
   - the README and every translation (README.<lang>.md) link every skill
   - nothing `git add -A` would publish is build output (.pyc, __pycache__, .class, .jar) or holds an absolute
     local path (C:\\…, /home/…, /Users/…)
@@ -25,8 +25,9 @@ import re
 import subprocess
 import sys
 
+from export_profile import NAME, PLUGINS, plugin_skills, portable_files
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 KNOWN_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools",
               "disable-model-invocation", "user-invocable", "whenToUse"}
 LINK = re.compile(r"\]\(([^)#\s]+)(#[^)]*)?\)")
@@ -67,7 +68,56 @@ def frontmatter(path):
     return fields, "\n".join(lines[end + 1:])
 
 
-skill_files = sorted((ROOT / "skills").rglob("SKILL.md"))
+def read_manifest(path):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            return data
+        err(path, "expected an object")
+    except (OSError, ValueError) as exc:
+        err(path, str(exc))
+    return {}
+
+
+market_path = ROOT / ".claude-plugin/marketplace.json"
+entries = read_manifest(market_path).get("plugins", [])
+if not isinstance(entries, list) or not all(isinstance(e, dict) for e in entries):
+    err(market_path, "expected a list of plugins")
+    entries = []
+if len(entries) != len(PLUGINS) or {e.get("name") for e in entries} != set(PLUGINS):
+    err(market_path, "expected one entry per profile plugin")
+
+skill_files = []
+for plugin_name, source in PLUGINS.items():
+    base = ROOT / source
+    path = base / ".claude-plugin/plugin.json"
+    plugin = read_manifest(path)
+    mirror = base / ".antigravity-plugin/plugin.json"
+    if read_manifest(mirror) != plugin:
+        err(mirror, "differs from plugin.json")
+    if plugin.get("name") != plugin_name or not plugin.get("version"):
+        err(path, f"expected {plugin_name} and a version")
+    for entry in entries:
+        if entry.get("name") == plugin_name:
+            if entry.get("source") != source or entry.get("version") != plugin.get("version"):
+                err(market_path, f"wrong source or version for {plugin_name}")
+            if 'skills' in entry or 'mcpServers' in entry or 'dependencies' in entry:
+                err(market_path, 'declare components in the plugin, not the marketplace')
+    if plugin_name == 'mc-modding' and plugin.get('dependencies'):
+        err(path, 'Lite must install independently of other plugins')
+    if (base / '.mcp.json').exists() or 'mcpServers' in plugin:
+        err(path, "MCP setup must be opt-in, not loaded on plugin install")
+    actual = {p.parent for p in (base / 'skills').rglob('SKILL.md')}
+    skill_files.extend(sorted(folder / 'SKILL.md' for folder in actual))
+    try:
+        listed = set(plugin_skills(base, plugin).values())
+        for missing in sorted(actual - listed):
+            err(path, f"skill folder not listed: {missing.relative_to(base)}")
+        for folder in listed:
+            portable_files(folder)
+    except (ValueError, OSError) as exc:
+        err(path, str(exc))
+
 seen = {}
 for skill_md in skill_files:
     folder = skill_md.parent
@@ -77,7 +127,7 @@ for skill_md in skill_files:
         err(skill_md, "missing name")
     elif name != folder.name:
         err(skill_md, f"name {name!r} differs from folder {folder.name!r}")
-    elif not NAME.match(name) or len(name) > 64:
+    elif not NAME.fullmatch(name) or len(name) > 64:
         err(skill_md, f"name {name!r} must be lowercase letters/digits/hyphens, at most 64 characters")
     if name in seen:
         err(skill_md, f"name {name!r} also used by {seen[name]}")
@@ -100,33 +150,16 @@ for skill_md in skill_files:
 # a script that two skills both need is copied into each (installers copy one folder at a time):
 # same file name under scripts/ in two skills = the copies must be identical
 copies = {}
-for f in sorted((ROOT / "skills").glob("*/*/scripts/*")):
-    if f.is_file() and f.suffix != ".pyc":
-        copies.setdefault(f.name, []).append(f)
+for skill in skill_files:
+    for f in sorted(skill.parent.glob('scripts/*')):
+        if f.is_file() and f.suffix != '.pyc':
+            copies.setdefault(f.name, []).append(f)
 for name, files in copies.items():
     if len(files) > 1 and len({f.read_bytes().replace(b"\r\n", b"\n") for f in files}) > 1:
         err(files[0], f"differs from {', '.join(x.relative_to(ROOT).as_posix() for x in files[1:])}: "
                       "shared scripts are edited in one place and copied to the others")
 
-plugin_path = ROOT / ".claude-plugin" / "plugin.json"
-market_path = ROOT / ".claude-plugin" / "marketplace.json"
-plugin = json.loads(plugin_path.read_text(encoding="utf-8"))
-listed = {pathlib.PurePosixPath(p).as_posix().lstrip("./") for p in plugin.get("skills", [])}
 actual = {f.parent.relative_to(ROOT).as_posix() for f in skill_files}
-for missing in sorted(actual - listed):
-    err(plugin_path, f"skill folder not listed: {missing}")
-for extra in sorted(listed - actual):
-    err(plugin_path, f"listed folder has no SKILL.md: {extra}")
-market = json.loads(market_path.read_text(encoding="utf-8"))
-for entry in market.get("plugins", []):
-    if entry.get("name") == plugin["name"] and entry.get("version", plugin["version"]) != plugin["version"]:
-        err(market_path, f"version {entry.get('version')} differs from plugin.json {plugin['version']}")
-ag_path = ROOT / ".antigravity-plugin" / "plugin.json"  # Antigravity (agy) reads its own copy of the manifest
-if ag_path.exists():
-    ag = json.loads(ag_path.read_text(encoding="utf-8"))
-    for key in ("name", "version", "skills"):
-        if ag.get(key) != plugin.get(key):
-            err(ag_path, f"{key!r} differs from .claude-plugin/plugin.json (keep the two manifests in step)")
 
 for readme_path in [ROOT / "README.md", *sorted(ROOT.glob("README.*.md"))]:  # every translation too
     readme = readme_path.read_text(encoding="utf-8")
