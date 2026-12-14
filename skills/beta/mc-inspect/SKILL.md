@@ -1,11 +1,13 @@
 ---
 name: mc-inspect
-description: "Inspect a Minecraft modpack instance read-only: mods, item and fluid IDs with names, tags, recipes (what makes or uses an item), FTB Quests and their broken references; a mod's texture style measured (palette, outlines, overlays) and its file-defined multiblocks (size, roles, controller and port placement). Use before writing quests, recipes or scripts for a pack, before drawing textures or designing multiblocks in a mod's style, or to hand a pack's facts to a subagent or outside agent."
+description: Inspect a mod jar for host dependencies and Java API signatures before building an add-on. Query a Minecraft pack's IDs, recipes, tags, broken quests, texture style or multiblocks, or prepare a scrubbed inspection brief.
 metadata:
   status: beta
 ---
 
-# Inspecting a modpack
+# Inspecting a mod or pack
+
+**Host add-on or API question?** Start with [single-jar API inspection](API.md), not a whole-pack scan. It uses JDK `javap` and loader metadata, checked on [Create](https://github.com/Creators-of-Create/Create) and [Create Fabric](https://github.com/Fabricators-of-Create/Create). No game launch or pack required.
 
 **Beta:** the pack part was drafted on four real packs (Forge 1.20.1 and NeoForge 1.21.1, 166–238 mods, FTB Quests 2001 and 2101, up to 1,934 quests); the texture and multiblock parts on three (GregTech CEu with 107 KubeJS multiblocks, Immersive Engineering templates, Patchouli books), with one outside-agent run through the Antigravity CLI. Reading the KubeJS export is *(unchecked)*: no export from a real pack has been read yet.
 

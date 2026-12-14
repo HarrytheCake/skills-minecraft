@@ -1,67 +1,62 @@
 """Inventory local build candidates or estimate a selected toolchain's footprint. No installs or network access."""
 import argparse
 import json
-import os
 from pathlib import Path
 import re
 import shutil
 import sys
 
-
-def java_homes():
-    if os.getenv('JAVA_HOME'):
-        yield Path(os.environ['JAVA_HOME'])
-    javac = shutil.which('javac')
-    if javac:
-        yield Path(javac).resolve().parent.parent
-    bases = [Path.home() / '.jdks']
-    if os.name == 'nt':
-        if os.getenv('ProgramFiles'):
-            bases.append(Path(os.environ['ProgramFiles']) / 'Java')
-    elif sys.platform == 'darwin':
-        for root in (Path('/Library'), Path.home() / 'Library'):
-            yield from (root / 'Java/JavaVirtualMachines').glob('*/Contents/Home')
-    else:
-        bases.append(Path('/usr/lib/jvm'))
-    for base in bases:
-        yield from sorted(base.glob('*'))
+if __name__ == '__main__':
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tool_candidates import locate
 
 
-def gradle_homes(version):
-    if os.getenv('GRADLE_HOME'):
-        yield Path(os.environ['GRADLE_HOME'])
-    launcher = shutil.which('gradle')
-    if launcher:
-        yield Path(launcher).resolve().parent.parent
-    cache = Path(os.environ.get('GRADLE_USER_HOME') or Path.home() / '.gradle')
-    yield from sorted(cache.glob(f'wrapper/dists/gradle-{version}-*/*/gradle-{version}'))
+def pin(path, key):
+    text = path.read_text(encoding='utf-8')
+    values = re.findall(r'(?m)^[ \t]*' + key + r'[ \t]*=[ \t]*([^\n]*)$', text)
+    if len(values) > 1:
+        raise ValueError(f'duplicate {key}')
+    return values[0].strip() if values else None
 
 
-def matches_jdk(home, major):
-    exe = '.exe' if os.name == 'nt' else ''
-    if not all((home / 'bin' / (name + exe)).is_file() for name in ('java', 'javac')):
-        return False
-    try:
-        text = (home / 'release').read_text(encoding='utf-8')
-    except OSError:
-        return False
-    return bool(re.search(r'^JAVA_VERSION="' + re.escape(str(major)) + r'(?:[.+\-"])', text, re.MULTILINE))
-
-
-def matches_gradle(home, version):
-    launcher = 'gradle.bat' if os.name == 'nt' else 'gradle'
-    return ((home / 'bin' / launcher).is_file() and (home / 'lib' / f'gradle-launcher-{version}.jar').is_file())
+def project_pins(project, java, gradle):
+    if project:
+        if not project.is_dir():
+            raise ValueError('expected an existing project folder')
+        props = project / 'gradle.properties'
+        wrapper = project / 'gradle/wrapper/gradle-wrapper.properties'
+        if props.is_file():
+            j = pin(props, 'java_version')
+            g = pin(props, 'gradle_version')
+            if (j and java is not None and int(j) != java) or (g and gradle and g != gradle):
+                raise ValueError('requested toolchain differs from project pins')
+            java, gradle = int(j) if j else java, g or gradle
+        if wrapper.is_file():
+            url = (pin(wrapper, 'distributionUrl') or '').replace('\\:', ':')
+            match = re.fullmatch(r'https://services\.gradle\.org/distributions/gradle-(\d+(?:\.\d+){1,2})-(?:bin|all)\.zip', url)
+            if not match or (gradle and match[1] != gradle):
+                raise ValueError('unexpected or conflicting wrapper distribution; inspect manually')
+            gradle = match[1]
+    if not re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,2}', gradle or '') or not java or java <= 0:
+        raise ValueError('specify a Java major and an exact stable Gradle version')
+    return java, gradle
 
 
 def doctor(args):
-    if not re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,2}', args.gradle) or args.java <= 0:
-        raise ValueError('specify a Java major and an exact stable Gradle version')
-    jdks = [args.jdk] if args.jdk else java_homes()
-    gradles = [args.gradle_home] if args.gradle_home else gradle_homes(args.gradle)
-    jdk = next((home for home in jdks if matches_jdk(home, args.java)), None)
-    gradle = next((home for home in gradles if matches_gradle(home, args.gradle)), None)
-    report = dict(java_major=args.java, gradle_version=args.gradle, jdk_found=bool(jdk),
-                  gradle_found=bool(gradle), launcher_verified=False)
+    java, version = project_pins(args.project, args.java, args.gradle)
+    jdk, gradle, has_javap = locate(java, version, args.jdk, args.gradle_home, args.require_javap)
+    report = dict(java_major=java, gradle_version=version, jdk_found=bool(jdk),
+                  javap_found=has_javap, gradle_found=bool(gradle), launcher_verified=False)
+    if args.version_report:
+        text = args.version_report.read_text(encoding='utf-8-sig')
+        builds = re.findall(r'^Gradle (\S+)[ \t]*$', text, re.M)
+        runtimes = re.findall(r'^(?:Launcher JVM|JVM):[ \t]+(\d+)(?=[. +\-]|$)', text, re.M)
+        expected = java if args.launcher_java is None else args.launcher_java
+        if expected < 1 or builds != [version] or runtimes != [str(expected)]:
+            raise ValueError('Gradle version or launcher JVM missing, ambiguous or mismatched')
+        report.update(launcher_java=int(runtimes[0]), version_report_match=True)
+    elif args.launcher_java is not None:
+        raise ValueError('--launcher-java needs --version-report')
     if args.show_paths:
         report['jdk_home'] = str(jdk.resolve()) if jdk else None
         report['gradle_home'] = str(gradle.resolve()) if gradle else None
@@ -114,8 +109,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='action', required=True)
     check = commands.add_parser('doctor', help='find exact build tool candidates without launching them')
-    check.add_argument('--java', type=int, required=True)
-    check.add_argument('--gradle', required=True)
+    check.add_argument('--project', type=Path, help='read literal Java and Gradle pins and the wrapper URL')
+    check.add_argument('--java', type=int)
+    check.add_argument('--gradle')
+    check.add_argument('--require-javap', action='store_true')
+    check.add_argument('--version-report', type=Path, help='compare saved gradle --version output')
+    check.add_argument('--launcher-java', type=int, help='if the launcher differs from the compiler JDK')
     check.add_argument('--jdk', type=Path)
     check.add_argument('--gradle-home', type=Path)
     check.add_argument('--show-paths', action='store_true', help='private local inspection only')

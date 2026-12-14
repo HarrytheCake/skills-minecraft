@@ -41,6 +41,15 @@ Credits for material used:
   and on Minecraft's own textures (mc-inspect's inspect_textures.py and inspect_multiblock.py). Drafted by an outside
   AI agent from those numbers and contact sheets, then reviewed. No texture, model or text from any mod is included;
   mod names belong to their authors.
+- skills/beta/mc-inspect, mc-scaffold, skills/dev/mc-dev-client-test and the add-on evaluation:
+  Creators of Create contributors, Create
+  (https://github.com/Creators-of-Create/Create), and Fabricators of Create contributors, Create Fabric
+  (https://github.com/Fabricators-of-Create/Create). Loader constraints and Java declarations inspected in local
+  release jars only; no upstream files distributed. Add-on metadata checks used installed releases of
+  DragonsPlusMinecraft, Create Central Kitchen (https://github.com/DragonsPlusMinecraft/CreateCentralKitchen)
+  and Antarctic Gardens, Create: New Age (https://gitlab.com/antarcticgardens/create-new-age).
+  Oracle, The javap Command
+  (https://docs.oracle.com/en/java/javase/21/docs/specs/man/javap.html), declaration and descriptor options.
 - skills/beta/mc-environment: OpenJDK contributors, JDK archive (https://jdk.java.net/archive/);
   Gradle contributors, Gradle Wrapper (https://docs.gradle.org/current/userguide/gradle_wrapper.html)
   and releases (https://gradle.org/releases/). Tool discovery and distribution layout only.

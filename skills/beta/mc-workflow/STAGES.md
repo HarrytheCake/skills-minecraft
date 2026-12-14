@@ -4,10 +4,10 @@ Use the smallest stable evidence that identifies the work. Record actual outputs
 
 | Stage | Before recording evidence |
 |---|---|
-| `brief` | Write the feature goal, loader, game version, side, positive case and negative control. |
+| `brief` | Define the goal, target and controls per feature. For a required add-on inspect the host release, dependency metadata and API signatures before selecting a starter (`mc-inspect` and `mc-scaffold` when available). Record the host hash, stack and evidence for each hook. |
 | `environment` | Confirm the selected toolchain runs, its pins match and any required setup fits the user's download and disk budgets. Record a sanitized summary. |
 | `build` | Start from the existing project or scaffold once. Implement the change. Check the clean build and tests. Include the runtime artifact and declare all source, dependency, wrapper and build inputs. |
-| `gameplay` | Test the exact artifact in a clean instance. Tie the results to its digest. Include a dedicated server check where applicable and permitted. |
+| `gameplay` | Test each feature and control with the installed jar in a clean instance. Record the exact host and add-on hashes, fresh attempt results and observations, not just a dev classpath run. Include a dedicated server check where applicable and permitted. |
 | `docs` | Check README, compatibility, dependencies, licence, changelog and listing against that tested build. |
 | `release-preview` | Recheck the staged artifact against the tested digest, destination and visibility. Dry-run and check for an existing release of this version. Keep a sanitized preview. |
 

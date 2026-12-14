@@ -1,17 +1,19 @@
 ---
 name: mc-scaffold
-description: Start a new Minecraft mod from an idea or an empty folder. Define gameplay checks, check the local toolchain and scaffold a Fabric Java project.
+description: Start a Minecraft mod from an idea or empty folder. Select a compatible host and starter for a required add-on, or scaffold a standalone Fabric Java mod.
 metadata:
   status: beta
 ---
 
-# From idea to first Fabric jar
+# From idea to first mod jar
 
-**Beta:** one common-side Java target. The initializer compiles against Fabric Loader; the Gradle build and gameplay are *(unchecked)*. Uses Fabric Loader metadata, Fabric Loom and the Gradle Wrapper. No installer, wrapper binary or game files included.
+**Beta:** host-led add-on checks and one bundled Fabric Java starter. The initializer compiles against Fabric Loader; the Gradle build and gameplay are *(unchecked)*. Uses Fabric Loader metadata, Fabric Loom and the Gradle Wrapper. No installer, wrapper binary or game files included.
+
+**Extending another mod?** For a required host such as [Create](https://github.com/Creators-of-Create/Create), follow [the add-on route](ADDONS.md) instead of steps 1–6. Inspect the host's actual jar, API and loader constraints before choosing the stack. The bundled generator and its doctor target standalone Fabric only.
 
 1. **Choose the route.** Look for existing project files first. If present, read the stack and work in place; never scaffold over them. For an empty folder, compare the requested loader, game version and side with [the starter pins](templates/gradle.properties). For another target, keep the feature brief below but start from that loader's matching official project generator instead. Never silently retarget the request.
 2. **Specify one player-visible change.** Write a goal, a reproducible action and expected result, and a negative control (change one condition so the feature should not activate). Set a stable mod ID and a Java package. State reversible defaults for unspecified details; batch only blocking questions. Keep credentials, real names and private paths out of the brief.
-3. **Probe before setup.** Run `python scripts/scaffold.py doctor` from this skill folder. An unconfirmed tool may already be installed. Retry with `--jdk <home> --gradle-home <distribution>` for trusted local copies. If absent, give the user the exact missing pins and [JDK](https://jdk.java.net/archive/) or [Gradle](https://gradle.org/releases/) installation source. Confirm `gradle --version` uses the selected JDK and distribution in the build shell. Use session-local paths; the probe neither sets them nor authorizes downloads. Source generation can proceed while builds are blocked.
+3. **Probe before setup.** Run `python scripts/scaffold.py doctor` from this skill folder. The doctor checks common JDK locations and the Gradle wrapper cache. Use `--show-paths` privately and confirm the selected copies are trusted. Retry with `--jdk <home> --gradle-home <distribution>` to restrict discovery. If absent, give the user the exact missing pins and [JDK](https://jdk.java.net/archive/) or [Gradle](https://gradle.org/releases/) installation source. Confirm `gradle --version` uses the selected JDK and distribution in the build shell. Use session-local paths; the probe neither sets them nor authorizes downloads. Source generation can proceed while builds are blocked.
 4. **Generate once.** Use an absolute new or empty project path. Substitute the agreed brief and pinned game version in this example:
 
    ```sh

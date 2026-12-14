@@ -1,10 +1,13 @@
 """Inspect local prerequisites or create a new Fabric project. No installs or build execution."""
 import argparse
 import json
-import os
 from pathlib import Path
 import re
-import shutil
+import sys
+
+if __name__ == '__main__':
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tool_candidates import locate
 
 TEMPLATES = Path(__file__).resolve().parent.parent / 'templates'
 JAVA_KEYWORDS = set('''abstract assert boolean break byte case catch char class const continue
@@ -19,32 +22,17 @@ def properties(folder):
     return dict(line.strip().split('=', 1) for line in lines if line.strip() and not line.startswith('#'))
 
 
-def installed_home(env, executable):
-    if os.environ.get(env):
-        return Path(os.environ[env])
-    path = shutil.which(executable)
-    return Path(path).resolve().parent.parent if path else None
-
-
-def doctor(jdk, gradle, cache):
+def doctor(jdk, gradle, show_paths):
     pins = properties(TEMPLATES)
     java, version = pins['java_version'], pins['gradle_version']
     print(f"Fabric {pins['minecraft_version']} / Loader {pins['loader_version']} / Loom {pins['loom_version']}")
-    release = jdk / 'release' if jdk else None
-    exe = '.exe' if os.name == 'nt' else ''
-    jdk_ok = (release and release.is_file() and
-              all((jdk / 'bin' / (tool + exe)).is_file() for tool in ('java', 'javac')) and
-              re.search(r'^JAVA_VERSION="' + re.escape(java) + r'(?:\.|\+|")',
-                        release.read_text(encoding='utf-8'), re.MULTILINE))
-    print(f'JDK {java}: ' + ('found' if jdk_ok else 'not confirmed; pass --jdk <JDK home>'))
-    launcher = 'gradle.bat' if os.name == 'nt' else 'gradle'
-    gradle_ok = (gradle and (gradle / 'bin' / launcher).is_file() and
-                 (gradle / 'lib' / f'gradle-launcher-{version}.jar').is_file())
-    print(f'Gradle {version}: ' + ('found' if gradle_ok else 'not confirmed; pass --gradle-home <distribution>'))
-    if not gradle_ok and any(cache.glob(f'wrapper/dists/gradle-{version}-*/*/gradle-{version}/bin/{launcher}')):
-        print('Matching wrapper cache candidate under GRADLE_USER_HOME/wrapper/dists; verify its origin first.')
-    if not (jdk_ok and gradle_ok):
-        raise ValueError('incomplete toolchain; no settings changed')
+    jdk, gradle, _ = locate(java, version, jdk, gradle)
+    for tool, candidate in [(f'JDK {java}', jdk), (f'Gradle {version}', gradle)]:
+        print(tool + ': ' + ('found' if candidate else 'not confirmed'))
+        if candidate and show_paths:
+            print(candidate.resolve())
+    if not (jdk and gradle):
+        raise ValueError('incomplete toolchain; pass --jdk and --gradle-home to check other locations')
     print('PASS: files present only; confirm the launcher JVM with gradle --version')
 
 
@@ -88,6 +76,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
     probe = commands.add_parser('doctor')
+    probe.add_argument('--show-paths', action='store_true', help='private local inspection only')
     probe.add_argument('--jdk', type=Path)
     probe.add_argument('--gradle-home', type=Path)
     new = commands.add_parser('create')
@@ -97,9 +86,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == 'doctor':
-            doctor(args.jdk or installed_home('JAVA_HOME', 'javac'),
-                   args.gradle_home or installed_home('GRADLE_HOME', 'gradle'),
-                   Path(os.environ.get('GRADLE_USER_HOME', Path.home() / '.gradle')))
+            doctor(args.jdk, args.gradle_home, args.show_paths)
         else:
             create(args.out, args.minecraft, args.id, args.package, args.goal, args.check, args.control)
     except (OSError, ValueError) as exc:

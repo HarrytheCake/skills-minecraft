@@ -19,8 +19,8 @@
 
 | 版本 | 当前代码中的插件 | 技能总数 | 其中 Beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.17.0](.claude-plugin/plugin.json) | 28 | 14 |
-| **Full** | [`mc-modding` 0.17.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
+| **Lite** | [`mc-modding` 0.18.0](.claude-plugin/plugin.json) | 28 | 14 |
+| **Full** | [`mc-modding` 0.18.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
 
 <!-- AUTO:profiles:end -->
 
@@ -147,7 +147,7 @@ python scripts/export_profile.py full --out ../mc-full
 |---|---|
 | [`mc-intake`](skills/dev/mc-intake/SKILL.md) | 智能体第一次接触某个 Minecraft 项目，或者请求里没说版本和加载器 |
 | [`mc-porting`](skills/dev/mc-porting/SKILL.md) | 把模组移植到别的 Minecraft 版本或加载器，或者代码换了版本就出错 |
-| [`mc-dev-client-test`](skills/dev/mc-dev-client-test/SKILL.md) | 在运行中的开发客户端里检查模组：冒烟测试、自测模式、截图 |
+| [`mc-dev-client-test`](skills/dev/mc-dev-client-test/SKILL.md) | 核对游戏内行为及本次客户端、专用服务器自测结果，确认测试文件未变更 |
 | [`mc-crash-diagnosis`](skills/dev/mc-crash-diagnosis/SKILL.md) | 游戏崩溃、Mixin 注入失败、模组加载不了，或者模组之间冲突 |
 | [`mc-instance`](skills/dev/mc-instance/SKILL.md) | 查看或修改 Prism Launcher 实例：模组、配置、日志 |
 | [`mc-licence-check`](skills/dev/mc-licence-check/SKILL.md) | 要发布、打包、移植或借用别人的模组、代码、美术素材或文本 |
@@ -157,7 +157,7 @@ python scripts/export_profile.py full --out ../mc-full
 | [`mc-mixin`](skills/dev/mc-mixin/SKILL.md) | 选择注入点、核对客户端和服务端配置，评审高风险注入 |
 | [`mc-performance`](skills/dev/mc-performance/SKILL.md) | 复现卡顿，用 spark 或 JFR 分析，对照基线噪声比较帧时间 |
 | [`mc-translation`](skills/dev/mc-translation/SKILL.md) | 检查翻译键、参数、回退文本，以及长字符串和中日韩文字的排版 |
-| [`mc-mod-compat`](skills/dev/mc-mod-compat/SKILL.md) | 添加 JEI、Jade 等可选联动，检查是否引入了强制依赖 |
+| [`mc-mod-compat`](skills/dev/mc-mod-compat/SKILL.md) | 检查必需前置、缺失依赖以及 JEI、Jade 等可选联动的加载安全性 |
 
 ### art（美术）
 
@@ -172,8 +172,8 @@ python scripts/export_profile.py full --out ../mc-full
 | 技能 | 什么时候用 |
 |---|---|
 | [`mc-workflow`](skills/beta/mc-workflow/SKILL.md) | 协调发布准备、从中断处恢复，检查哪些产物需要重新构建 |
-| [`mc-environment`](skills/beta/mc-environment/SKILL.md) | 查找本机 JDK 和 Gradle，估算下载量、安装占用与临时空间 |
-| [`mc-scaffold`](skills/beta/mc-scaffold/SKILL.md) | 从点子开始生成 Fabric Java 项目、核对 Wrapper 校验值、仅用 Loader 试编译并比对构建出的 jar |
+| [`mc-environment`](skills/beta/mc-environment/SKILL.md) | 核对项目版本、本机 JDK、Gradle 和启动器报告，估算下载量与磁盘占用 |
+| [`mc-scaffold`](skills/beta/mc-scaffold/SKILL.md) | 为附属模组选择兼容的前置版本并核对成品依赖，或生成独立的 Fabric Java 项目 |
 | [`mc-release`](skills/beta/mc-release/SKILL.md) | 筹备首次发布，用已测试的单版本 Fabric jar 核对 GitHub 或 Modrinth 发布记录快照和独立下载的文件 |
 | [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | 在不同界面尺寸和语言下设计屏幕、菜单和 HUD |
 | [`mc-sides`](skills/beta/mc-sides/SKILL.md) | 检查客户端专用代码、网络通信，以及模组和整合包的端标记 |
@@ -182,7 +182,7 @@ python scripts/export_profile.py full --out ../mc-full
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | 编写项目 README 和模组发布页，添加 GitHub 徽章、自动更新兼容性表，检查本地链接及翻译 |
 | [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | 自动构建模组，检查发布配置，发布到 GitHub、Modrinth 或 CurseForge |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | 用 packwiz 导出 `.mrpack`，测试令牌并核对已发布的整合包 |
-| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | 只读查询真实 ID、配方、任务、贴图风格和多方块定义 |
+| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | 只读检查前置模组元数据与 Java API 签名，查询整合包 ID、配方、任务、贴图和多方块定义 |
 | [`mc-quests`](skills/beta/mc-quests/SKILL.md) | 编辑 FTB 任务书，自动布局、三方合并并检查引用 |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | 在试玩前模拟进度、掉落率、难度和经济系统 |
 
@@ -223,6 +223,8 @@ python -m unittest discover -s tests
 请先读 [`AGENTS.md`](AGENTS.md)（技能怎么写）和 [`SCOPE.md`](SCOPE.md)（什么内容可以收录），这两份文件是英文的。后续计划见 [`docs/PLAN.md`](docs/PLAN.md)。
 
 ## 许可证和致谢
+
+[Create](https://github.com/Creators-of-Create/Create) 和 [Create Fabric](https://github.com/Fabricators-of-Create/Create) 的加载器元数据和 API 声明是[附属模组评测](docs/ZERO-SHOT.md)的参考。另用 [Create Central Kitchen](https://github.com/DragonsPlusMinecraft/CreateCentralKitchen) 和 [Create: New Age](https://gitlab.com/antarcticgardens/create-new-age) 的实际发行包只读核对附属模组的依赖声明。仓库不含这些模组的二进制文件或源码。
 
 新项目模板采用 [FabricMC/fabric-loader](https://github.com/FabricMC/fabric-loader) 的入口接口、[FabricMC/fabric-loom](https://github.com/FabricMC/fabric-loom) 的 Minecraft 构建插件和 [gradle/gradle](https://github.com/gradle/gradle) 的 Wrapper。工具需另行安装，仓库不包含二进制文件。
 
