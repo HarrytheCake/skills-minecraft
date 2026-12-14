@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "@ID@",
+  "name": "@NAME@",
+  "version": "@version@",
+  "environment": "*",
+  "entrypoints": {"main": ["@PACKAGE@.Starter"]},
+  "depends": {
+    "fabricloader": ">=@loader@",
+    "minecraft": "@minecraft@",
+    "java": ">=@java@"
+  }
+}

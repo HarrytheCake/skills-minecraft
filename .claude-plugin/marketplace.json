@@ -8,7 +8,7 @@
     {
       "name": "mc-modding",
       "source": "./",
-      "version": "0.14.0",
+      "version": "0.18.0",
       "description": "Lite: build, test, document and publish Minecraft mods and modpacks. Includes in-game art, quests, balancing, GitHub READMEs and release automation. Also the development tools for Full.",
       "category": "development",
       "keywords": [
@@ -24,8 +24,8 @@
     {
       "name": "mc-creator",
       "source": "./creator",
-      "version": "0.13.0",
-      "description": "Full add-on for mc-modding: guides, ImmersiveCinematics Editor MCP, local video editing and approved posts via AiToEarn MCP or Social-Auto-Upload.",
+      "version": "0.16.0",
+      "description": "Full add-on for mc-modding: guides, ImmersiveCinematics camera and preview recording, local editing, narration, thumbnails, video review and approved social posts.",
       "keywords": [
         "minecraft",
         "guides",

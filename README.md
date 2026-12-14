@@ -3,8 +3,8 @@
 <!-- AUTO:badges:start -->
 
 [![Checks on main](https://github.com/HarrytheCake/skills-minecraft/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/HarrytheCake/skills-minecraft/actions/workflows/check.yml)
-[![Lite: 24 skills](https://img.shields.io/badge/Lite-24%20skills-216e4e)](#lite)
-[![Full: 28 skills](https://img.shields.io/badge/Full-28%20skills-5145a5)](#full)
+[![Lite: 28 skills](https://img.shields.io/badge/Lite-28%20skills-216e4e)](#lite)
+[![Full: 36 skills](https://img.shields.io/badge/Full-36%20skills-5145a5)](#full)
 [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-40536b)](LICENSE)
 
 <!-- AUTO:badges:end -->
@@ -19,8 +19,8 @@ Give your coding agent a way to check a Minecraft project before it changes it. 
 
 | Profile | Plugins in this checkout | Skills | Of which beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.14.0](.claude-plugin/plugin.json) | 24 | 10 |
-| **Full** | [`mc-modding` 0.14.0](.claude-plugin/plugin.json) + [`mc-creator` 0.13.0](creator/.claude-plugin/plugin.json) | 28 | 14 |
+| **Lite** | [`mc-modding` 0.18.0](.claude-plugin/plugin.json) | 28 | 14 |
+| **Full** | [`mc-modding` 0.18.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
 
 <!-- AUTO:profiles:end -->
 
@@ -32,9 +32,11 @@ Give your coding agent a way to check a Minecraft project before it changes it. 
 
 ### Full
 
-**Add a player guide or showcase.** Full includes Lite and the [creator skills](#full-only-creator-beta) for directing camera shots, editing footage and reviewing social posts. The add-on starts no servers and connects no accounts on install.
+**Add a player guide or showcase.** Full includes Lite and the [creator skills](#full-only-creator-beta) for directing camera shots, recording silent previews, editing and narrating footage, making thumbnails, checking the final video and previewing social posts. The add-on starts no servers and connects no accounts on install.
 
 > Try it: “Plan a six-second reveal for this machine. Show the input, activation and result. I don’t have an editor connected.”
+
+**Full doesn't require large model downloads.** From a checkout, `python scripts/export_profile.py full --size` measures the uncompressed folder export (use `lite` for Lite). [Budget external tools and caches separately](skills/beta/mc-environment/FOOTPRINT.md). A thumbnail can use a real screenshot or an explicitly approved hosted edit instead of local model weights.
 
 Choose at install time. **Beta** describes maturity, not the profile. The counts above come from the manifests on this branch; the live check badge tracks pushes to `main`.
 
@@ -127,7 +129,10 @@ Point the agent at the skill it needs from your project's agent file, e.g. in `A
 |---|---|---|
 | Claude Code | Local marketplace install, automatic triggers and reverting to Lite | Plugin installs in other clients |
 | Folder exports | Exact Lite and Full contents, standalone scripts | Automatic selection in every downstream agent |
-| Video | FFmpeg renders with and without audio, caption timing | Live in-game editor preview |
+| Fabric release | Loader-only starter compile, wrapper pin fixtures, saved GitHub and Modrinth listings | Clean Gradle build, gameplay and live publication |
+| Video | Synthetic capture, editing, caption timing and black, frozen or silent footage detection | Live game capture, editor preview and manual content review |
+| Covers | English and Chinese titles on synthetic frames, full JPEG and small proof | Image generation services and models |
+| Narration | Local Windows speech (en-US, zh-TW), WAV timing and audio mixing | Pronunciation review, zh-CN synthesis |
 | Social posts | Offline previews, simulated submissions, timeout and duplicate handling | Live accounts, delivery and moderation |
 
 See the [test notes](docs/PLAN.md). To [report an issue](https://github.com/HarrytheCake/skills-minecraft/issues), include the agent, install route, game version and loader. Remove personal details from logs first.
@@ -142,7 +147,7 @@ Each folder is a standalone **Agent Skill**. Describe the task in plain language
 |---|---|
 | [`mc-intake`](skills/dev/mc-intake/SKILL.md) | Starting work in a Minecraft project the agent doesn't know yet, or a request with no version or loader given |
 | [`mc-porting`](skills/dev/mc-porting/SKILL.md) | Moving a mod to another Minecraft version or loader, or code that breaks across versions |
-| [`mc-dev-client-test`](skills/dev/mc-dev-client-test/SKILL.md) | Checking a mod in a running dev client: smoke test, self-test mode, screenshots |
+| [`mc-dev-client-test`](skills/dev/mc-dev-client-test/SKILL.md) | Verifying in-game behavior and fresh client/server self-test results against the installed artifacts |
 | [`mc-crash-diagnosis`](skills/dev/mc-crash-diagnosis/SKILL.md) | A crash, a mixin failure, a mod that won't load, or a mod conflict |
 | [`mc-instance`](skills/dev/mc-instance/SKILL.md) | Reading or changing a Prism Launcher instance: mods, configs, logs |
 | [`mc-licence-check`](skills/dev/mc-licence-check/SKILL.md) | Shipping, bundling, porting or borrowing from someone else's mod, code, art or text |
@@ -152,7 +157,7 @@ Each folder is a standalone **Agent Skill**. Describe the task in plain language
 | [`mc-mixin`](skills/dev/mc-mixin/SKILL.md) | Choosing an injection point, checking side-specific configs or reviewing risky injectors |
 | [`mc-performance`](skills/dev/mc-performance/SKILL.md) | Reproducing lag, profiling with spark or JFR, and comparing frame times against baseline noise |
 | [`mc-translation`](skills/dev/mc-translation/SKILL.md) | Checking translation keys, arguments, fallback text and layouts for longer strings or CJK |
-| [`mc-mod-compat`](skills/dev/mc-mod-compat/SKILL.md) | Adding optional integrations such as JEI or Jade without introducing a hard dependency |
+| [`mc-mod-compat`](skills/dev/mc-mod-compat/SKILL.md) | Checking required hosts, missing dependencies and safe optional integrations such as JEI or Jade |
 
 ### art
 
@@ -166,6 +171,10 @@ Included in both profiles. These skills are still evolving or apply beyond Minec
 
 | Skill | Use it when |
 |---|---|
+| [`mc-workflow`](skills/beta/mc-workflow/SKILL.md) | Coordinating release preparation, resuming interrupted work and checking which artifacts need to be rebuilt |
+| [`mc-environment`](skills/beta/mc-environment/SKILL.md) | Checking project pins, installed JDKs, Gradle and launcher reports, and budgeting downloads and disk space |
+| [`mc-scaffold`](skills/beta/mc-scaffold/SKILL.md) | Selecting a compatible add-on host and checking packaged dependencies, or starting a standalone Fabric Java mod |
+| [`mc-release`](skills/beta/mc-release/SKILL.md) | Preparing a first release and checking a tested single-target Fabric jar against saved GitHub or Modrinth listings and a separate download |
 | [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | Laying out screens, menus and HUDs across GUI scales and languages |
 | [`mc-sides`](skills/beta/mc-sides/SKILL.md) | Checking client-only code, network assumptions and side declarations in jars and packs |
 | [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | Choosing JUnit, headless GameTests or client tests for a loader and wiring them into CI |
@@ -173,7 +182,7 @@ Included in both profiles. These skills are still evolving or apply beyond Minec
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | Writing READMEs and mod listings, adding GitHub badges, refreshing compatibility tables and checking local links across translations |
 | [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | Building and publishing a mod to GitHub, Modrinth or CurseForge with release checks |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | Exporting a packwiz `.mrpack`, testing credentials and verifying a published pack |
-| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | Reading real IDs, recipes, quests, texture patterns and multiblock definitions without editing a pack |
+| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | Inspecting host mod metadata and Java API signatures, pack IDs, recipes, quests, textures and multiblocks |
 | [`mc-quests`](skills/beta/mc-quests/SKILL.md) | Editing FTB Quests with automatic layout, three-way merges and reference checks |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | Simulating progression, drop rates, difficulty and economies before a playtest |
 
@@ -183,7 +192,11 @@ Included in both profiles. These skills are still evolving or apply beyond Minec
 |---|---|
 | [`mc-guide`](creator/skills/beta/mc-guide/SKILL.md) | Writing a player guide with prerequisites, actions and visible results verified against one release |
 | [`mc-cinematics`](creator/skills/beta/mc-cinematics/SKILL.md) | Planning camera moves and editing showcase timelines with the optional ImmersiveCinematics Editor MCP server before recording |
+| [`mc-recording`](creator/skills/beta/mc-recording/SKILL.md) | Capturing a silent ImmersiveCinematics H.264 game preview to MP4 or planning a game-window recording with audio |
 | [`mc-video`](creator/skills/beta/mc-video/SKILL.md) | Cutting a gameplay recording and timing SRT captions; local MP4 rendering requires FFmpeg with libx264 and ffprobe |
+| [`mc-narration`](creator/skills/beta/mc-narration/SKILL.md) | Switching TTS models and CLI voices by profile, sampling a single line, timing voiceovers and mixing authorized game audio |
+| [`mc-thumbnail`](creator/skills/beta/mc-thumbnail/SKILL.md) | Making a cover and phone-size proof from a screenshot or video frame, with local typography and an optional approved background |
+| [`mc-video-review`](creator/skills/beta/mc-video-review/SKILL.md) | Checking the final MP4, audio, SRT, edit timing and cover; flagging suspicious intervals for playback and manual privacy review |
 | [`mc-social-publish`](creator/skills/beta/mc-social-publish/SKILL.md) | Reviewing one post per destination offline, then handing approved videos to AiToEarn MCP or submitting through Social-Auto-Upload |
 
 ### Optional integrations and credits
@@ -191,6 +204,9 @@ Included in both profiles. These skills are still evolving or apply beyond Minec
 Full works without connected accounts. None of the following projects is bundled or started on install. Live editor and publishing connections are unverified.
 
 - **Camera direction:** [SanZiNEO/ImmersiveCinematics](https://github.com/SanZiNEO/ImmersiveCinematics) provides the in-game camera and [SanZiNEO/ImmersiveCinematicsEditor](https://github.com/SanZiNEO/ImmersiveCinematicsEditor) provides the timeline and local MCP server. [Connect the editor](creator/skills/beta/mc-cinematics/MCP.md) for keyframes, not video capture. [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) provides rendering and inspection after recording.
+- **Recording and narration:** [FFmpeg](https://github.com/FFmpeg/FFmpeg) saves the game preview without a second encode and mixes narration. [Windows System.Speech](https://learn.microsoft.com/dotnet/api/system.speech.synthesis.speechsynthesizer) is optional; use numbered voice clips on any OS. [Native export and editor controls](docs/PLAN.md#gameplay-recording-immersivecinematics-fork-full-proposed) are proposals. Neither development fork is required.
+- **Voice profiles:** [Switch models or audition a line](creator/skills/beta/mc-narration/VOICES.md) with FFmpeg Flite or a trusted local CLI. [nazdridoy/kokoro-tts](https://github.com/nazdridoy/kokoro-tts) and [OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl) informed the example arguments; their models are not bundled or tested here.
+- **Covers and review:** [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) draws titles, makes proofs and scans the final export. For optional backgrounds, [compare the candidates](docs/THUMBNAILS.md). [OpenMOSS/MOSS-Image](https://github.com/OpenMOSS/MOSS-Image) documents layout controls; [Comfy-Org workflow templates](https://github.com/Comfy-Org/workflow_templates) and [ComfyUI](https://github.com/Comfy-Org/ComfyUI) show local Krea 2 and MOSS workflows versus hosted GPT Image. No generator is installed.
 - **Connected publishing:** [yikart/AiToEarn](https://github.com/yikart/AiToEarn) provides the [regional MCP connection](creator/skills/beta/mc-social-publish/aitoearn.md). The local script reserves the job; the authorized agent checks channel capabilities and submits it.
 - **Local CLI:** [dreammis/social-auto-upload](https://github.com/dreammis/social-auto-upload) provides [the optional uploader](creator/skills/beta/mc-social-publish/SAU.md) for immediate public MP4 posts to Douyin, Xiaohongshu, Kuaishou and YouTube. Verify the account and final result separately. No Bilibili uploader is included.
 
@@ -207,6 +223,10 @@ python -m unittest discover -s tests
 Read [`AGENTS.md`](AGENTS.md) (how skills here are written) and [`SCOPE.md`](SCOPE.md) (what gets in). Plans: [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Licence and credits
+
+[Create](https://github.com/Creators-of-Create/Create) and [Create Fabric](https://github.com/Fabricators-of-Create/Create) supplied loader metadata and API declarations for the [add-on evaluation](docs/ZERO-SHOT.md). Installed releases of [Create Central Kitchen](https://github.com/DragonsPlusMinecraft/CreateCentralKitchen) and [Create: New Age](https://gitlab.com/antarcticgardens/create-new-age) provided real add-on dependency declarations for read-only checks. No mod binaries or source code are bundled.
+
+The starter targets [FabricMC/fabric-loader](https://github.com/FabricMC/fabric-loader) for its entrypoint, [FabricMC/fabric-loom](https://github.com/FabricMC/fabric-loom) for Minecraft builds and [gradle/gradle](https://github.com/gradle/gradle) for the wrapper. Install tools separately; no binaries are bundled.
 
 Status badges use [GitHub Actions](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge) and [badges/shields](https://github.com/badges/shields). `mc-readme` reads release snapshots using the [Modrinth version schema](https://docs.modrinth.com/api/operations/getprojectversions/).
 

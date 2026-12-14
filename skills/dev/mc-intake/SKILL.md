@@ -1,6 +1,6 @@
 ---
 name: mc-intake
-description: Establish a Minecraft project's facts (Minecraft version, loader, mappings, Java, side, mod set, how it runs and is tested) before the first change. Use when starting work in a Minecraft project with no notes, or on a request that names no version or loader.
+description: Identify an existing Minecraft project's loader, versions, mappings, Java, side, dependencies and tests before the first change. Use when project notes or target details are missing.
 ---
 
 # Minecraft project intake

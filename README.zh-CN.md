@@ -3,8 +3,8 @@
 <!-- AUTO:badges:start -->
 
 [![主分支检查](https://github.com/HarrytheCake/skills-minecraft/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/HarrytheCake/skills-minecraft/actions/workflows/check.yml)
-[![Lite: 24 项技能](https://img.shields.io/badge/Lite-24%20skills-216e4e)](#lite)
-[![Full: 28 项技能](https://img.shields.io/badge/Full-28%20skills-5145a5)](#full)
+[![Lite: 28 项技能](https://img.shields.io/badge/Lite-28%20skills-216e4e)](#lite)
+[![Full: 36 项技能](https://img.shields.io/badge/Full-36%20skills-5145a5)](#full)
 [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-40536b)](LICENSE)
 
 <!-- AUTO:badges:end -->
@@ -19,8 +19,8 @@
 
 | 版本 | 当前代码中的插件 | 技能总数 | 其中 Beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.14.0](.claude-plugin/plugin.json) | 24 | 10 |
-| **Full** | [`mc-modding` 0.14.0](.claude-plugin/plugin.json) + [`mc-creator` 0.13.0](creator/.claude-plugin/plugin.json) | 28 | 14 |
+| **Lite** | [`mc-modding` 0.18.0](.claude-plugin/plugin.json) | 28 | 14 |
+| **Full** | [`mc-modding` 0.18.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
 
 <!-- AUTO:profiles:end -->
 
@@ -32,9 +32,11 @@
 
 ### Full
 
-**在 Lite 上增加玩家指南和展示视频制作。** [创作技能](#full-专属创作工具beta) 可以规划运镜、剪辑录屏、预览社交平台公告。安装插件不会自动启动服务器或连接账号。
+**在 Lite 上增加玩家指南和展示视频制作。** [创作技能](#full-专属创作工具beta) 可以规划运镜、录制无声预览、剪辑视频、制作旁白与封面、检查成片并预览社交平台公告。安装插件不会自动启动服务器或连接账号。
 
 > 试一试：“为这台机器设计一个六秒的展示镜头，拍清楚输入、启动和产出。我还没连接编辑器。”
+
+**使用 Full 不必下载大型模型。** 在仓库目录中运行 `python scripts/export_profile.py full --size` 可查看未压缩的导出文件总大小（Lite 改用 `lite`）。[外部工具和缓存另计](skills/beta/mc-environment/FOOTPRINT.md)。制作封面可以直接使用游戏截图，也可以在明确授权后使用云端编辑服务，无需下载本地模型权重。
 
 安装时选择版本。**Beta** 表示技能仍在完善，不代表仅限 Full。上表数据来自当前分支的插件清单，顶部的实时检查徽章则对应 `main` 分支的推送。
 
@@ -127,7 +129,10 @@ python scripts/export_profile.py full --out ../mc-full
 |---|---|---|
 | Claude Code | 本地市场安装、技能触发、从 Full 退回 Lite | 其他客户端的插件安装 |
 | 文件夹导出 | Lite 和 Full 的文件清单、独立脚本 | 每个下游智能体的自动触发 |
-| 短片制作 | FFmpeg 有声与静音渲染、字幕时间轴 | 连接编辑器后在游戏内预览 |
+| Fabric 发布 | 仅依赖 Loader 的编译检查、Wrapper 校验样例、GitHub 和 Modrinth 离线发布记录比对 | Gradle 全新构建、实机玩法与线上发布 |
+| 短片制作 | 模拟录制、剪辑、字幕时间轴及黑屏、画面冻结和静音检测 | 游戏实机录制、编辑器预览与人工内容审核 |
+| 封面 | 在模拟画面上排版中英文标题，生成 JPEG 大图和小样 | 图像生成服务与模型 |
+| 旁白 | Windows 本地语音（en-US、zh-TW）、WAV 时间对齐与混音 | 发音听审、zh-CN 语音合成 |
 | 社交平台 | 离线预览、模拟提交、超时与防重复 | 真实账号的上传和审核结果 |
 
 详细范围见[验证记录](docs/PLAN.md)。在 [Issues](https://github.com/HarrytheCake/skills-minecraft/issues) 反馈问题时，请注明智能体、安装方式、游戏版本和加载器，并删除日志中的个人信息。
@@ -142,7 +147,7 @@ python scripts/export_profile.py full --out ../mc-full
 |---|---|
 | [`mc-intake`](skills/dev/mc-intake/SKILL.md) | 智能体第一次接触某个 Minecraft 项目，或者请求里没说版本和加载器 |
 | [`mc-porting`](skills/dev/mc-porting/SKILL.md) | 把模组移植到别的 Minecraft 版本或加载器，或者代码换了版本就出错 |
-| [`mc-dev-client-test`](skills/dev/mc-dev-client-test/SKILL.md) | 在运行中的开发客户端里检查模组：冒烟测试、自测模式、截图 |
+| [`mc-dev-client-test`](skills/dev/mc-dev-client-test/SKILL.md) | 核对游戏内行为及本次客户端、专用服务器自测结果，确认测试文件未变更 |
 | [`mc-crash-diagnosis`](skills/dev/mc-crash-diagnosis/SKILL.md) | 游戏崩溃、Mixin 注入失败、模组加载不了，或者模组之间冲突 |
 | [`mc-instance`](skills/dev/mc-instance/SKILL.md) | 查看或修改 Prism Launcher 实例：模组、配置、日志 |
 | [`mc-licence-check`](skills/dev/mc-licence-check/SKILL.md) | 要发布、打包、移植或借用别人的模组、代码、美术素材或文本 |
@@ -152,7 +157,7 @@ python scripts/export_profile.py full --out ../mc-full
 | [`mc-mixin`](skills/dev/mc-mixin/SKILL.md) | 选择注入点、核对客户端和服务端配置，评审高风险注入 |
 | [`mc-performance`](skills/dev/mc-performance/SKILL.md) | 复现卡顿，用 spark 或 JFR 分析，对照基线噪声比较帧时间 |
 | [`mc-translation`](skills/dev/mc-translation/SKILL.md) | 检查翻译键、参数、回退文本，以及长字符串和中日韩文字的排版 |
-| [`mc-mod-compat`](skills/dev/mc-mod-compat/SKILL.md) | 添加 JEI、Jade 等可选联动，检查是否引入了强制依赖 |
+| [`mc-mod-compat`](skills/dev/mc-mod-compat/SKILL.md) | 检查必需前置、缺失依赖以及 JEI、Jade 等可选联动的加载安全性 |
 
 ### art（美术）
 
@@ -166,6 +171,10 @@ python scripts/export_profile.py full --out ../mc-full
 
 | 技能 | 什么时候用 |
 |---|---|
+| [`mc-workflow`](skills/beta/mc-workflow/SKILL.md) | 协调发布准备、从中断处恢复，检查哪些产物需要重新构建 |
+| [`mc-environment`](skills/beta/mc-environment/SKILL.md) | 核对项目版本、本机 JDK、Gradle 和启动器报告，估算下载量与磁盘占用 |
+| [`mc-scaffold`](skills/beta/mc-scaffold/SKILL.md) | 为附属模组选择兼容的前置版本并核对成品依赖，或生成独立的 Fabric Java 项目 |
+| [`mc-release`](skills/beta/mc-release/SKILL.md) | 筹备首次发布，用已测试的单版本 Fabric jar 核对 GitHub 或 Modrinth 发布记录快照和独立下载的文件 |
 | [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | 在不同界面尺寸和语言下设计屏幕、菜单和 HUD |
 | [`mc-sides`](skills/beta/mc-sides/SKILL.md) | 检查客户端专用代码、网络通信，以及模组和整合包的端标记 |
 | [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | 按加载器选择 JUnit、无界面 GameTest 或客户端测试并接入 CI |
@@ -173,7 +182,7 @@ python scripts/export_profile.py full --out ../mc-full
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | 编写项目 README 和模组发布页，添加 GitHub 徽章、自动更新兼容性表，检查本地链接及翻译 |
 | [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | 自动构建模组，检查发布配置，发布到 GitHub、Modrinth 或 CurseForge |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | 用 packwiz 导出 `.mrpack`，测试令牌并核对已发布的整合包 |
-| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | 只读查询真实 ID、配方、任务、贴图风格和多方块定义 |
+| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | 只读检查前置模组元数据与 Java API 签名，查询整合包 ID、配方、任务、贴图和多方块定义 |
 | [`mc-quests`](skills/beta/mc-quests/SKILL.md) | 编辑 FTB 任务书，自动布局、三方合并并检查引用 |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | 在试玩前模拟进度、掉落率、难度和经济系统 |
 
@@ -183,7 +192,11 @@ python scripts/export_profile.py full --out ../mc-full
 |---|---|
 | [`mc-guide`](creator/skills/beta/mc-guide/SKILL.md) | 为特定版本编写玩家指南，核对前置条件、操作步骤和游戏内结果 |
 | [`mc-cinematics`](creator/skills/beta/mc-cinematics/SKILL.md) | 录制前规划运镜，可通过 ImmersiveCinematics Editor 的 MCP 服务编辑展示片时间轴 |
+| [`mc-recording`](creator/skills/beta/mc-recording/SKILL.md) | 将 ImmersiveCinematics 的 H.264 游戏预览录成无声 MP4，或规划带声音的游戏窗口录制 |
 | [`mc-video`](creator/skills/beta/mc-video/SKILL.md) | 剪辑录屏并生成 SRT 字幕；本地渲染 MP4 需另装 FFmpeg（含 libx264）和 ffprobe |
+| [`mc-narration`](creator/skills/beta/mc-narration/SKILL.md) | 按预设切换 TTS 模型和命令行语音，试听单句，按剪辑时间轴编排旁白并混入获准使用的游戏声音 |
+| [`mc-thumbnail`](creator/skills/beta/mc-thumbnail/SKILL.md) | 用截图或视频帧在本地排版，生成封面与手机尺寸小样，也可导入已授权的背景图 |
+| [`mc-video-review`](creator/skills/beta/mc-video-review/SKILL.md) | 核对 MP4 成片、音轨、SRT 字幕、剪辑时间轴和封面，标出可疑片段供回放，另行人工核查隐私 |
 | [`mc-social-publish`](creator/skills/beta/mc-social-publish/SKILL.md) | 按目标账号离线预览，明确批准后通过 AiToEarn MCP 交给智能体发布，或用 Social-Auto-Upload 投稿 |
 
 ### 可选集成与致谢
@@ -191,6 +204,9 @@ python scripts/export_profile.py full --out ../mc-full
 Full 不连接账号也能使用。以下项目均未打包进插件，安装时不会自动启动。编辑器实机连接和真实投稿尚未验证。
 
 - **运镜：** [SanZiNEO/ImmersiveCinematics](https://github.com/SanZiNEO/ImmersiveCinematics) 提供游戏内镜头，[SanZiNEO/ImmersiveCinematicsEditor](https://github.com/SanZiNEO/ImmersiveCinematicsEditor) 提供时间轴和本地 MCP 服务。[连接编辑器](creator/skills/beta/mc-cinematics/MCP.md) 后可编辑关键帧，录屏需另行完成。录制后由 [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) 渲染和检查视频。
+- **录制和旁白：** [FFmpeg](https://github.com/FFmpeg/FFmpeg) 无需二次编码即可封装游戏预览，也可混合旁白。[Windows System.Speech](https://learn.microsoft.com/dotnet/api/system.speech.synthesis.speechsynthesizer) 为可选项，各平台均可使用编号音频片段。[原生导出与编辑器控制](docs/PLAN.md#gameplay-recording-immersivecinematics-fork-full-proposed) 仍在规划中。使用 Full 无需安装两个开发 Fork。
+- **语音预设：** 通过 FFmpeg Flite 或可信的本地命令行工具[切换模型或试听单句](creator/skills/beta/mc-narration/VOICES.md)。参数示例参考了 [nazdridoy/kokoro-tts](https://github.com/nazdridoy/kokoro-tts) 和 [OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl)，未打包或实测其模型。
+- **封面与成片检查：** [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) 用于标题排版、制作小样和扫描成片。可选背景的[候选方案对比](docs/THUMBNAILS.md) 参考了 [OpenMOSS/MOSS-Image](https://github.com/OpenMOSS/MOSS-Image) 的布局控制说明、[Comfy-Org 工作流模板](https://github.com/Comfy-Org/workflow_templates) 和 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 的节点实现，对比本地 Krea 2、MOSS 与云端 GPT Image。插件不安装图像生成器。
 - **联网发布：** [yikart/AiToEarn](https://github.com/yikart/AiToEarn) 提供[分区 MCP 连接](creator/skills/beta/mc-social-publish/aitoearn.md)。本地脚本登记待处理任务，由已获授权的智能体核对渠道能力并提交。
 - **本地命令行：** [dreammis/social-auto-upload](https://github.com/dreammis/social-auto-upload) 提供[可选上传工具](creator/skills/beta/mc-social-publish/SAU.md)，此处仅支持立即公开发布 MP4 到抖音、小红书、快手和 YouTube。需另行核对账号和发布结果。未集成 B 站上传工具。
 
@@ -207,6 +223,10 @@ python -m unittest discover -s tests
 请先读 [`AGENTS.md`](AGENTS.md)（技能怎么写）和 [`SCOPE.md`](SCOPE.md)（什么内容可以收录），这两份文件是英文的。后续计划见 [`docs/PLAN.md`](docs/PLAN.md)。
 
 ## 许可证和致谢
+
+[Create](https://github.com/Creators-of-Create/Create) 和 [Create Fabric](https://github.com/Fabricators-of-Create/Create) 的加载器元数据和 API 声明是[附属模组评测](docs/ZERO-SHOT.md)的参考。另用 [Create Central Kitchen](https://github.com/DragonsPlusMinecraft/CreateCentralKitchen) 和 [Create: New Age](https://gitlab.com/antarcticgardens/create-new-age) 的实际发行包只读核对附属模组的依赖声明。仓库不含这些模组的二进制文件或源码。
+
+新项目模板采用 [FabricMC/fabric-loader](https://github.com/FabricMC/fabric-loader) 的入口接口、[FabricMC/fabric-loom](https://github.com/FabricMC/fabric-loom) 的 Minecraft 构建插件和 [gradle/gradle](https://github.com/gradle/gradle) 的 Wrapper。工具需另行安装，仓库不包含二进制文件。
 
 状态徽章采用 [GitHub Actions](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge) 和 [badges/shields](https://github.com/badges/shields)。`mc-readme` 按 [Modrinth 版本接口](https://docs.modrinth.com/api/operations/getprojectversions/) 读取发布记录。
 

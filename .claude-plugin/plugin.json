@@ -1,6 +1,6 @@
 {
   "name": "mc-modding",
-  "version": "0.14.0",
+  "version": "0.18.0",
   "description": "Lite: build, test, document and publish Minecraft mods and modpacks. Includes in-game art, quests, balancing, GitHub READMEs and release automation. Also the development tools for Full.",
   "author": {
     "name": "HarrytheCake"
@@ -36,6 +36,10 @@
     "./skills/dev/mc-translation",
     "./skills/dev/mc-mod-compat",
     "./skills/art/minecraft-style-art",
+    "./skills/beta/mc-workflow",
+    "./skills/beta/mc-environment",
+    "./skills/beta/mc-scaffold",
+    "./skills/beta/mc-release",
     "./skills/beta/mc-gui-design",
     "./skills/beta/mc-sides",
     "./skills/beta/mc-gametest",

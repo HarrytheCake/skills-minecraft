@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+/skills/beta/mc-scaffold/templates/.gradle/
+/skills/beta/mc-scaffold/templates/build/

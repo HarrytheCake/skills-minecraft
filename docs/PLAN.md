@@ -88,6 +88,28 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 
 - Claude Code local marketplace check: in a fresh session against an isolated datapack validated against a vanilla jar, `mc-cinematics` triggered but initially guessed the function path. After requiring cue lookup and enabling file discovery, it read the correct function and delivered the offline shot list. `mc-social-publish` triggered and rejected a private scheduled CLI job, explaining the missing MCP capabilities and approval. No live editor, login or submission was tested.
 
+### Gameplay recording: ImmersiveCinematics fork (Full, proposed)
+
+Keep the upstream projects as installation references. Neither development fork is a Full dependency:
+
+- [HarrytheCake/ImmersiveCinematics](https://github.com/HarrytheCake/ImmersiveCinematics) → [upstream mod](https://github.com/SanZiNEO/ImmersiveCinematics): game-side capture, timing and native video export.
+- [HarrytheCake/ImmersiveCinematicsEditor](https://github.com/HarrytheCake/ImmersiveCinematicsEditor) → [upstream editor](https://github.com/SanZiNEO/ImmersiveCinematicsEditor): timeline controls, progress and MCP integration. Use a separate feature branch and PR against the editor for those changes; link any dependent mod PR and specify the required protocol version.
+
+1. **Check upstream first.** Look for a shipped exporter or work in progress before starting a branch. The [preview stream](https://github.com/SanZiNEO/ImmersiveCinematics/blob/main/plans/complete/0.3.6/J-media/preview-stream.md) can drop frames and carries no game audio. Test a short local recording against the timeline and check frame timing, duration and audio sync. Keep external recording available for ordinary gameplay.
+2. **If native export is still missing**, consider a dedicated recording consumer for the mod's [capture layer](https://github.com/SanZiNEO/ImmersiveCinematics/blob/main/plans/complete/0.3.6/J-media/capture.md). In a checkout of the mod, branch from the current upstream base, keep the change focused, and test both exported footage and existing preview playback. Editor or MCP controls are a separate change.
+3. **Contribute upstream if approved.** Push each feature branch to its corresponding fork and open a pull request against the matching upstream project following its contribution rules. Include the tested game, loader and mod versions, reproduction steps, recording results and known limits. Distinguish fork-only features from released upstream support.
+
+### Recording and narration checks (mc-creator 0.14.0)
+
+- [mc-recording](../creator/skills/beta/mc-recording/SKILL.md) uses the existing game socket, not an editor command or fork. A simulated WebUI session supplied real H.264 with irregular timestamps. The MP4 decoded to 24 matching frames over 1.002 seconds. The preview has no game sound. Still open: a live take in a compatible game, timing under load, visual review, and recording game audio via a separate capture route.
+- [mc-narration](../creator/skills/beta/mc-narration/SKILL.md) used two reordered cuts from synthetic footage. Installed Windows voices produced eight-second English (en-US) and Taiwanese Mandarin (zh-TW) WAVs and MP4s, with and without mixed source audio. The Windows subtitle preview initially failed on Chinese text; UTF-8 output fixed it. Still open: listening review, zh-CN synthesis and higher-quality local model evaluation. Numbered WAVs are the portable handoff.
+- Fresh read-only Claude Code sessions with the Full export in a Fabric fixture selected both skills independently. The recording session chose game-window capture when sound was required. The narration session kept zh-CN distinct from zh-TW. These were discovery checks, not live sessions with the game or a full workflow trial.
+
+### Voice profiles and thumbnail research (mc-creator 0.15.0)
+
+- [Voice profiles](../creator/skills/beta/mc-narration/VOICES.md) separate the model and speaker from the edit. The exported Full skill rendered the same four-second cut with two local FFmpeg Flite voices. The audio differed; quality was not rated. Kokoro and Piper profiles are examples, not tested model integrations. A fresh Claude Code session selected `mc-narration` and suggested using isolated Python to compare one cue, exposing a sibling import failure now covered by the CLI tests.
+- [Thumbnail research](THUMBNAILS.md) compares local MOSS-Image and Krea 2 workflows with hosted GPT Image. Test against the same real screenshot with a separately typeset title before adding a generator.
+
 ### Deferred Bilibili candidate: BiliUp (Full only, unchecked locally)
 
 Consider the external [BiliUp CLI](https://github.com/biliup/biliup) for an operator-selected Bilibili adapter, not its recording service. It is not bundled or enabled. The [MIT licence](https://github.com/biliup/biliup/blob/master/LICENSE) and [README](https://github.com/biliup/biliup/blob/master/README.md) commercial-use warning conflict. Clarify that discrepancy before recommending commercial use.
@@ -95,6 +117,69 @@ Consider the external [BiliUp CLI](https://github.com/biliup/biliup) for an oper
 - Check the installed CLI's help and independently confirm the authenticated account. Keep the cookie file outside the repository, staging directory and logs. Use only footage the user is authorized to publish.
 - Before implementing delivery, extend the approved preview to cover Bilibili-specific metadata (title, category, tags, rights/source, cover and parts). Reject an unsupported audience or schedule instead of substituting a default.
 - The [uploader source](https://github.com/biliup/biliup/blob/master/crates/biliup-cli/src/uploader.rs) distinguishes transfer checkpoints from archive status. Submission isn't publication. Reconcile against the correct account's submissions, save a stable AV/BV identifier and query status until the target state is confirmed. Pending moderation, missing ID or an ambiguous match must block a second upload. Verify this on an authorized test account before shipping an adapter.
+
+## Workflow readiness and efficiency
+
+**Complete one working path before paying for a full zero-shot run.** Test stages now with small fixtures and saved outputs. These checks expose gaps without rebuilding a mod to test a video edit. They are not zero-shot results. Fix observed failures in the simplest place that works: a step, script, template or existing skill before a new skill.
+
+### Toolchain footprint and delivery order
+
+Track the [total toolkit size](../SCOPE.md#total-toolkit-size) alongside time and tokens. Measure the uncompressed skills with `python scripts/export_profile.py lite --size` or `full --size`, then [budget external components](../skills/beta/mc-environment/FOOTPRINT.md) separately. Include the runtime, build downloads, caches, codecs, optional models and peak temporary space. Compare cold setup with an existing installation. A user who declines a 10 GB image model can keep a real screenshot or approve a hosted GPT Image edit; neither route requires a local image model. Record service costs and transferred data separately.
+
+1. **Coordination:** [mc-workflow](../skills/beta/mc-workflow/SKILL.md) records local evidence and blockers, not proof of execution or approval. Verify resumption and selective invalidation before adding more stages.
+2. **Environment:** [mc-environment](../skills/beta/mc-environment/SKILL.md) checks local JDK and Gradle candidates and size budgets before setup. A discovered executable still needs a trusted launch check.
+3. **Starter:** use the [compile probe and wrapper checks](../skills/beta/mc-scaffold/SKILL.md). Close the clean build and gameplay gaps before expanding loader coverage.
+4. **Release:** [prepare and reconcile](../skills/beta/mc-release/SKILL.md) one tested artifact at a time, independently of social jobs.
+5. **Thumbnail:** start with [local composition](../creator/skills/beta/mc-thumbnail/SKILL.md). Compare [optional generation routes](THUMBNAILS.md) only if a real frame needs additional artwork.
+6. **Media review:** [scan the final delivery files](../creator/skills/beta/mc-video-review/SKILL.md), then review content and privacy against the intended destination. Keep the full acceptance run behind the readiness gates below.
+
+### Readiness gates
+
+Use one add-on, one loader and one Minecraft version first. Each stage must produce evidence the next stage can use without a human rewriting it.
+
+| Stage | Evidence required before the full trial |
+|---|---|
+| Fresh install and setup | A newly installed agent discovers the selected profile, checks prerequisites and identifies any user-only setup. |
+| Idea to playable mod | From an empty folder, turn the idea into testable behavior, scaffold the project, build a distributable jar and demonstrate the behavior in game. Check a dedicated server when applicable. |
+| Lite release | Install the jar in a clean instance. Confirm the README and listing describe the tested version and dependencies. Identify the repository and release destination, verify the staged jar against the tested hash, and simulate a retry without duplicating a release. |
+| Full media | Use the same build for a replayable player guide, a shot plan, actual gameplay capture and a reviewed video. Include narration, localization and a thumbnail when required by the task. A camera timeline alone is not footage. |
+| Full distribution | Preview the exact media, account, audience and time per destination. Simulate acceptance, moderation, failure and retry. Reconcile an uncertain submission without reposting. |
+
+Across stages, test resuming after interruption: record the build identity, completed checks, artifact locations and pending decisions locally. Reuse only matching evidence. A changed artifact needs fresh checks and approval. Never store credentials in the handoff.
+
+Lite can enter its own trial once the first three gates pass. Full needs all five. One proven route is enough to begin; additional loaders, agents, editors and publishing providers can follow. A live release and each social post require separate explicit authorization. A dry run proves preparation only; claim live delivery only after verifying the remote artifact or post.
+
+### Stage checks: host add-ons (mc-modding 0.18.0)
+
+- The standalone starter doctor originally missed a JDK behind a launcher shim and a cached Gradle distribution. Both doctors now find the same local candidates. The disposable Fabric starter still passed a temporary compile without executing the mod. Project pin and launcher mismatch tests use saved fixtures, not a Gradle build.
+- Read-only inspection found stress and rotation declarations in Create 6.0.10 (NeoForge), 6.0.8 (Forge) and Create Fabric 6.0.8.1. All three rejected the standalone starter's game version. Jar metadata matched two installed pairs: Create Central Kitchen on NeoForge and Create: New Age on Forge. These observations are not version recommendations, proof of API stability or gameplay results.
+- Fresh Claude Code sessions in a disposable Minecraft project selected the add-on route before the Fabric generator, distinguished public Java declarations from supported APIs, rejected old PASS lines and separated cache discovery from launcher checks. Tests reject stale or incomplete simulated self-test results. Still open: clean add-on build, real client and server results, and full media rehearsal. No zero-shot trial yet.
+
+### Stage checks: starter, release and media (mc-modding 0.17.0, mc-creator 0.16.0)
+
+- The Loader-only probe compiled and checked the disposable Fabric starter in a temporary jar. Wrapper fixtures caught duplicate properties, missing checksums and changed bytes. This did not run the mod. Wrapper generation and the clean Gradle build were blocked; no client or dedicated-server gameplay was verified. A local export also picked up Gradle caches and a generated report under the template. Both size measurement and export now omit those directories.
+- Offline GitHub and Modrinth fixtures covered matching listings and separate downloads, rejected changed notes or bytes, and stopped on incomplete side checks, drafts and ambiguous versions. No live listing, ownership, visibility or publication was tested.
+- Local FFmpeg produced English and Simplified Chinese covers from a synthetic video, including an inset with an imported background. Both small proofs were legible. No model or hosted generation was used. The six-second motion clip decoded 144 frames and yielded a nine-frame sheet; the three-second black, frozen and silent control flagged all three problems at zero. A separate test ran a cut, SRT and synthetic WAV mix through final MP4 review. Privacy, pronunciation, gameplay accuracy and real capture still need human review on actual footage.
+- Fresh read-only Claude Code sessions using folder exports in the disposable Fabric project selected `mc-release` in Lite, `mc-thumbnail` and `mc-video-review` in Full, then `mc-scaffold` after returning to Lite without creator skills. The first release answer incorrectly inferred loading from a smoke test. After clarifying the compile-only scope, a fresh session distinguished compilation, loading and gameplay and withheld release. These were discovery checks, not a zero-shot trial.
+
+### Stage checks: coordination and setup (mc-modding 0.16.0)
+
+- Fresh Claude Code sessions in a disposable Fabric project selected `mc-environment` with the Lite export and `mc-workflow` with Full. The Lite session used the exact Java and Gradle pins; the Full session kept the build and release preview when only the voiceover changed. Neither session executed the workflow or published anything.
+- Separate local checks found the matching JDK and cached Gradle distribution without explicit paths. Simulated runs resumed across processes, invalidated dependent checks on source changes and kept unaffected branches. Footprint tests covered reuse under a zero-download limit and an unknown component size. These checks do not establish a fresh-machine build or a full installation size.
+
+### Stage check: first Fabric jar (mc-modding 0.15.0)
+
+- Observed: the installed Java launcher worked but did not identify a JDK home, and Gradle was absent from PATH despite a cached distribution. [mc-scaffold](../skills/beta/mc-scaffold/SKILL.md) confirmed both with explicit homes. An isolated Claude Code session using the Lite export found the starter pins for a new mod and proposed separate-slot crafting and a single-stack negative control. This was a read-only discovery check, not a fresh-install trial.
+- Generated a project from an empty directory. Compiled its initializer directly with `javac` against the pinned Loader. Manually packaged a fixture with a two-gravel recipe; the starter jar comparison and Minecraft data checker passed. This bypassed Gradle resource processing. Still open: wrapper generation, clean Gradle build, actual crafting and dedicated-server behavior. Gates 1–2 remain open.
+
+### Zero-shot protocol and cost comparison
+
+Use the [Create add-on prompts and evaluator rubric](ZERO-SHOT.md). Both profiles must discover the host's stack and API and prove two distinct survival generators work. The gravel starter remains a toolchain diagnostic, not the acceptance task. A host-led template replaces the standalone Fabric starter when their targets differ. Keep release comparisons manual for unsupported provider or loader combinations.
+
+1. **Define success before the run.** Keep the prompt, expected behavior, required artifacts, quality checks, budget and stop conditions fixed. Keep the rubric and skill names out of the prompt. Start from a clean agent profile and empty project with one idea, no prior conversations, prepared outputs or coaching. Log setup decisions and approvals separately from corrective help.
+2. **Measure a matched pair.** Run once without the collection and once with the selected profile. Match agent, model, settings, machine, available tools, permissions and cache state. Record cold setup separately from repeat runs. Start timing at the same point in each run and stop at verified completion, failure or budget exhaustion.
+3. **Record costs by stage and overall.** Use reported input and output tokens, with cache reads/writes broken out where available and counted only once. Include retries and subagents. Record wall-clock time, setup and build waits, time waiting for people, human interventions, failed attempts and any skipped checks. Use “unavailable” for missing telemetry, not zero.
+4. **Report like-for-like results.** Show completion rate and failures alongside totals. For pairs meeting the same quality bar, calculate token and time savings separately as `(baseline - with skills) / baseline × 100` for a nonzero baseline. Report negative results too. An incomplete baseline is a completion comparison, not a percentage saving. Repeat matched runs before making general claims; label a single pair a pilot.
 
 ## Phase 2: tools inside the skills (after phase 1 has been used for a while)
 

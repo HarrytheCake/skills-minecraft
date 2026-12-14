@@ -81,19 +81,37 @@ class Profiles(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'empty'):
             profiles.export(self.root, 'lite', self.root)
 
+    def test_export_ignores_generated_gradle_files(self):
+        template = self.root / 'skills/beta/mc-modding/templates'
+        template.mkdir()
+        (template / 'build.gradle').write_text('plugins {}')
+        for name in ['.gradle/cache.bin', 'build/reports/problems.html']:
+            generated = template / name
+            generated.parent.mkdir(parents=True)
+            generated.write_bytes(b'local data')
+        self.assertEqual(profiles.portable_files(template), [Path('build.gradle')])
+
     def test_export_contents(self):
         lite = {f.parent for f in (ROOT / 'skills').rglob('SKILL.md')}
         extra = {f.parent for f in (ROOT / 'creator/skills').rglob('SKILL.md')}
         self.assertTrue(extra)
         for profile, expected in [('lite', lite), ('full', lite | extra)]:
             out = self.out / profile
+            measured = subprocess.check_output([sys.executable, ROOT / 'scripts/export_profile.py', profile, '--size'],
+                                               cwd=self.root, text=True)
+            self.assertFalse(out.exists())
             self.assertEqual(profiles.export(ROOT, profile, out), len(expected))
+            size = sum(p.stat().st_size for p in out.rglob('*') if p.is_file())
+            self.assertIn(f'{profile}: {size} bytes,', measured)
             self.assertEqual({p.name for p in out.iterdir()}, {'skills', 'LICENSE', 'NOTICE'})
             self.assertEqual({p.name for p in (out / 'skills').iterdir()}, {p.name for p in expected})
             for folder in expected:
                 dest = out / 'skills' / folder.name
                 for src in folder.rglob('*'):
-                    if src.is_file() and '__pycache__' not in src.parts and src.suffix not in ('.pyc', '.pyo'):
-                        self.assertEqual(src.read_bytes(), (dest / src.relative_to(folder)).read_bytes())
+                    relative = src.relative_to(folder)
+                    if set(relative.parts) & {'__pycache__', 'build', '.gradle'}:
+                        self.assertFalse((dest / relative).exists())
+                    elif src.is_file() and src.suffix not in ('.pyc', '.pyo'):
+                        self.assertEqual(src.read_bytes(), (dest / relative).read_bytes())
             self.assertFalse(list(out.rglob('__pycache__')))
             self.assertFalse(list(out.rglob('.mcp.json')))

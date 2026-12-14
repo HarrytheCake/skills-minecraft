@@ -86,9 +86,15 @@ def meta(z):
     for toml in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml"):
         if toml in names:
             text = z.read(toml).decode("utf-8", "replace")
-            ids.update(re.findall(r'(?m)^\s*modId\s*=\s*"([^"]+)"', text))
-            for block in re.split(r"(?m)^\s*\[\[dependencies\.", text)[1:]:
-                m = re.search(r'modId\s*=\s*"([^"]+)"', block)
+            # Dependencies have their own modId fields but are not provided by this jar.
+            for block in re.split(r'(?m)^[ \t]*\[\[\s*mods\s*\]\]', text)[1:]:
+                mod = re.search(r'''(?m)^[ \t]*modId\s*=\s*["']([\w-]+)["']''',
+                                re.split(r'(?m)^[ \t]*\[', block, 1)[0])
+                if mod:
+                    ids.add(mod[1])
+            for block in re.split(r'(?m)^[ \t]*\[\[\s*dependencies\.', text)[1:]:
+                block = re.split(r'(?m)^[ \t]*\[', block, 1)[0]
+                m = re.search(r'''(?m)^[ \t]*modId\s*=\s*["']([\w-]+)["']''', block)
                 if not m:
                     continue
                 t = re.search(r'type\s*=\s*"(\w+)"', block)
