@@ -66,6 +66,11 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - Quest books mix hand, in-game and script edits: `mc-quests` never overwrites them (three-way merge, plan before `--apply`, backups, refuse on conflict). Keep that guarantee in any change.
 - Packs used for testing are other people's work: findings in them stay out of reports and fixtures; only numbers are measured from them.
 
+## Companion skills in the README (decided 2026-12-15)
+
+- Author: the README recommends [mattpocock/skills](https://github.com/mattpocock/skills) alongside this collection, for the general engineering work around a mod (test-first development, diagnosing bugs, domain modelling, writing for agents, PR bodies). This collection stays Minecraft-specific and doesn't copy those skills. The README so far only credits that repository's layout.
+- ⬜ Write it in both READMEs: which of its skills to name, where (the install section or a short "Works well with" section), and its install command; check its current skill names and licence when writing.
+
 ## Art comparison (`evals/art/`, pilot 2026-12-12)
 
 **Paused (author, 2026-12-15),** blind ranking included. The steps below resume from "Next".
