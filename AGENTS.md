@@ -19,6 +19,7 @@ Follow the `writing-for-agents` skill (mattpocock-skills). In short:
 - **Point at the environment instead of copying it.** Version numbers, Loom/NeoForge/Fabric API versions and pack formats go stale: name the file or page that has them (`gradle.properties`, `version.properties`, the loader's meta API), and keep only what no file says (the gotcha, the reason).
 - **State the target behaviour.** A prohibition only as a hard guardrail, paired with what to do instead.
 - **Facts are checked.** A version boundary or API claim that hasn't been confirmed in a real build is marked *(unchecked)*.
+- **Use the project's words.** Terms are defined in `GLOSSARY-MAP.md` → `docs/glossary/` (library, evaluation, release and evidence, inspection and style). A new term, or a changed meaning, is written there in the same change.
 
 ## Works in every agent
 
