@@ -4,6 +4,11 @@ skills with the mod style files (C). Dev tooling for this repo, not part of any 
     python evals/art/run.py prepare <work>                 # build the B and C plugins under <work>/plugins
     python evals/art/run.py probe <work>                   # each condition lists the skills it sees (cheap model)
     python evals/art/run.py run <work> [--runs 3] [--jobs 3] [--model claude-opus-5-5] [--only id,id]
+    python evals/art/run.py probe|run <work> --agent codex [--model gpt-6.3-astra] [--effort medium] ...
+
+--agent codex runs OpenAI's Codex CLI (`codex exec`; found on PATH or in the VS Code extension) instead: no user
+config, rules or memory, web/image generation/browser/apps/plugins/subagents and its imagegen skill off, writes only
+in the run folder. B's and C's skills go in <work>/codex/<cond>/.agents/skills/ (a git root above the run folders).
 
 <work> is a folder outside this repo (each run works in <work>/runs/<task>/<cond>-<n>/ and must not see the repo).
 Isolation, same for every condition: --setting-sources project (no user plugins, settings or memory),
@@ -13,6 +18,7 @@ without the lines that point at them. A run is skipped when its out.png exists, 
 """
 import concurrent.futures as cf
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -71,6 +77,99 @@ def claude_cmd(cond, work, prompt, model, stream=True):
     return cmd
 
 
+def codex_exe():
+    exe = shutil.which("codex") or shutil.which("codex.exe")
+    if not exe:  # the VS Code / VSCodium Codex extension ships the CLI
+        found = sorted(p for ext in (".vscode-oss", ".vscode") for p in
+                       (pathlib.Path.home() / ext / "extensions").glob("openai.chatgpt-*/bin/*/codex*")
+                       if p.name in ("codex", "codex.exe"))
+        exe = str(found[-1]) if found else None
+    if not exe:
+        sys.exit("`codex` not found on PATH or in a VS Code extension folder")
+    return exe
+
+
+def codex_root(work, cond):
+    """<work>/codex/<cond>/ is a git root; Codex finds B's and C's skills in its .agents/skills/ (no --plugin-dir)."""
+    root = work / "codex" / cond
+    if not (root / ".git").exists():
+        root.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        if cond != "A":
+            shutil.copytree(work / "plugins" / cond / "mc-art-eval" / "skills", root / ".agents" / "skills")
+    return root
+
+
+def codex_cmd(prompt, model, effort, last_file):
+    """Same isolation idea as claude_cmd: no user config, rules or memory; no web, image generation, browser,
+    computer use, apps, plugins or subagents; the built-in imagegen skill off; writes only in the run folder."""
+    imagegen = pathlib.Path(os.environ.get("CODEX_HOME", pathlib.Path.home() / ".codex")) / "skills/.system/imagegen/SKILL.md"
+    cmd = [codex_exe(), "exec", "--ephemeral", "--ignore-user-config", "--ignore-rules", "--json",
+           "-m", model, "-c", f"model_reasoning_effort={effort}", "-c", 'web_search="disabled"',
+           "-c", 'approval_policy="never"', "-s", "workspace-write",
+           "-c", f'skills.config=[{{path="{imagegen.as_posix()}",enabled=false}}]', "-o", str(last_file)]
+    if os.name == "nt":
+        cmd += ["-c", 'windows.sandbox="elevated"']
+    for f in ("image_generation", "plugins", "apps", "browser_use", "browser_use_external", "computer_use",
+              "in_app_browser", "multi_agent"):
+        cmd += ["--disable", f]
+    return cmd + [prompt]
+
+
+def one_codex(work, task, cond, n, model, effort, template):
+    d = work / "runs" / task["id"] / f"{cond}-{n}"
+    if (d / "out.png").exists():
+        return f"{task['id']} {cond}-{n}: kept"
+    cwd = codex_root(work, cond) / f"{task['id']}-{n}"
+    for x in (d, cwd):
+        if x.exists():
+            shutil.rmtree(x)
+    cwd.mkdir(parents=True)
+    shutil.copyfile(HERE / "pngtool.py", cwd / "pngtool.py")
+    t0 = time.time()
+    try:
+        p = subprocess.run(codex_cmd(template.format(prompt=task["prompt"]), model, effort, cwd.parent / f"{cwd.name}.last.txt"),
+                           cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=1500)
+        out, err = p.stdout, p.stderr
+    except subprocess.TimeoutExpired as e:
+        out, err = (e.stdout or b"").decode("utf-8", "replace") if isinstance(e.stdout, bytes) else (e.stdout or ""), "timeout"
+    shutil.copytree(cwd, d)
+    (d / "transcript.jsonl").write_text(out, encoding="utf-8")
+    skills, reads, usage, tools = [], [], {}, []
+    for line in out.splitlines():
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        usage = ev.get("usage") or usage
+        it = ev.get("item") or {}
+        if ev.get("type") != "item.completed":
+            continue
+        if it.get("type") == "command_execution":
+            c = it.get("command") or ""
+            skills += [s for s in re.findall(r"\.agents[/\\]+skills[/\\]+([\w-]+)[/\\]+SKILL\.md", c) if s not in skills]
+            reads += [f for f in re.findall(r"([\w-]+\.md)\b", c) if f not in reads]
+        elif it.get("type") not in ("agent_message", "reasoning"):
+            tools.append(it.get("tool") or it.get("type"))
+    meta = {"task": task["id"], "cond": cond, "run": n, "agent": "codex", "model": model, "effort": effort,
+            "seconds": round(time.time() - t0), "ok": (d / "out.png").exists(), "skills_used": skills,
+            "files_read": reads, "other_tools": tools, "usage": usage, "cost_usd": None,
+            "error": "" if (d / "out.png").exists() and "ERROR" not in err else err[-400:]}
+    (d / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    return f"{task['id']} {cond}-{n}: {'ok' if meta['ok'] else 'NO out.png'} in {meta['seconds']} s, skills {skills or '-'}"
+
+
+def probe_codex(work, model):
+    for cond in CONDS:
+        d = codex_root(work, cond) / "probe"
+        d.mkdir(exist_ok=True)
+        last = d.parent / "probe.last.txt"
+        subprocess.run(codex_cmd("List the names of every skill available to you, one per line. Do nothing else.",
+                                 model, "low", last), cwd=d, stdin=subprocess.DEVNULL, capture_output=True, timeout=300)
+        print(f"== {cond}\n{last.read_text(encoding='utf-8').strip() if last.exists() else '(no answer)'}\n")
+
+
 def probe(work):
     for cond in CONDS:
         d = work / "probe" / cond
@@ -122,14 +221,20 @@ def one(work, task, cond, n, model, template):
     return f"{task['id']} {cond}-{n}: {'ok' if meta['ok'] else 'NO out.png'} in {meta['seconds']} s, skills {skills or '-'}"
 
 
-def run(work, runs, jobs, model, only):
+def run(work, runs, jobs, model, only, agent="claude", effort="medium"):
     spec = json.loads((HERE / "tasks.json").read_text(encoding="utf-8"))
     tasks = [t for t in spec["tasks"] if not only or t["id"] in only]
     if not (work / "plugins" / "C").exists():
         prepare(work)
     order = [(t, c, n) for n in range(1, runs + 1) for t in tasks for c in CONDS]  # interleaved: no condition runs all at once
+    if agent == "codex":
+        for c in CONDS:
+            codex_root(work, c)  # set up before the threads start
+        job = lambda t, c, n: one_codex(work, t, c, n, model, effort, spec["prompt_template"])
+    else:
+        job = lambda t, c, n: one(work, t, c, n, model, spec["prompt_template"])
     with cf.ThreadPoolExecutor(jobs) as ex:
-        for f in cf.as_completed([ex.submit(one, work, t, c, n, model, spec["prompt_template"]) for t, c, n in order]):
+        for f in cf.as_completed([ex.submit(job, t, c, n) for t, c, n in order]):
             print(f.result(), flush=True)
 
 
@@ -148,10 +253,15 @@ def main(argv):
     elif argv[0] == "probe":
         if not (work / "plugins" / "C").exists():
             prepare(work)
-        probe(work)
+        if opt("--agent", "claude") == "codex":
+            probe_codex(work, opt("--model", "gpt-5.6-luna"))
+        else:
+            probe(work)
     else:
-        run(work, int(opt("--runs", "3")), int(opt("--jobs", "3")), opt("--model", "claude-opus-5-5"),
-            set(opt("--only", "").split(",")) - {""})
+        agent = opt("--agent", "claude")
+        run(work, int(opt("--runs", "3")), int(opt("--jobs", "3")),
+            opt("--model", "gpt-6.3-astra" if agent == "codex" else "claude-opus-5-5"),
+            set(opt("--only", "").split(",")) - {""}, agent, opt("--effort", "medium"))
 
 
 if __name__ == "__main__":
