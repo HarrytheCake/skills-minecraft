@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- [PLAN](docs/PLAN.md#rehearsal-a-create-add-on-end-to-end-mc-modding-0190): the Create add-on rehearsal passed the offline Lite release check, with `mc-release`'s checker run in its documented order on the tested jar. The *fresh install* gate is still open. The art comparison is paused.
+
 - Contributor glossaries: `GLOSSARY-MAP.md` points at `docs/glossary/` (library, evaluation, release and evidence, inspection and style), and `AGENTS.md` asks contributors to use and extend them.
 
 - `evals/zero-shot/prepare_lite.py`: stage empty baseline and Lite projects, separate profiles and an evaluator-only prompt and input inventory without launching paid sessions. Document the Create add-on rehearsal separately from benchmark results.
