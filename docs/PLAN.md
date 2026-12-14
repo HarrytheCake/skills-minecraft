@@ -127,7 +127,7 @@ Track the [total toolkit size](../SCOPE.md#total-toolkit-size) alongside time an
 
 ### Readiness gates
 
-Use one small mod, one loader and one Minecraft version first. Each stage must produce evidence the next stage can use without a human rewriting it.
+Use one add-on, one loader and one Minecraft version first. Each stage must produce evidence the next stage can use without a human rewriting it.
 
 | Stage | Evidence required before the full trial |
 |---|---|
@@ -140,6 +140,12 @@ Use one small mod, one loader and one Minecraft version first. Each stage must p
 Across stages, test resuming after interruption: record the build identity, completed checks, artifact locations and pending decisions locally. Reuse only matching evidence. A changed artifact needs fresh checks and approval. Never store credentials in the handoff.
 
 Lite can enter its own trial once the first three gates pass. Full needs all five. One proven route is enough to begin; additional loaders, agents, editors and publishing providers can follow. A live release and each social post require separate explicit authorization. A dry run proves preparation only; claim live delivery only after verifying the remote artifact or post.
+
+### Stage checks: host add-ons (mc-modding 0.18.0)
+
+- The standalone starter doctor originally missed a JDK behind a launcher shim and a cached Gradle distribution. Both doctors now find the same local candidates. The disposable Fabric starter still passed a temporary compile without executing the mod. Project pin and launcher mismatch tests use saved fixtures, not a Gradle build.
+- Read-only inspection found stress and rotation declarations in Create 6.0.10 (NeoForge), 6.0.8 (Forge) and Create Fabric 6.0.8.1. All three rejected the standalone starter's game version. Jar metadata matched two installed pairs: Create Central Kitchen on NeoForge and Create: New Age on Forge. These observations are not version recommendations, proof of API stability or gameplay results.
+- Fresh Claude Code sessions in a disposable Minecraft project selected the add-on route before the Fabric generator, distinguished public Java declarations from supported APIs, rejected old PASS lines and separated cache discovery from launcher checks. Tests reject stale or incomplete simulated self-test results. Still open: clean add-on build, real client and server results, and full media rehearsal. No zero-shot trial yet.
 
 ### Stage checks: starter, release and media (mc-modding 0.17.0, mc-creator 0.16.0)
 
@@ -159,6 +165,8 @@ Lite can enter its own trial once the first three gates pass. Full needs all fiv
 - Generated a project from an empty directory. Compiled its initializer directly with `javac` against the pinned Loader. Manually packaged a fixture with a two-gravel recipe; the starter jar comparison and Minecraft data checker passed. This bypassed Gradle resource processing. Still open: wrapper generation, clean Gradle build, actual crafting and dedicated-server behavior. Gates 1–2 remain open.
 
 ### Zero-shot protocol and cost comparison
+
+Use the [Create add-on prompts and evaluator rubric](ZERO-SHOT.md). Both profiles must discover the host's stack and API and prove two distinct survival generators work. The gravel starter remains a toolchain diagnostic, not the acceptance task. A host-led template replaces the standalone Fabric starter when their targets differ. Keep release comparisons manual for unsupported provider or loader combinations.
 
 1. **Define success before the run.** Keep the prompt, expected behavior, required artifacts, quality checks, budget and stop conditions fixed. Keep the rubric and skill names out of the prompt. Start from a clean agent profile and empty project with one idea, no prior conversations, prepared outputs or coaching. Log setup decisions and approvals separately from corrective help.
 2. **Measure a matched pair.** Run once without the collection and once with the selected profile. Match agent, model, settings, machine, available tools, permissions and cache state. Record cold setup separately from repeat runs. Start timing at the same point in each run and stop at verified completion, failure or budget exhaustion.

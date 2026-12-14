@@ -19,8 +19,8 @@ Give your coding agent a way to check a Minecraft project before it changes it. 
 
 | Profile | Plugins in this checkout | Skills | Of which beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.17.0](.claude-plugin/plugin.json) | 28 | 14 |
-| **Full** | [`mc-modding` 0.17.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
+| **Lite** | [`mc-modding` 0.18.0](.claude-plugin/plugin.json) | 28 | 14 |
+| **Full** | [`mc-modding` 0.18.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
 
 <!-- AUTO:profiles:end -->
 
@@ -147,7 +147,7 @@ Each folder is a standalone **Agent Skill**. Describe the task in plain language
 |---|---|
 | [`mc-intake`](skills/dev/mc-intake/SKILL.md) | Starting work in a Minecraft project the agent doesn't know yet, or a request with no version or loader given |
 | [`mc-porting`](skills/dev/mc-porting/SKILL.md) | Moving a mod to another Minecraft version or loader, or code that breaks across versions |
-| [`mc-dev-client-test`](skills/dev/mc-dev-client-test/SKILL.md) | Checking a mod in a running dev client: smoke test, self-test mode, screenshots |
+| [`mc-dev-client-test`](skills/dev/mc-dev-client-test/SKILL.md) | Verifying in-game behavior and fresh client/server self-test results against the installed artifacts |
 | [`mc-crash-diagnosis`](skills/dev/mc-crash-diagnosis/SKILL.md) | A crash, a mixin failure, a mod that won't load, or a mod conflict |
 | [`mc-instance`](skills/dev/mc-instance/SKILL.md) | Reading or changing a Prism Launcher instance: mods, configs, logs |
 | [`mc-licence-check`](skills/dev/mc-licence-check/SKILL.md) | Shipping, bundling, porting or borrowing from someone else's mod, code, art or text |
@@ -157,7 +157,7 @@ Each folder is a standalone **Agent Skill**. Describe the task in plain language
 | [`mc-mixin`](skills/dev/mc-mixin/SKILL.md) | Choosing an injection point, checking side-specific configs or reviewing risky injectors |
 | [`mc-performance`](skills/dev/mc-performance/SKILL.md) | Reproducing lag, profiling with spark or JFR, and comparing frame times against baseline noise |
 | [`mc-translation`](skills/dev/mc-translation/SKILL.md) | Checking translation keys, arguments, fallback text and layouts for longer strings or CJK |
-| [`mc-mod-compat`](skills/dev/mc-mod-compat/SKILL.md) | Adding optional integrations such as JEI or Jade without introducing a hard dependency |
+| [`mc-mod-compat`](skills/dev/mc-mod-compat/SKILL.md) | Checking required hosts, missing dependencies and safe optional integrations such as JEI or Jade |
 
 ### art
 
@@ -172,8 +172,8 @@ Included in both profiles. These skills are still evolving or apply beyond Minec
 | Skill | Use it when |
 |---|---|
 | [`mc-workflow`](skills/beta/mc-workflow/SKILL.md) | Coordinating release preparation, resuming interrupted work and checking which artifacts need to be rebuilt |
-| [`mc-environment`](skills/beta/mc-environment/SKILL.md) | Finding local JDK and Gradle candidates and budgeting downloads, installed dependencies and temporary space |
-| [`mc-scaffold`](skills/beta/mc-scaffold/SKILL.md) | Starting a Fabric Java mod from an idea, checking wrapper pins, compiling a starter against Loader and comparing the built jar |
+| [`mc-environment`](skills/beta/mc-environment/SKILL.md) | Checking project pins, installed JDKs, Gradle and launcher reports, and budgeting downloads and disk space |
+| [`mc-scaffold`](skills/beta/mc-scaffold/SKILL.md) | Selecting a compatible add-on host and checking packaged dependencies, or starting a standalone Fabric Java mod |
 | [`mc-release`](skills/beta/mc-release/SKILL.md) | Preparing a first release and checking a tested single-target Fabric jar against saved GitHub or Modrinth listings and a separate download |
 | [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | Laying out screens, menus and HUDs across GUI scales and languages |
 | [`mc-sides`](skills/beta/mc-sides/SKILL.md) | Checking client-only code, network assumptions and side declarations in jars and packs |
@@ -182,7 +182,7 @@ Included in both profiles. These skills are still evolving or apply beyond Minec
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | Writing READMEs and mod listings, adding GitHub badges, refreshing compatibility tables and checking local links across translations |
 | [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | Building and publishing a mod to GitHub, Modrinth or CurseForge with release checks |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | Exporting a packwiz `.mrpack`, testing credentials and verifying a published pack |
-| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | Reading real IDs, recipes, quests, texture patterns and multiblock definitions without editing a pack |
+| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | Inspecting host mod metadata and Java API signatures, pack IDs, recipes, quests, textures and multiblocks |
 | [`mc-quests`](skills/beta/mc-quests/SKILL.md) | Editing FTB Quests with automatic layout, three-way merges and reference checks |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | Simulating progression, drop rates, difficulty and economies before a playtest |
 
@@ -223,6 +223,8 @@ python -m unittest discover -s tests
 Read [`AGENTS.md`](AGENTS.md) (how skills here are written) and [`SCOPE.md`](SCOPE.md) (what gets in). Plans: [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Licence and credits
+
+[Create](https://github.com/Creators-of-Create/Create) and [Create Fabric](https://github.com/Fabricators-of-Create/Create) supplied loader metadata and API declarations for the [add-on evaluation](docs/ZERO-SHOT.md). Installed releases of [Create Central Kitchen](https://github.com/DragonsPlusMinecraft/CreateCentralKitchen) and [Create: New Age](https://gitlab.com/antarcticgardens/create-new-age) provided real add-on dependency declarations for read-only checks. No mod binaries or source code are bundled.
 
 The starter targets [FabricMC/fabric-loader](https://github.com/FabricMC/fabric-loader) for its entrypoint, [FabricMC/fabric-loom](https://github.com/FabricMC/fabric-loom) for Minecraft builds and [gradle/gradle](https://github.com/gradle/gradle) for the wrapper. Install tools separately; no binaries are bundled.
 

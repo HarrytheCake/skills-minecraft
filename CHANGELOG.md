@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.18.0 (2026-12-14, mc-modding)
+
+- `mc-inspect`: read a host jar's loader, dependency constraints, embedded jars and selected Java declarations without launching the mod. `mc-scaffold` checks proposed add-on targets and built metadata against inspected jar hashes.
+- `mc-environment` and `mc-scaffold` share standalone JDK and Gradle cache discovery. The environment doctor also checks project pins, `javap` availability and saved launcher version output.
+- `mc-library-choice`, `mc-mod-compat` and `mc-workflow` distinguish required hosts from optional integrations and record host evidence before scaffolding. `mc-dev-client-test` checks fresh per-side self-test results, named assertions and unchanged artifacts.
+- `mc-mod-compat` no longer treats Forge or NeoForge dependency IDs as mods provided by the declaring jar. Shared dependencies could hide missing declarations.
+- The [zero-shot pilot](docs/ZERO-SHOT.md) now asks for two survival generators for Create. The agent gets the prompt, not the evaluation rubric. No live trial has run.
+
 ## 0.17.0 (2026-12-14, mc-modding)
 
 - `mc-scaffold`: compare wrapper pins with independent Gradle checksums and smoke-test a Loader-only starter in a temporary directory. Neither check replaces a clean build or a gameplay test.

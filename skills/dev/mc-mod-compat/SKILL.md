@@ -1,6 +1,6 @@
 ---
 name: mc-mod-compat
-description: "Add or fix integration with other Minecraft mods without making them required: declaring optional and incompatible mods, compiling against them without shipping them, isolating compat code behind is-loaded checks, plugin entrypoints (Mod Menu, JEI, REI, EMI, Jade, config screens), surviving their updates. Use when a mod should work with or without another mod, or when it crashes because another mod is missing or updated."
+description: Check required host dependencies for a Minecraft add-on or implement optional integrations. Diagnose missing or updated mods, plugin entrypoints, dependency packaging and unsafe optional class loading.
 ---
 
 # Compatibility with other mods
@@ -19,7 +19,7 @@ description: "Add or fix integration with other Minecraft mods without making th
    - **Fabric:** `depends` (required), `recommends` / `suggests` (optional; launchers show them), `breaks` / `conflicts`.
    - **NeoForge:** `type = "required" | "optional" | "incompatible" | "discouraged"` with a `versionRange`.
    - Declaring an optional mod also lets the loader refuse a version range you know is broken.
-3. **Compile against it, don't ship it:**
+3. **Compile against it, don't ship it.** For a required add-on, use the host's documented development artifact and runtime setup, verify exact signatures in the selected release, and declare a required dependency. Check the packaged jar with the host installed and verify a missing host produces a loader dependency message, not a linkage crash. Steps 4–5 and the absent-mod success case in step 6 apply to **optional** integrations. For optional integrations:
    - Use `modCompileOnly` (Loom) / `compileOnly` (ModDevGradle, ForgeGradle), plus `modLocalRuntime` / `localRuntime` to have it in the dev client.
    - Use the mod's API artifact when it publishes one (JEI, REI and EMI do).
    - Put the version in `gradle.properties` next to the others.

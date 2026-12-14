@@ -24,7 +24,7 @@ The user's request decides the pick. Answer with **one recommendation plus the o
    | 0 | Content: blocks, items, mobs, recipes, a simple menu | The loader's own API (Fabric API, NeoForge/Forge) + data generation + mixins with MixinExtras. **No extra libraries** |
    | 1 | One solved problem inside a content mod: a config screen, an animated entity, accessory slots, recipe viewer support | One library per need, the most widely installed one that covers every target. A *compile*-only API for optional integrations |
    | 2 | Systems: machines with item/fluid/energy transfer, multiblocks, rich GUIs, many moving renders, custom AI | Settle the loaders first (frameworks like LDLib2 are NeoForge-only), then a stack: the loader's transfer API, a UI library, Flywheel or Veil for rendering |
-   | 3 | An addon to a big mod (Create, AE2, GregTech Modern, Mekanism) | The host mod's API, loaders, versions and template decide. Its libraries (Registrate, Ponder, Flywheel, LDLib) come with it |
+   | 3 | An add-on to a host such as [Create](https://github.com/Creators-of-Create/Create), AE2, GregTech Modern or Mekanism | Inspect the host jar and matching API before choosing the starter. Verify compile dependencies separately from embedded runtime libraries. Declare the host as required. |
    | P | A modpack: recipes, custom machines, unification, distribution | No Java: KubeJS (+ ProbeJS typings) or CraftTweaker, Custom Machinery / MBD2, Almost Unified; packwiz to ship |
 
    Done when the tier is named with the need that put it there. A mod with several needs takes the highest tier among them.
@@ -54,6 +54,6 @@ The user's request decides the pick. Answer with **one recommendation plus the o
 ## Rules
 
 - Tier 0 and 1 work stays on the loader API unless a need names a library. A dependency is something every player installs and every port must wait for.
-- An integration with another mod (recipe viewers, Jade, Curios, AE2) is a *compile*-only API dependency, with the hook loaded only when that mod is present. This keeps the other mod optional.
+- An **optional** integration (recipe viewers, Jade, Curios, AE2) uses a compile-only API dependency and loads its hook only when the other mod is present. A required add-on needs its host at runtime; test both the working pair and the loader's missing-dependency message.
 - Check what a slug points at: some Modrinth slugs belong to unrelated projects (the catalogue's "Name traps").
 - When a fact can't be refreshed (no network, rate limit), give the catalogue's date and source next to it.
