@@ -149,6 +149,22 @@ Across stages, test resuming after interruption: record the build identity, comp
 
 Lite can enter its own trial once the first three gates pass. Full needs all five. One proven route is enough to begin; additional loaders, agents, editors and publishing providers can follow. A live release and each social post require separate explicit authorization. A dry run proves preparation only; claim live delivery only after verifying the remote artifact or post.
 
+### Rehearsal: a Create add-on end to end (mc-modding 0.19.0)
+
+A coached, agent-led run of the Lite task on one route: Minecraft 1.21.1, NeoForge 21.1.265, Create 6.0.10, Java 21, Gradle 8.14.3. Two survival-craftable generators, one powered by daylight and one by a magma block. Not a zero-shot trial and not a matched pair.
+
+- **Passed with the final jar:**
+  - A clean build that pins the host jar's checksum and keeps the host's libraries compile-only.
+  - The missing-host control: without Create, the loader refused the add-on, naming the required version.
+  - A dedicated server and a client, two runs each. Every run went through baseline, active, overload, recovery, inactive, removed and pre-save stages, and the second run also through a world reload. Shaft speed was 16 and 8 RPM, capacity 160 and 96 SU, and there was no second power source. Every log names the hashes of the jars that were loaded. The client captured about 420 frames.
+- **Failures on the way:**
+  - An earlier jar failed its first active-speed check; the cause wasn't recorded, and the jar was rebuilt.
+  - After a reload, the probe read Create's shaft block entity before it was back. The resulting NullPointerException failed both second runs until the probe checked the block first (now in [the self-test protocol](../skills/dev/mc-dev-client-test/SELFTEST.md)).
+  - The frame-capture helper called itself and crashed the client with a stack overflow after the probe had passed; it was fixed before the final takes.
+  - All of these failures were in the test tooling or earlier builds; none is a finding about Create.
+- **Not reached:** the offline release rehearsal never wrote its result; there was no edited video, narration, thumbnail or guide. [mc-release](../skills/beta/mc-release/SKILL.md) now checks the add-on together with its tested host (0.19.0); a preview of this jar passed.
+- **Gates:** the *idea to playable mod* gate has evidence on this one route. *Lite release* is still open.
+
 ### Stage checks: host add-ons (mc-modding 0.18.0)
 
 - The standalone starter doctor originally missed a JDK behind a launcher shim and a cached Gradle distribution. Both doctors now find the same local candidates. The disposable Fabric starter still passed a temporary compile without executing the mod. Project pin and launcher mismatch tests use saved fixtures, not a Gradle build.

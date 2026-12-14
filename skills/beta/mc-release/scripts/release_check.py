@@ -1,10 +1,15 @@
-"""Preview one tested Fabric jar or compare it with a saved release listing and independent download."""
+"""Preview one tested Fabric jar, or a Forge/NeoForge add-on with its tested host jar, or compare it with a
+saved release listing and an independent download."""
 import argparse
 import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 from zipfile import BadZipFile, ZipFile
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fml_release import loader_of, pair  # noqa: E402
 
 
 def hashes(path):
@@ -16,7 +21,36 @@ def hashes(path):
     return sha256.hexdigest(), sha512.hexdigest()
 
 
-def candidate(jar, tested, notes):
+def fabric(archive, game):
+    if archive.getinfo('fabric.mod.json').file_size > 1024 * 1024:
+        raise ValueError('ambiguous jar or oversized metadata')
+    meta = json.loads(archive.read('fabric.mod.json'))
+    if not re.fullmatch(r'[a-z][a-z0-9_-]{1,63}', meta['id']):
+        raise ValueError('invalid mod ID')
+    if meta['depends']['minecraft'] not in (game, '=' + game):
+        raise ValueError('requires the exact tested Minecraft pin; review ranges manually')
+    sides = {'client': ['client'], 'server': ['server'], '*': ['client', 'server']}.get(meta.get('environment', '*'))
+    return dict(id=meta['id'], version=meta['version'], loader='fabric'), sides
+
+
+def forge_addon(archive, loader, tested, game, host):
+    """A common-side add-on: both sides tested, against the exact host jar that was tested."""
+    if host is None:
+        raise ValueError('a Forge or NeoForge add-on needs --host with the tested host jar')
+    if host.is_symlink() or not host.is_file():
+        raise ValueError('expected a local host file')
+    if tested.get('loader') != loader or not isinstance(tested.get('loader_version'), str):
+        raise ValueError('test record needs the tested loader and loader_version')
+    host_sha = hashes(host)[0]
+    if host_sha != tested.get('host_sha256'):
+        raise ValueError('host differs from the tested host; test again')
+    with ZipFile(host) as host_archive:
+        info = pair(archive, host_archive, loader, tested['loader_version'], game)
+    return dict(id=info['id'], version=info['version'], loader=loader, loader_version=tested['loader_version'],
+                host=info['host'], host_version=info['host_version'], host_sha256=host_sha), ['client', 'server']
+
+
+def candidate(jar, tested, notes, host=None):
     if not re.fullmatch(r'[A-Za-z0-9_.+-]+\.jar', jar.name) or jar.name.endswith(('-sources.jar', '-javadoc.jar', '-dev.jar')):
         raise ValueError('choose a named runtime jar')
     if jar.is_symlink() or not jar.is_file():
@@ -26,26 +60,26 @@ def candidate(jar, tested, notes):
         raise ValueError('jar differs from tested build; test again')
     if not notes.strip():
         raise ValueError('empty release notes')
+    game = tested['minecraft']
+    if not isinstance(game, str) or not re.fullmatch(r'[A-Za-z0-9_.+-]+', game):
+        raise ValueError('expected an exact tested Minecraft version')
     with ZipFile(jar) as archive:
-        names = archive.namelist()
-        if len(names) != len(set(names)) or archive.getinfo('fabric.mod.json').file_size > 1024 * 1024:
-            raise ValueError('ambiguous jar or oversized metadata')
-        meta = json.loads(archive.read('fabric.mod.json'))
-    if not re.fullmatch(r'[a-z][a-z0-9_-]{1,63}', meta['id']):
-        raise ValueError('invalid mod ID')
+        loader = loader_of(archive)
+        if loader == 'fabric':
+            if host is not None:
+                raise ValueError('--host is only for Forge or NeoForge add-ons')
+            meta, sides = fabric(archive, game)
+        else:
+            meta, sides = forge_addon(archive, loader, tested, game, host)
     if meta['id'] != tested['id'] or meta['version'] != tested['version']:
         raise ValueError('mod ID or version differs from test record')
-    sides = {'client': ['client'], 'server': ['server'], '*': ['client', 'server']}.get(meta.get('environment', '*'))
     checks = tested.get('checks')
     if not sides or not isinstance(checks, dict) or any(checks.get(s) != 'pass' for s in sides):
         raise ValueError('missing gameplay evidence for a required side')
-    game = tested['minecraft']
-    if not re.fullmatch(r'[A-Za-z0-9_.+-]+', game) or meta['depends']['minecraft'] not in (game, '=' + game):
-        raise ValueError('requires the exact tested Minecraft pin; review ranges manually')
     if not re.fullmatch(r'[A-Za-z0-9_.+-]+', meta['version']):
         raise ValueError('expected a resolved version')
-    return dict(id=meta['id'], version=meta['version'], loader='fabric', minecraft=game, file=jar.name,
-                size=jar.stat().st_size, sha256=sha, sha512=sha512, notes_sha256=hashlib.sha256(notes).hexdigest())
+    return dict(meta, minecraft=game, file=jar.name, size=jar.stat().st_size, sha256=sha, sha512=sha512,
+                notes_sha256=hashlib.sha256(notes).hexdigest())
 
 
 def match(records, job):
@@ -83,7 +117,7 @@ def match(records, job):
     else:
         if row['status'] != 'listed' or row['version_type'] != 'release':
             raise ValueError('existing non-public or non-release version; do not upload again')
-        if row['game_versions'] != [job['minecraft']] or row['loaders'] != ['fabric']:
+        if row['game_versions'] != [job['minecraft']] or row['loaders'] != [job['loader']]:
             raise ValueError('listed targets differ from the single tested target')
         if not re.fullmatch('[a-zA-Z0-9]+', row['id']):
             raise ValueError('invalid Modrinth version ID')
@@ -104,7 +138,7 @@ def match(records, job):
 
 
 def review(args):
-    job = candidate(args.jar, json.loads(args.tested.read_bytes()), args.notes.read_bytes())
+    job = candidate(args.jar, json.loads(args.tested.read_bytes()), args.notes.read_bytes(), args.host)
     if args.provider == 'github':
         if not re.fullmatch(r'[\w.-]+/[\w.-]+', args.project, re.ASCII) or any(
                 part in ('.', '..') for part in args.project.split('/')):
@@ -138,6 +172,7 @@ def main():
     parser.add_argument('jar', type=Path)
     parser.add_argument('--tested', type=Path, required=True)
     parser.add_argument('--notes', type=Path, required=True)
+    parser.add_argument('--host', type=Path, help='the tested host jar (Forge/NeoForge add-ons)')
     parser.add_argument('--provider', choices=('github', 'modrinth'), required=True)
     parser.add_argument('--project', required=True)
     parser.add_argument('--tag')

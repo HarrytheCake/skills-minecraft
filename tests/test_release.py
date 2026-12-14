@@ -84,3 +84,101 @@ class Release(unittest.TestCase):
         self.invoke(error='exact tested Minecraft')
         self.jar.write_bytes(self.data + b'changed')
         self.invoke(error='differs from tested')
+
+
+def mods_toml(mod, version, loader, deps):
+    """FML metadata with each dependency as (id, range); required and common on both sides."""
+    flag = 'mandatory=true' if loader == 'forge' else 'type="required"'
+    rows = [f'[[dependencies.{mod}]]\nmodId="{dep}"\n{flag}\nversionRange="{spec}"\nside="BOTH"\n' for dep, spec in deps]
+    return f'modLoader="javafml"\nlicense="Apache-2.0"\n[[mods]]\nmodId="{mod}"\nversion="{version}"\n' + ''.join(rows)
+
+
+class ForgeAddon(unittest.TestCase):
+    """A Forge or NeoForge add-on is checked against the exact host jar it was tested with."""
+
+    def build(self, loader='neoforge', host_range='[1.2.0]', extra=None):
+        descriptor = 'META-INF/neoforge.mods.toml' if loader == 'neoforge' else 'META-INF/mods.toml'
+        base = [('minecraft', '[1.21.1]'), (loader, '[21.1.200,)')]
+        for path, mod, version, deps, files in [
+                (self.host, 'gearbox', '1.2.0', base, {'com/example/gearbox/Gear.class': b'x'}),
+                (self.jar, 'demo_addon', '1.0.0', base + [('gearbox', host_range)], extra or {})]:
+            path.unlink(missing_ok=True)
+            with ZipFile(path, 'x') as z:
+                z.writestr(descriptor, mods_toml(mod, version, loader, deps))
+                for name, data in files.items():
+                    z.writestr(name, data)
+        self.tested = dict(id='demo_addon', version='1.0.0', minecraft='1.21.1', loader=loader, loader_version='21.1.265',
+                           sha256=hashlib.sha256(self.jar.read_bytes()).hexdigest(),
+                           host_sha256=hashlib.sha256(self.host.read_bytes()).hexdigest(),
+                           checks=dict(client='pass', server='pass'))
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.jar, self.host = self.root / 'demo_addon-1.0.0.jar', self.root / 'gearbox-1.2.0.jar'
+        (self.root / 'notes.md').write_text('First release')
+        self.build()
+
+    def invoke(self, *args, host=True, snapshot=None, error=None):
+        (self.root / 'tested.json').write_text(json.dumps(self.tested))
+        if host:
+            args = [*args, '--host', self.host.name]
+        if snapshot is not None:
+            (self.root / 'snapshot.json').write_text(json.dumps(snapshot))
+            args = [*args, '--snapshot', 'snapshot.json']
+        res = subprocess.run([sys.executable, '-I', SCRIPT, self.jar.name, '--tested', 'tested.json', '--notes', 'notes.md',
+                              '--provider', 'modrinth', '--project', '123', *args], cwd=self.root, capture_output=True)
+        self.assertEqual(res.returncode, 2 if error else 0, res.stderr)
+        if error:
+            self.assertIn(error.encode(), res.stderr)
+            return
+        return json.loads(res.stdout)
+
+    def test_neoforge_and_forge_previews_name_the_host(self):
+        for loader in ('neoforge', 'forge'):
+            self.build(loader)
+            job = self.invoke()['candidate']
+            self.assertEqual((job['loader'], job['host'], job['host_version']), (loader, 'gearbox', '1.2.0'))
+            self.assertEqual(job['host_sha256'], self.tested['host_sha256'])
+
+    def test_listing_must_name_the_tested_loader(self):
+        data = self.jar.read_bytes()
+        row = dict(id='abc', project_id='123', version_number='1.0.0', status='listed', version_type='release',
+                   game_versions=['1.21.1'], loaders=['neoforge'], files=[dict(filename=self.jar.name, size=len(data),
+                   hashes=dict(sha512=hashlib.sha512(data).hexdigest()))])
+        self.assertEqual(self.invoke(snapshot=[row])['status'], 'already-listed-do-not-upload')
+        self.invoke(snapshot=[dict(row, loaders=['fabric'])], error='differ')
+
+    def test_untested_host_or_unsafe_metadata_refused(self):
+        self.invoke(host=False, error='needs --host')
+        self.host.write_bytes(self.host.read_bytes() + b'changed')
+        self.invoke(error='host differs from the tested host')
+        for host_range, why in [('[1.3.0,)', 'incompatible gearbox version'), ('[1.2,2.0)', None)]:
+            self.build(host_range=host_range)
+            self.invoke(error=why) if why else self.invoke()
+        self.build(extra={'META-INF/jarjar/gearbox-1.2.0.jar': b'x'})
+        self.invoke(error='never bundle the host')
+        self.build(extra={'com/example/gearbox/Gear.class': b'x'})
+        self.invoke(error='overlapping host classes')
+        self.build()
+        self.tested['checks'].pop('server')
+        self.invoke(error='required side')
+
+    def test_optional_host_is_not_an_add_on(self):
+        self.build()
+        with ZipFile(self.jar) as z:
+            toml = z.read('META-INF/neoforge.mods.toml').decode()
+        self.jar.unlink()
+        with ZipFile(self.jar, 'x') as z:
+            z.writestr('META-INF/neoforge.mods.toml', toml.replace('modId="gearbox"\ntype="required"', 'modId="gearbox"\ntype="optional"'))
+        self.tested['sha256'] = hashlib.sha256(self.jar.read_bytes()).hexdigest()
+        self.invoke(error='expected required common dependency: gearbox')
+
+    def test_fabric_jar_takes_no_host(self):
+        self.jar.unlink()
+        with ZipFile(self.jar, 'x') as z:
+            z.writestr('fabric.mod.json', json.dumps(dict(id='demo_addon', version='1.0.0', depends=dict(minecraft='1.21.1'))))
+        self.tested['sha256'] = hashlib.sha256(self.jar.read_bytes()).hexdigest()
+        self.invoke(error='only for Forge or NeoForge')
+        self.assertEqual(self.invoke(host=False)['candidate']['loader'], 'fabric')

@@ -19,8 +19,8 @@ Give your coding agent a way to check a Minecraft project before it changes it. 
 
 | Profile | Plugins in this checkout | Skills | Of which beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.18.0](.claude-plugin/plugin.json) | 28 | 14 |
-| **Full** | [`mc-modding` 0.18.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
+| **Lite** | [`mc-modding` 0.19.0](.claude-plugin/plugin.json) | 28 | 14 |
+| **Full** | [`mc-modding` 0.19.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
 
 <!-- AUTO:profiles:end -->
 
@@ -130,6 +130,7 @@ Point the agent at the skill it needs from your project's agent file, e.g. in `A
 | Claude Code | Local marketplace install, automatic triggers and reverting to Lite | Plugin installs in other clients |
 | Folder exports | Exact Lite and Full contents, standalone scripts | Automatic selection in every downstream agent |
 | Fabric release | Loader-only starter compile, wrapper pin fixtures, saved GitHub and Modrinth listings | Clean Gradle build, gameplay and live publication |
+| Add-on release | NeoForge add-on metadata checked against a real Create 6.0.10 jar; Forge and NeoForge fixtures | Live publication |
 | Video | Synthetic capture, editing, caption timing and black, frozen or silent footage detection | Live game capture, editor preview and manual content review |
 | Covers | English and Chinese titles on synthetic frames, full JPEG and small proof | Image generation services and models |
 | Narration | Local Windows speech (en-US, zh-TW), WAV timing and audio mixing | Pronunciation review, zh-CN synthesis |
@@ -174,7 +175,7 @@ Included in both profiles. These skills are still evolving or apply beyond Minec
 | [`mc-workflow`](skills/beta/mc-workflow/SKILL.md) | Coordinating release preparation, resuming interrupted work and checking which artifacts need to be rebuilt |
 | [`mc-environment`](skills/beta/mc-environment/SKILL.md) | Checking project pins, installed JDKs, Gradle and launcher reports, and budgeting downloads and disk space |
 | [`mc-scaffold`](skills/beta/mc-scaffold/SKILL.md) | Selecting a compatible add-on host and checking packaged dependencies, or starting a standalone Fabric Java mod |
-| [`mc-release`](skills/beta/mc-release/SKILL.md) | Preparing a first release and checking a tested single-target Fabric jar against saved GitHub or Modrinth listings and a separate download |
+| [`mc-release`](skills/beta/mc-release/SKILL.md) | Preparing a first release and checking a tested single-target Fabric jar, or a Forge or NeoForge add-on with its tested host, against saved GitHub or Modrinth listings and a separate download |
 | [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | Laying out screens, menus and HUDs across GUI scales and languages |
 | [`mc-sides`](skills/beta/mc-sides/SKILL.md) | Checking client-only code, network assumptions and side declarations in jars and packs |
 | [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | Choosing JUnit, headless GameTests or client tests for a loader and wiring them into CI |

@@ -6,6 +6,8 @@ Keep the record with your local test evidence. Use the identity and SHA-256 of t
 {"id":"gravel_press","version":"0.1.0","minecraft":"26.1.2","sha256":"<tested sha256>","checks":{"client":"pass","server":"pass"}}
 ```
 
+For a Forge or NeoForge add-on, also record the tested `"loader"` (`forge` or `neoforge`), the exact `"loader_version"` and the tested host jar's `"host_sha256"`, and add `--host <tested host jar>` to every run below. The add-on must require Minecraft, the loader and its host on both sides with ranges that include the tested versions. Nested jars and classes shared with the host are refused: never bundle the host.
+
 From this skill directory, use absolute input paths. Run once per destination:
 
 ```sh
