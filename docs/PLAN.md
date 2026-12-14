@@ -171,7 +171,29 @@ A coached, agent-led run of the Lite task on one route: Minecraft 1.21.1, NeoFor
   - All of these failures were in the test tooling or earlier builds; none is a finding about Create.
 - **Offline release (2026-12-15):** the rehearsal's release check passed. The jar installed on the clean dedicated server and client is the tested jar; every run passed; the README and notes state the tested Minecraft, NeoForge, Create and Java versions, both generators' numbers and the licence. Five unsafe retries were refused (duplicate listing, draft, changed notes, wrong file, changed digest). [mc-release](../skills/beta/mc-release/SKILL.md)'s checker, with the add-on and its tested host, then went through the documented order on the same jar against a simulated GitHub release: preview, *not found* in an empty snapshot, *already listed, do not upload* once listed, *listing and download match* for the copy installed on the clean server, and a refusal after the notes changed. The destination was a placeholder; nothing was uploaded.
 - **Not reached:** edited video, narration, thumbnail and guide.
-- **Gates:** *idea to playable mod* and *Lite release* have evidence on this one route (NeoForge 1.21.1 + Create). *Fresh install and setup* has only discovery checks in fresh sessions so far: run it from a newly installed agent before the Lite trial.
+- **Gates:** *idea to playable mod* and *Lite release* have evidence on this one route (NeoForge 1.21.1 + Create). *Fresh install and setup* passed afterwards (next section).
+
+### Fresh install check and trial staging (mc-modding 0.19.0, 2026-12-15)
+
+- **Fresh install and setup: passed on Claude Code.**
+  - Lite was installed from the GitHub marketplace with `--scope project` into an empty project.
+  - A new session loaded only that project's settings: no user plugins, memory or MCP servers.
+  - Asked what the machine has, what is missing and what the user must decide, it:
+    - fired `mc-environment` on its own and ran its `doctor`;
+    - read the add-on route in `mc-scaffold`;
+    - found the installed JDKs, cached Gradle distributions, cached loaders and free disk space;
+    - listed the user's decisions: game version and loader, the first feature, IDs, permission to download, and the server EULA.
+  - One Opus 5.5 session: under $1 and two minutes.
+- **Misses to fix:**
+  - ⬜ A portable launcher on another drive wasn't found; only the standard install locations were searched. `mc-environment` should ask where launchers live, or search them.
+  - ⬜ The first `doctor` call left out the Java and Gradle pins it requires.
+- **All three Lite gates now have evidence on one route.** The Lite trial is staged with its [conditions](ZERO-SHOT.md) frozen before either arm ran:
+  - $40 and 3 hours per arm, Opus 5.5 in both;
+  - web on, permission checks skipped (the author's choice);
+  - client and server allowed;
+  - a cold, separate Gradle cache per arm;
+  - baseline first.
+  - Not run yet.
 
 ### Stage checks: host add-ons (mc-modding 0.18.0)
 

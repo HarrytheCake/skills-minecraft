@@ -16,6 +16,17 @@ Run `python evals/zero-shot/prepare_lite.py <new-directory-outside-the-repo>`. T
 
 Verify the inventory before setup. Copy the example conditions to a separate run record, fill in real settings and lock the budgets before either session. Use separate clean agent configurations and expose only the corresponding profile and empty project to each arm. Directory separation alone is not a sandbox: exclude the evaluator, other arm, repository, previous outputs, global skills and conversation history. Restore the same starting cache before the second arm. Confirm the baseline discovers no collection skills and Lite discovers only the modding plugin. Record actual usage and results outside both projects. Launch neither arm without authorization.
 
+**Isolate unattended arms.** An arm that runs without permission prompts acts as the user, so prepare its environment the same way for both arms:
+
+- Remove publishing and service tokens from the arm's environment.
+- Give git no system config and a per-arm global config with a made-up identity and no credential helper.
+- Give each arm its own empty build cache (`GRADLE_USER_HOME`).
+- Archive earlier solutions to the same task where a file search can't reach them, and restore them afterwards.
+- In Claude Code, install Lite with `--scope project` in the Lite project only. Run both arms with `--setting-sources project --strict-mcp-config` and the same spending cap (`--max-budget-usd`).
+- Probe each arm before the run: no secrets in its environment, its own cache, and the expected skill list.
+
+This still isn't a sandbox: after each arm, check its transcript for any access to the repository, the evaluator folder or the other arm, and stop any game or build process the arm left running.
+
 ## Evaluator only
 
 Use the same mod request in both profiles. Do not supply version numbers, API names, a template, generator designs, or a worked recipe. Keep the small gravel recipe as a **separate diagnostic fixture**, not a substitute if the add-on fails. Do not put this repository or its evaluation notes in the trial workspace. Check what the agent actually discovered, not whether it used a particular skill name.
