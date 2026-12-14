@@ -1,0 +1,67 @@
+# Inspection and style
+
+Reading other people's mods and packs, read-only, to get the facts and the look a piece of work must fit: a host's API, a pack's IDs and quests, a mod's art style.
+
+## Language
+
+### Hosts
+
+**Host**:
+The other mod an add-on extends and requires (Create, for example); its actual jar decides the loader, game version and API.
+_Avoid_: Parent mod, base mod, dependency (alone)
+
+**Add-on**:
+A mod that requires a host and is built against that host's inspected jar.
+_Avoid_: Addon mod, extension, plugin
+
+**Optional integration**:
+Support for another mod that works when it is present and is not required to run.
+_Avoid_: Soft dependency (unless quoting a loader), compat (alone)
+
+**Supported API**:
+The host's declarations meant for add-ons, as opposed to internal classes that compile but may change without notice.
+_Avoid_: Public classes (public Java visibility is not support)
+
+### Packs
+
+**Inspection report**:
+The inspector's read of one instance (mods, IDs, tags, recipes, quests), queried rather than read whole.
+_Avoid_: Dump, export (that is KubeJS's), index
+
+**Fresh / stale**:
+Whether an inspection report still matches the instance's mod list.
+_Avoid_: Valid, outdated
+
+**Runtime gap**:
+Items and recipes that exist only in the running game (GregTech materials, KubeJS changes) and so are missing from what jars show.
+_Avoid_: Missing data, bug
+
+**Quest book**:
+A pack's quest files, edited by hand, in game and by scripts; never overwritten, only merged.
+_Avoid_: Quest data, chapters (alone)
+
+### Style
+
+**Style file**:
+A written look of one mod family (GregTech, Mekanism, AE2, Create, generic tech, magic) that overrides named vanilla art rules.
+_Avoid_: Theme, preset, texture pack
+
+**Vanilla baseline**:
+The same measurements taken on Minecraft's own textures, which every style is compared against.
+_Avoid_: Default style, reference pack
+
+**Measurement**:
+Numbers a script takes from real textures or multiblocks (palette, outline, light, noise, size); no textures are copied.
+_Avoid_: Analysis, scan
+
+**Contact sheet**:
+A grid of one folder's textures on a checkerboard, shown beside the numbers.
+_Avoid_: Preview, atlas, thumbnail
+
+**Outside-agent job**:
+A scrubbed brief, read-only run and checked report by a second agent that describes what the measurements show; its rules count only after the main agent's review.
+_Avoid_: Subagent (that is the main agent's own helper), delegation
+
+**Scrubbed brief**:
+A job's inputs after paths, e-mails, UUIDs and account names are refused or made relative; the only thing that leaves the machine.
+_Avoid_: Sanitised prompt, redacted input
