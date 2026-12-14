@@ -6,6 +6,10 @@
 
 - `evals/art/`: an A/B/C comparison of the art skills (no skills, art skills, art skills + style files) on the same model and prompts: 9 item, block and GUI tasks, isolated `claude -p` runs, a style distance measured against the mods' real textures, checker counts, blind ranking sheets and a comparison image. Not part of any skill.
 
+## 0.19.0 (2026-12-15, mc-modding)
+
+- `mc-release`: the checker also takes a common-side Forge or NeoForge add-on with `--host <tested host jar>`. It checks that the host's bytes match the test record, that the add-on requires Minecraft, the loader and the host on both sides with ranges that include the tested versions, and that it bundles no nested jars or host classes. The host and loader versions go into the preview digest. Modrinth listings must name the tested loader. Checked on a NeoForge add-on built against Create 6.0.10.
+
 ## 0.18.0 (2026-12-14, mc-modding)
 
 - `mc-inspect`: read a host jar's loader, dependency constraints, embedded jars and selected Java declarations without launching the mod. `mc-scaffold` checks proposed add-on targets and built metadata against inspected jar hashes.

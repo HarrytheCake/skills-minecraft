@@ -19,8 +19,8 @@
 
 | 版本 | 当前代码中的插件 | 技能总数 | 其中 Beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.18.0](.claude-plugin/plugin.json) | 28 | 14 |
-| **Full** | [`mc-modding` 0.18.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
+| **Lite** | [`mc-modding` 0.19.0](.claude-plugin/plugin.json) | 28 | 14 |
+| **Full** | [`mc-modding` 0.19.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
 
 <!-- AUTO:profiles:end -->
 
@@ -130,6 +130,7 @@ python scripts/export_profile.py full --out ../mc-full
 | Claude Code | 本地市场安装、技能触发、从 Full 退回 Lite | 其他客户端的插件安装 |
 | 文件夹导出 | Lite 和 Full 的文件清单、独立脚本 | 每个下游智能体的自动触发 |
 | Fabric 发布 | 仅依赖 Loader 的编译检查、Wrapper 校验样例、GitHub 和 Modrinth 离线发布记录比对 | Gradle 全新构建、实机玩法与线上发布 |
+| 附属模组发布 | 用真实的 Create 6.0.10 jar 核对 NeoForge 附属模组元数据；Forge 与 NeoForge 测试样例 | 线上发布 |
 | 短片制作 | 模拟录制、剪辑、字幕时间轴及黑屏、画面冻结和静音检测 | 游戏实机录制、编辑器预览与人工内容审核 |
 | 封面 | 在模拟画面上排版中英文标题，生成 JPEG 大图和小样 | 图像生成服务与模型 |
 | 旁白 | Windows 本地语音（en-US、zh-TW）、WAV 时间对齐与混音 | 发音听审、zh-CN 语音合成 |
@@ -174,7 +175,7 @@ python scripts/export_profile.py full --out ../mc-full
 | [`mc-workflow`](skills/beta/mc-workflow/SKILL.md) | 协调发布准备、从中断处恢复，检查哪些产物需要重新构建 |
 | [`mc-environment`](skills/beta/mc-environment/SKILL.md) | 核对项目版本、本机 JDK、Gradle 和启动器报告，估算下载量与磁盘占用 |
 | [`mc-scaffold`](skills/beta/mc-scaffold/SKILL.md) | 为附属模组选择兼容的前置版本并核对成品依赖，或生成独立的 Fabric Java 项目 |
-| [`mc-release`](skills/beta/mc-release/SKILL.md) | 筹备首次发布，用已测试的单版本 Fabric jar 核对 GitHub 或 Modrinth 发布记录快照和独立下载的文件 |
+| [`mc-release`](skills/beta/mc-release/SKILL.md) | 筹备首次发布，用已测试的单版本 Fabric jar，或连同已测试前置模组的 Forge / NeoForge 附属模组，核对 GitHub 或 Modrinth 发布记录快照和独立下载的文件 |
 | [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | 在不同界面尺寸和语言下设计屏幕、菜单和 HUD |
 | [`mc-sides`](skills/beta/mc-sides/SKILL.md) | 检查客户端专用代码、网络通信，以及模组和整合包的端标记 |
 | [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | 按加载器选择 JUnit、无界面 GameTest 或客户端测试并接入 CI |
