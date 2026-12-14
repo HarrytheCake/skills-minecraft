@@ -24,6 +24,18 @@ _Avoid_: Public classes (public Java visibility is not support)
 
 ### Packs
 
+**Launcher**:
+The program that installs and starts Minecraft for the player (Prism Launcher, the official launcher, the CurseForge app, …); each keeps its instances in its own layout.
+_Avoid_: Client (that is the game), installer
+
+**Instance**:
+One launcher's self-contained setup: a game folder plus the launcher's record of game version, loader and Java.
+_Avoid_: Profile (the official launcher's word for it; say "instance" and name the launcher), pack
+
+**Game folder**:
+The folder the game runs in, holding mods, config, saves and logs (`.minecraft` for the official launcher).
+_Avoid_: Minecraft folder, install dir
+
 **Inspection report**:
 The inspector's read of one instance (mods, IDs, tags, recipes, quests), queried rather than read whole.
 _Avoid_: Dump, export (that is KubeJS's), index

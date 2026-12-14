@@ -27,7 +27,8 @@ Reuse suitable installed tools first. For a thumbnail, a real screenshot and loc
 ## In scope
 
 - Fabric, NeoForge, Forge (1.20.1 and newer first; older lines only when a project needs them).
-- Client and server mods, modpacks (Prism Launcher, packwiz, `.mrpack`), mod testing and crash diagnosis.
+- Client and server mods, modpacks (packwiz, `.mrpack`), mod testing and crash diagnosis.
+- The launchers players and developers use: Prism Launcher and the rest of the MultiMC family, and the official launcher; others (the CurseForge app, Modrinth App, ATLauncher, …) when a user needs them.
 - Vanilla-style art: models, textures, later sounds.
 - Resource packs and datapacks, standalone or as a mod's `assets/` and `data/`.
 - Mod screens, menus and HUDs.

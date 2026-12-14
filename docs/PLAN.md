@@ -71,6 +71,20 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - Author: the README recommends [mattpocock/skills](https://github.com/mattpocock/skills) alongside this collection, for the general engineering work around a mod (test-first development, diagnosing bugs, domain modelling, writing for agents, PR bodies). This collection stays Minecraft-specific and doesn't copy those skills. The README so far only credits that repository's layout.
 - ⬜ Write it in both READMEs: which of its skills to name, where (the install section or a short "Works well with" section), and its install command; check its current skill names and licence when writing.
 
+## Multiple launchers (planned 2026-12-15)
+
+- **Observed failure:** the fresh-install session didn't find a portable Prism Launcher on another drive; it searched only the standard install locations.
+- **Prism assumptions today:**
+  - `mc-instance` describes only Prism.
+  - `mc-inspect` reads Prism/MultiMC instances or a plain game folder, and finds the vanilla client jar only in Prism's `libraries/` layout.
+  - The resource-pack and datapack checkers point at Prism for that jar.
+  - `mc-environment` doesn't look for launchers at all.
+- **Plan** (each launcher's layout is read from a real install before it's written down, else marked *(unchecked)*; checkable here: Prism, installed and portable, and the official launcher):
+  - ⬜ A *find the instances* step: ask the user where their launchers and instances live, or search the known locations, portable folders on other drives included. Report what was searched and what wasn't.
+  - ⬜ `mc-instance` becomes launcher-neutral. Its game-folder rules stay; a `LAUNCHERS.md` reference gives, per launcher, where instances live, which file holds the game version, loader and Java, mod metadata, and logs. First the MultiMC family (Prism, MultiMC) and the official launcher (`launcher_profiles.json`, per-profile game folder, `versions/`). The CurseForge app, Modrinth App, ATLauncher and others follow when a user needs them.
+  - ⬜ `mc-inspect` reads the game version and loader from each covered launcher's instance file, and takes the vanilla client jar from the official launcher's `versions/` folder as well.
+  - ⬜ The checkers' `--jar` hints name both places to find the vanilla client jar.
+
 ## Art comparison (`evals/art/`, pilot 2026-12-12)
 
 **Paused (author, 2026-12-15),** blind ranking included. The steps below resume from "Next".
@@ -183,7 +197,8 @@ A coached, agent-led run of the Lite task on one route: Minecraft 1.21.1, NeoFor
     - read the add-on route in `mc-scaffold`;
     - found the installed JDKs, cached Gradle distributions, cached loaders and free disk space;
     - listed the user's decisions: game version and loader, the first feature, IDs, permission to download, and the server EULA.
-  - One Opus 5.5 session: under $1 and two minutes.
+  - One Opus 5.5 session of 45 turns: $0.88 at list prices, 86 seconds.
+  - Tokens: 939,965 input (40 uncached, 66,235 written to cache, 873,690 read from cache) and 8,512 output (1,546 of them thinking), plus 1,274 on a Haiku helper call.
 - **Misses to fix:**
   - ⬜ A portable launcher on another drive wasn't found; only the standard install locations were searched. `mc-environment` should ask where launchers live, or search them.
   - ⬜ The first `doctor` call left out the Java and Gradle pins it requires.

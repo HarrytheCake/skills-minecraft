@@ -4,6 +4,7 @@
 
 - [PLAN](docs/PLAN.md#rehearsal-a-create-add-on-end-to-end-mc-modding-0190): the Create add-on rehearsal passed the offline Lite release check, with `mc-release`'s checker run in its documented order on the tested jar. The *fresh install* gate is still open. The art comparison is paused.
 - [PLAN](docs/PLAN.md#fresh-install-check-and-trial-staging-mc-modding-0190-2026-12-15): a fresh install of Lite from GitHub passed the *fresh install and setup* check; the Lite trial is staged with frozen conditions. [ZERO-SHOT.md](docs/ZERO-SHOT.md) now says how to isolate unattended arms (tokens, git credentials, build cache, earlier solutions, transcript check).
+- [PLAN](docs/PLAN.md#multiple-launchers-planned-2026-12-15): support for more launchers than Prism is planned (not built yet); [SCOPE](SCOPE.md) names the launchers in scope; the [inspection glossary](docs/glossary/inspection.md) defines *launcher*, *instance* and *game folder*. PLAN gives the fresh-install check's token counts.
 
 - Contributor glossaries: `GLOSSARY-MAP.md` points at `docs/glossary/` (library, evaluation, release and evidence, inspection and style), and `AGENTS.md` asks contributors to use and extend them.
 
