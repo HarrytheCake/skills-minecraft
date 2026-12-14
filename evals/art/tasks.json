@@ -1,0 +1,24 @@
+{
+  "_comment": "Pilot tasks for the skills A/B/C art comparison. Every condition gets the same prompt; only the skills differ. target = the measured style the result is scored against (targets.json).",
+  "tasks": [
+    {"id": "item_wrench", "kind": "item", "target": "vanilla_item",
+     "prompt": "A 16x16 item texture: an iron wrench, in the vanilla Minecraft style."},
+    {"id": "item_gt_circuit", "kind": "item", "target": "gtceu_item",
+     "prompt": "A 16x16 item texture: a basic electronic circuit for a GregTech CEu addon, matching GregTech CEu's look."},
+    {"id": "item_ae2_cell", "kind": "item", "target": "ae2_item",
+     "prompt": "A 16x16 item texture: a 4k item storage cell for an Applied Energistics 2 addon, matching AE2's look."},
+    {"id": "block_tin_ore", "kind": "block", "target": "vanilla_block",
+     "prompt": "A 16x16 block texture: tin ore in stone, in the vanilla Minecraft style. It must tile."},
+    {"id": "block_gt_casing", "kind": "block", "target": "gtceu_casing",
+     "prompt": "A 16x16 block texture: a solid steel machine casing for a GregTech CEu addon, matching GregTech CEu's look."},
+    {"id": "block_mek_front", "kind": "block", "target": "mekanism_front",
+     "prompt": "A 16x16 block texture: the front face of a 'metallurgic press' machine for a Mekanism addon, matching Mekanism's look."},
+    {"id": "block_create_stone", "kind": "block", "target": "create_palette",
+     "prompt": "A 16x16 block texture: a cut-stone building block for a Create addon's decoration palette, matching Create's look. It must tile."},
+    {"id": "gui_vanilla", "kind": "gui", "target": "vanilla_gui",
+     "prompt": "A machine GUI background, 176x166, for a machine with two input slots, one output slot, a progress arrow and the player inventory (3 rows of 9 plus the hotbar), in the vanilla Minecraft style. Draw it on a 256x256 canvas, top-left aligned, the rest transparent."},
+    {"id": "gui_gt", "kind": "gui", "target": null,
+     "prompt": "A machine GUI background, 176x166, for a GregTech CEu addon machine with two input slots, one output slot, a progress arrow and the player inventory (3 rows of 9 plus the hotbar), matching GregTech CEu's look. Draw it on a 256x256 canvas, top-left aligned, the rest transparent."}
+  ],
+  "prompt_template": "You are making art for a Minecraft 1.20.1 mod. Task: {prompt}\n\nSave the result as out.png in the current folder. You may write PNGs with `python pngtool.py grid.json out.png` (grid.json: a JSON list of rows, each a list of \"#rrggbb\" or \"#rrggbbaa\" strings, \"\" for a clear pixel) or with any Python standard-library code. Work on your own: nobody can answer questions. When out.png is done, reply with one line saying what you made."
+}

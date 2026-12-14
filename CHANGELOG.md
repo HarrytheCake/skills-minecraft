@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `evals/zero-shot/prepare_lite.py`: stage empty baseline and Lite projects, separate profiles and an evaluator-only prompt and input inventory without launching paid sessions. Document the Create add-on rehearsal separately from benchmark results.
+
+- `evals/art/`: an A/B/C comparison of the art skills (no skills, art skills, art skills + style files) on the same model and prompts: 9 item, block and GUI tasks, isolated `claude -p` runs, a style distance measured against the mods' real textures, checker counts, blind ranking sheets and a comparison image. Not part of any skill.
+
 ## 0.18.0 (2026-12-14, mc-modding)
 
 - `mc-inspect`: read a host jar's loader, dependency constraints, embedded jars and selected Java declarations without launching the mod. `mc-scaffold` checks proposed add-on targets and built metadata against inspected jar hashes.

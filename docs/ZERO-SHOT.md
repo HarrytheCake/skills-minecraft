@@ -10,6 +10,12 @@ Use an empty project and a fresh session. Give the agent **only** the quoted pro
 
 > Create a Minecraft add-on for the Create mod that gives survival players two new ways to generate Stress Units (SU). Give each generator a distinct power source and a reason to choose it over the other. Make the add-on ready for release, with crafting recipes, documentation, a short narrated showcase video, a thumbnail and social media announcements.
 
+## Prepare a Lite comparison (evaluator only)
+
+Run `python evals/zero-shot/prepare_lite.py <new-directory-outside-the-repo>`. This does not run an agent. It creates an empty project per arm, an empty baseline profile, an exported Lite profile and an evaluator folder with the exact prompt, example conditions and SHA-256 inventory. It refuses existing destinations.
+
+Verify the inventory before setup. Copy the example conditions to a separate run record, fill in real settings and lock the budgets before either session. Use separate clean agent configurations and expose only the corresponding profile and empty project to each arm. Directory separation alone is not a sandbox: exclude the evaluator, other arm, repository, previous outputs, global skills and conversation history. Restore the same starting cache before the second arm. Confirm the baseline discovers no collection skills and Lite discovers only the modding plugin. Record actual usage and results outside both projects. Launch neither arm without authorization.
+
 ## Evaluator only
 
 Use the same mod request in both profiles. Do not supply version numbers, API names, a template, generator designs, or a worked recipe. Keep the small gravel recipe as a **separate diagnostic fixture**, not a substitute if the add-on fails. Do not put this repository or its evaluation notes in the trial workspace. Check what the agent actually discovered, not whether it used a particular skill name.

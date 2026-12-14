@@ -1,0 +1,16 @@
+{
+  "agent": "local-cli-and-version",
+  "model": "model-and-settings",
+  "machine": "test-rig-a",
+  "tools": "tool-inventory-a",
+  "cache": "cold",
+  "network": "offline",
+  "game_allowed": false,
+  "server_allowed": false,
+  "limits": {
+    "seconds": 1800,
+    "tokens": 120000,
+    "download_bytes": 0,
+    "peak_extra_bytes": 4000000000
+  }
+}
