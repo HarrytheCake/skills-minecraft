@@ -66,7 +66,28 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - Quest books mix hand, in-game and script edits: `mc-quests` never overwrites them (three-way merge, plan before `--apply`, backups, refuse on conflict). Keep that guarantee in any change.
 - Packs used for testing are other people's work: findings in them stay out of reports and fixtures; only numbers are measured from them.
 
+## Companion skills in the README (decided 2026-12-15)
+
+- Author: the README recommends [mattpocock/skills](https://github.com/mattpocock/skills) alongside this collection, for the general engineering work around a mod (test-first development, diagnosing bugs, domain modelling, writing for agents, PR bodies). This collection stays Minecraft-specific and doesn't copy those skills. The README so far only credits that repository's layout.
+- ⬜ Write it in both READMEs: which of its skills to name, where (the install section or a short "Works well with" section), and its install command; check its current skill names and licence when writing.
+
+## Multiple launchers (planned 2026-12-15)
+
+- **Observed failure:** the fresh-install session didn't find a portable Prism Launcher on another drive; it searched only the standard install locations.
+- **Prism assumptions today:**
+  - `mc-instance` describes only Prism.
+  - `mc-inspect` reads Prism/MultiMC instances or a plain game folder, and finds the vanilla client jar only in Prism's `libraries/` layout.
+  - The resource-pack and datapack checkers point at Prism for that jar.
+  - `mc-environment` doesn't look for launchers at all.
+- **Plan** (each launcher's layout is read from a real install before it's written down, else marked *(unchecked)*; checkable here: Prism, installed and portable, and the official launcher):
+  - ⬜ A *find the instances* step: ask the user where their launchers and instances live, or search the known locations, portable folders on other drives included. Report what was searched and what wasn't.
+  - ⬜ `mc-instance` becomes launcher-neutral. Its game-folder rules stay; a `LAUNCHERS.md` reference gives, per launcher, where instances live, which file holds the game version, loader and Java, mod metadata, and logs. First the MultiMC family (Prism, MultiMC) and the official launcher (`launcher_profiles.json`, per-profile game folder, `versions/`). The CurseForge app, Modrinth App, ATLauncher and others follow when a user needs them.
+  - ⬜ `mc-inspect` reads the game version and loader from each covered launcher's instance file, and takes the vanilla client jar from the official launcher's `versions/` folder as well.
+  - ⬜ The checkers' `--jar` hints name both places to find the vanilla client jar.
+
 ## Art comparison (`evals/art/`, pilot 2026-12-12)
+
+**Paused (author, 2026-12-15),** blind ranking included. The steps below resume from "Next".
 
 - Author: show users what the skills add, mainly for GUI, block and item art: same model (Opus 5.5), same prompt, A = no skills, B = art skills without style files, C = with style files; scripts score + a blind ranking; one comparison image for the README.
 - Pilot ✅: 9 tasks × A/B/C × 3 = 81 runs, all produced a PNG; every B/C run loaded the skill, every C run on a mod task read its style file. Median style distance (lower = closer): Mekanism front 2.04/2.08/**0.84**, GT casing 0.52/0.94/0.59, GT circuit 0.59/0.71/0.59, AE2 cell 0.43/0.48/0.51, Create stone 0.82/0.69/0.67, wrench 0.99/0.94/0.88, tin ore **0.94**/1.29/1.40.
@@ -162,8 +183,53 @@ A coached, agent-led run of the Lite task on one route: Minecraft 1.21.1, NeoFor
   - After a reload, the probe read Create's shaft block entity before it was back. The resulting NullPointerException failed both second runs until the probe checked the block first (now in [the self-test protocol](../skills/dev/mc-dev-client-test/SELFTEST.md)).
   - The frame-capture helper called itself and crashed the client with a stack overflow after the probe had passed; it was fixed before the final takes.
   - All of these failures were in the test tooling or earlier builds; none is a finding about Create.
-- **Not reached:** the offline release rehearsal never wrote its result; there was no edited video, narration, thumbnail or guide. [mc-release](../skills/beta/mc-release/SKILL.md) now checks the add-on together with its tested host (0.19.0); a preview of this jar passed.
-- **Gates:** the *idea to playable mod* gate has evidence on this one route. *Lite release* is still open.
+- **Offline release (2026-12-15):** the rehearsal's release check passed. The jar installed on the clean dedicated server and client is the tested jar; every run passed; the README and notes state the tested Minecraft, NeoForge, Create and Java versions, both generators' numbers and the licence. Five unsafe retries were refused (duplicate listing, draft, changed notes, wrong file, changed digest). [mc-release](../skills/beta/mc-release/SKILL.md)'s checker, with the add-on and its tested host, then went through the documented order on the same jar against a simulated GitHub release: preview, *not found* in an empty snapshot, *already listed, do not upload* once listed, *listing and download match* for the copy installed on the clean server, and a refusal after the notes changed. The destination was a placeholder; nothing was uploaded.
+- **Not reached:** edited video, narration, thumbnail and guide.
+- **Gates:** *idea to playable mod* and *Lite release* have evidence on this one route (NeoForge 1.21.1 + Create). *Fresh install and setup* passed afterwards (next section).
+
+### Fresh install check and trial staging (mc-modding 0.19.0, 2026-12-15)
+
+- **Fresh install and setup: passed on Claude Code.**
+  - Lite was installed from the GitHub marketplace with `--scope project` into an empty project.
+  - A new session loaded only that project's settings: no user plugins, memory or MCP servers.
+  - Asked what the machine has, what is missing and what the user must decide, it:
+    - fired `mc-environment` on its own and ran its `doctor`;
+    - read the add-on route in `mc-scaffold`;
+    - found the installed JDKs, cached Gradle distributions, cached loaders and free disk space;
+    - listed the user's decisions: game version and loader, the first feature, IDs, permission to download, and the server EULA.
+  - One Opus 5.5 session of 45 turns: $0.88 at list prices, 86 seconds.
+  - Tokens: 939,965 input (40 uncached, 66,235 written to cache, 873,690 read from cache) and 8,512 output (1,546 of them thinking), plus 1,274 on a Haiku helper call.
+- **Same question with and without Lite (one pair, 2026-12-15).**
+  - The first no-skills run was spoiled: its prompt mentioned installed skills, so the session found the plugin cache, read our `SKILL.md` files and ran `doctor`. A prompt that names the skills leaks them into the no-skills arm.
+  - Rerun with a neutral prompt (what the machine has for Minecraft modding, what is missing, what the user must decide), the same model (Opus 5.5) and two empty projects, one with Lite installed. Neither transcript touched the plugin cache or our files.
+
+    | | Lite | No skills | Lite saves |
+    |---|---:|---:|---:|
+    | Tokens (input + output) | 416,043 | 459,228 | 9% |
+    | of them read from cache | 381,159 | 418,443 | |
+    | Output tokens | 5,077 | 8,572 | 41% |
+    | Cost at list prices | $0.42 | $0.51 | 19% |
+    | Time | 48 s | 75 s | 36% |
+    | Turns | 23 | 51 | 55% |
+    | Tool calls | 21 | 50 | 58% |
+
+  - Answers were about equal. Both missed the portable launcher. The no-skills arm noticed Git's ownership check on the project drive and the editor in use; Lite named the `gradlew --version` check to run after setup.
+  - **What the skills cost in tokens (Lite arm, 9 Opus calls):**
+    - The skill list sits in every call: 3,083 tokens (first-call context 38,039 against 34,956), about 110 per skill, so 27,747 over the run.
+    - `mc-environment`'s `SKILL.md` (about 1,250 tokens) stayed in the context for the 8 calls after it was read: about 10,000.
+    - Together about 37,750 tokens, 9.1% of the run. The `doctor` output (about 340 tokens per call) is counted as work, not skill reading.
+    - The rest of the Lite run took about 378,000 tokens against the no-skills run's 459,228: the skills paid for themselves by cutting the searching.
+  - ⬜ Watch the per-skill list cost as skills are added, and repeat the pair on a build task (the staged trial) before quoting the saving as general.
+- **Misses to fix:**
+  - ⬜ A portable launcher on another drive wasn't found; only the standard install locations were searched. `mc-environment` should ask where launchers live, or search them.
+  - ⬜ The first `doctor` call left out the Java and Gradle pins it requires.
+- **All three Lite gates now have evidence on one route.** The Lite trial is staged with its [conditions](ZERO-SHOT.md) frozen before either arm ran:
+  - $40 and 3 hours per arm, Opus 5.5 in both;
+  - web on, permission checks skipped (the author's choice);
+  - client and server allowed;
+  - a cold, separate Gradle cache per arm;
+  - baseline first.
+  - Not run yet.
 
 ### Stage checks: host add-ons (mc-modding 0.18.0)
 
