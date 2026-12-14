@@ -9,7 +9,7 @@ Use [the verifier](scripts/selftest.py) for an instrumented project that can emi
    ```
 
    For a clean installed run include `--jar <installed-runtime.jar>` and, for an add-on, `--host <installed-host.jar>`. Omit `--jar` for a dev classpath; its output cannot establish a release artifact was loaded. Keep plans, results and logs out of the shipped mod.
-2. **Run once.** Pass the returned `run` value and a new result path to the project's opt-in test mode. The game's test code must actually assert each condition in the loaded world, fail on timeout, and write a dedicated UTF-8 file exclusively. One line per successful assertion, case-sensitive, then exactly one summary after all checks finish. Example format (substitute the actual run value):
+2. **Run once.** Pass the returned `run` value and a new result path to the project's opt-in test mode. The game's test code must actually assert each condition in the loaded world, fail on timeout, and write a dedicated UTF-8 file exclusively. After a reload, assert only once each measured block and its block entity are back; a missing one is a fault in the test code, not a verdict on the mod. One line per successful assertion, case-sensitive, then exactly one summary after all checks finish. Example format (substitute the actual run value):
 
    ```text
    MC_TEST <run> client active PASS

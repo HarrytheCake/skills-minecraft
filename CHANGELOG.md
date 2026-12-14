@@ -9,6 +9,8 @@
 ## 0.19.0 (2026-12-15, mc-modding)
 
 - `mc-release`: the checker also takes a common-side Forge or NeoForge add-on with `--host <tested host jar>`. It checks that the host's bytes match the test record, that the add-on requires Minecraft, the loader and the host on both sides with ranges that include the tested versions, and that it bundles no nested jars or host classes. The host and loader versions go into the preview digest. Modrinth listings must name the tested loader. Checked on a NeoForge add-on built against Create 6.0.10.
+- `mc-dev-client-test`: after a reload, a self-test asserts only once the measured blocks and their block entities are back. A test that read them too early failed with a NullPointerException in the add-on rehearsal.
+- [PLAN](docs/PLAN.md#rehearsal-a-create-add-on-end-to-end-mc-modding-0190): results of an end-to-end Create add-on rehearsal (build, missing-host control, client and dedicated server with a reload).
 
 ## 0.18.0 (2026-12-14, mc-modding)
 
