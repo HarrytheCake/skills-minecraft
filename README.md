@@ -138,6 +138,21 @@ Point the agent at the skill it needs from your project's agent file, e.g. in `A
 
 See the [test notes](docs/PLAN.md). To [report an issue](https://github.com/HarrytheCake/skills-minecraft/issues), include the agent, install route, game version and loader. Remove personal details from logs first.
 
+### Tokens and time saved
+
+One measured pair so far. Two fresh Claude Code sessions (Opus 5.5) got the same question, what the machine has for Minecraft modding, what is missing and what the user must decide; one project had Lite installed, the other no skills. Neither session could see the other's files.
+
+| | With Lite | No skills | Lite saves |
+|---|---:|---:|---:|
+| Tokens (input + output) | 416,043 | 459,228 | 9% |
+| Output tokens | 5,077 | 8,572 | 41% |
+| Cost at list prices | $0.42 | $0.51 | 19% |
+| Time | 48 s | 75 s | 36% |
+| Turns | 23 | 51 | 55% |
+| Tool calls | 21 | 50 | 58% |
+
+Both answers were about as good. Reading the skills cost about 9% of the Lite run (the skill list, about 110 tokens per skill on every call, plus the one skill it used); the search that the skill saved was worth more. This is one short setup question, not a build: a longer trial is staged. Details in the [test notes](docs/PLAN.md#fresh-install-check-and-trial-staging-mc-modding-0190-2026-12-15).
+
 ## Skills
 
 Each folder is a standalone **Agent Skill**. Describe the task in plain language, or invoke a skill by name if your agent supports it. Keep project-specific remotes and release rules in your project’s agent file.

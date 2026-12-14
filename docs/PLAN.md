@@ -199,6 +199,27 @@ A coached, agent-led run of the Lite task on one route: Minecraft 1.21.1, NeoFor
     - listed the user's decisions: game version and loader, the first feature, IDs, permission to download, and the server EULA.
   - One Opus 5.5 session of 45 turns: $0.88 at list prices, 86 seconds.
   - Tokens: 939,965 input (40 uncached, 66,235 written to cache, 873,690 read from cache) and 8,512 output (1,546 of them thinking), plus 1,274 on a Haiku helper call.
+- **Same question with and without Lite (one pair, 2026-12-15).**
+  - The first no-skills run was spoiled: its prompt mentioned installed skills, so the session found the plugin cache, read our `SKILL.md` files and ran `doctor`. A prompt that names the skills leaks them into the no-skills arm.
+  - Rerun with a neutral prompt (what the machine has for Minecraft modding, what is missing, what the user must decide), the same model (Opus 5.5) and two empty projects, one with Lite installed. Neither transcript touched the plugin cache or our files.
+
+    | | Lite | No skills | Lite saves |
+    |---|---:|---:|---:|
+    | Tokens (input + output) | 416,043 | 459,228 | 9% |
+    | of them read from cache | 381,159 | 418,443 | |
+    | Output tokens | 5,077 | 8,572 | 41% |
+    | Cost at list prices | $0.42 | $0.51 | 19% |
+    | Time | 48 s | 75 s | 36% |
+    | Turns | 23 | 51 | 55% |
+    | Tool calls | 21 | 50 | 58% |
+
+  - Answers were about equal. Both missed the portable launcher. The no-skills arm noticed Git's ownership check on the project drive and the editor in use; Lite named the `gradlew --version` check to run after setup.
+  - **What the skills cost in tokens (Lite arm, 9 Opus calls):**
+    - The skill list sits in every call: 3,083 tokens (first-call context 38,039 against 34,956), about 110 per skill, so 27,747 over the run.
+    - `mc-environment`'s `SKILL.md` (about 1,250 tokens) stayed in the context for the 8 calls after it was read: about 10,000.
+    - Together about 37,750 tokens, 9.1% of the run. The `doctor` output (about 340 tokens per call) is counted as work, not skill reading.
+    - The rest of the Lite run took about 378,000 tokens against the no-skills run's 459,228: the skills paid for themselves by cutting the searching.
+  - ⬜ Watch the per-skill list cost as skills are added, and repeat the pair on a build task (the staged trial) before quoting the saving as general.
 - **Misses to fix:**
   - ⬜ A portable launcher on another drive wasn't found; only the standard install locations were searched. `mc-environment` should ask where launchers live, or search them.
   - ⬜ The first `doctor` call left out the Java and Gradle pins it requires.
