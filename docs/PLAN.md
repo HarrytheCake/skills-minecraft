@@ -66,6 +66,10 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - Quest books mix hand, in-game and script edits: `mc-quests` never overwrites them (three-way merge, plan before `--apply`, backups, refuse on conflict). Keep that guarantee in any change.
 - Packs used for testing are other people's work: findings in them stay out of reports and fixtures; only numbers are measured from them.
 
+## Item reference discovery (unreleased)
+
+- Folder medians mix overlays and complete icons. For a specific item, `mc-inspect` now searches explicit archives by name and traces metadata before any pixel work. Synthetic checks plus a local metadata smoke test: four known item IDs returned two flat candidates, an animation and a custom model. Next: in a permitted session, check whether flat candidates match the inventory view. Keep runtime gaps and rights decisions separate from metadata.
+
 ## Art comparison (`evals/art/`, pilot 2026-12-12)
 
 - Author: show users what the skills add, mainly for GUI, block and item art: same model (Opus 5.5), same prompt, A = no skills, B = art skills without style files, C = with style files; scripts score + a blind ranking; one comparison image for the README.

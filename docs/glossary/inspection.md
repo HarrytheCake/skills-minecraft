@@ -42,6 +42,10 @@ _Avoid_: Quest data, chapters (alone)
 
 ### Style
 
+**Flat candidate**:
+An item reference whose metadata leads to one apparent layer on a generated item template. The texture entry exists; its pixels, runtime tint, final rendering and permission to use it are unknown.
+_Avoid_: Verified icon, rendered item
+
 **Style file**:
 A written look of one mod family (GregTech, Mekanism, AE2, Create, generic tech, magic) that overrides named vanilla art rules.
 _Avoid_: Theme, preset, texture pack

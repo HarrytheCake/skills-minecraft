@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `mc-inspect`: search local jars and zips by item terms and synonyms, trace models to possible flat references and flag uncertain cases without opening images. Check rights and AI-use terms before pixel work.
+
 - Contributor glossaries: `GLOSSARY-MAP.md` points at `docs/glossary/` (library, evaluation, release and evidence, inspection and style), and `AGENTS.md` asks contributors to use and extend them.
 
 - `evals/zero-shot/prepare_lite.py`: stage empty baseline and Lite projects, separate profiles and an evaluator-only prompt and input inventory without launching paid sessions. Document the Create add-on rehearsal separately from benchmark results.
