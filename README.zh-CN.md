@@ -19,8 +19,8 @@
 
 | 版本 | 当前代码中的插件 | 技能总数 | 其中 Beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.19.0](.claude-plugin/plugin.json) | 28 | 14 |
-| **Full** | [`mc-modding` 0.19.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
+| **Lite** | [`mc-modding` 0.20.0](.claude-plugin/plugin.json) | 28 | 14 |
+| **Full** | [`mc-modding` 0.20.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
 
 <!-- AUTO:profiles:end -->
 
@@ -232,5 +232,7 @@ python -m unittest discover -s tests
 状态徽章采用 [GitHub Actions](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge) 和 [badges/shields](https://github.com/badges/shields)。`mc-readme` 按 [Modrinth 版本接口](https://docs.modrinth.com/api/operations/getprojectversions/) 读取发布记录。
 
 插件布局参考了 [mattpocock/skills](https://github.com/mattpocock/skills)。项目初始问题和版本分组的思路来自 [sikadi233-hub/minecraft-dev](https://github.com/sikadi233-hub/minecraft-dev) 和 [mc-dev](https://github.com/sikadi233-hub/mc-dev)。投稿与正式发布的状态区分参考了 [biliup/biliup](https://github.com/biliup/biliup)，本仓库未打包该工具。
+
+物品栏图标对比测试使用了 [Pixagram 的 Smart Downscaler](https://github.com/pixagram-blockchain/smart-downscaler)，并与普通缩放的效果作了比较。技能不依赖该工具，也未打包该工具。
 
 Apache-2.0（见 [`LICENSE`](LICENSE)）。外部素材的致谢写在 [`NOTICE`](NOTICE) 里，其中包括美术技能所依据的 Blockbench Wiki《Minecraft Style Guide》（作者 MasterianoX，参考了 B 站用户“爱喝咖啡的当麻”的中文翻译）。Minecraft 是 Mojang Synergies AB 的商标；本项目与 Mojang 和 Microsoft 没有关联。

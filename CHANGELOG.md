@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `minecraft-style-art`: [original inventory items](skills/art/minecraft-style-art/ITEM-DIRECTION.md) now start from a brief and permitted examples, with native-grid construction, alignment checks, optional revisions and blind ratings at equal display size separate from PNG checks.
+
 - Contributor glossaries: `GLOSSARY-MAP.md` points at `docs/glossary/` (library, evaluation, release and evidence, inspection and style), and `AGENTS.md` asks contributors to use and extend them.
 
 - `evals/zero-shot/prepare_lite.py`: stage empty baseline and Lite projects, separate profiles and an evaluator-only prompt and input inventory without launching paid sessions. Document the Create add-on rehearsal separately from benchmark results.

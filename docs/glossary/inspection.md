@@ -42,6 +42,10 @@ _Avoid_: Quest data, chapters (alone)
 
 ### Style
 
+**Item peer**:
+An example chosen for what it shows about the subject or the target inventory. It can illustrate a cue to use or a mismatch to avoid, depending on that role.
+_Avoid_: Template (a peer isn't a starting texture)
+
 **Style file**:
 A written look of one mod family (GregTech, Mekanism, AE2, Create, generic tech, magic) that overrides named vanilla art rules.
 _Avoid_: Theme, preset, texture pack
