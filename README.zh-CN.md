@@ -19,8 +19,8 @@
 
 | 版本 | 当前代码中的插件 | 技能总数 | 其中 Beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.19.0](.claude-plugin/plugin.json) | 28 | 14 |
-| **Full** | [`mc-modding` 0.19.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
+| **Lite** | [`mc-modding` 0.20.0](.claude-plugin/plugin.json) | 28 | 14 |
+| **Full** | [`mc-modding` 0.20.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
 
 <!-- AUTO:profiles:end -->
 
@@ -179,7 +179,7 @@ python scripts/export_profile.py full --out ../mc-full
 
 | 技能 | 什么时候用 |
 |---|---|
-| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 按原版或特定模组的风格制作模型和像素贴图，生成预览并检查调色板、光照和平铺效果 |
+| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 按原版或特定模组的风格制作模型和像素贴图；参考允许使用的同类物品设计原创物品栏图标，用调色板加逐行字符逐像素绘制，生成预览并检查调色板、光照、杂点和平铺效果 |
 
 ### beta（测试中）
 
@@ -198,7 +198,7 @@ python scripts/export_profile.py full --out ../mc-full
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | 编写项目 README 和模组发布页，添加 GitHub 徽章、自动更新兼容性表，检查本地链接及翻译 |
 | [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | 自动构建模组，检查发布配置，发布到 GitHub、Modrinth 或 CurseForge |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | 用 packwiz 导出 `.mrpack`，测试令牌并核对已发布的整合包 |
-| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | 只读检查前置模组元数据与 Java API 签名，查询整合包 ID、配方、任务、贴图和多方块定义 |
+| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | 只读检查前置模组元数据与 Java API 签名，在本地 jar 中查找物品参考，查询整合包 ID、配方、任务、贴图和多方块定义 |
 | [`mc-quests`](skills/beta/mc-quests/SKILL.md) | 编辑 FTB 任务书，自动布局、三方合并并检查引用 |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | 在试玩前模拟进度、掉落率、难度和经济系统 |
 
@@ -247,5 +247,7 @@ python -m unittest discover -s tests
 状态徽章采用 [GitHub Actions](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge) 和 [badges/shields](https://github.com/badges/shields)。`mc-readme` 按 [Modrinth 版本接口](https://docs.modrinth.com/api/operations/getprojectversions/) 读取发布记录。
 
 插件布局参考了 [mattpocock/skills](https://github.com/mattpocock/skills)。项目初始问题和版本分组的思路来自 [sikadi233-hub/minecraft-dev](https://github.com/sikadi233-hub/minecraft-dev) 和 [mc-dev](https://github.com/sikadi233-hub/mc-dev)。投稿与正式发布的状态区分参考了 [biliup/biliup](https://github.com/biliup/biliup)，本仓库未打包该工具。
+
+物品栏图标研究测试了 [Pixagram 的 Smart Downscaler](https://github.com/pixagram-blockchain/smart-downscaler)，并与普通缩放的效果作了比较。技能不依赖该工具，也未打包该工具。
 
 Apache-2.0（见 [`LICENSE`](LICENSE)）。外部素材的致谢写在 [`NOTICE`](NOTICE) 里，其中包括美术技能所依据的 Blockbench Wiki《Minecraft Style Guide》（作者 MasterianoX，参考了 B 站用户“爱喝咖啡的当麻”的中文翻译）。Minecraft 是 Mojang Synergies AB 的商标；本项目与 Mojang 和 Microsoft 没有关联。

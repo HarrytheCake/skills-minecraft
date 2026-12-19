@@ -1,11 +1,13 @@
 ---
 name: mc-inspect
-description: Inspect a mod jar for host dependencies and Java API signatures before building an add-on. Query a Minecraft pack's IDs, recipes, tags, broken quests, texture style or multiblocks, or prepare a scrubbed inspection brief.
+description: Inspect a mod jar for host dependencies and Java API signatures before building an add-on. Find item references in local jars or zips. Query a Minecraft pack's IDs, recipes, tags, broken quests, texture style or multiblocks, or prepare a scrubbed inspection brief.
 metadata:
   status: beta
 ---
 
 # Inspecting a mod or pack
+
+**Finding comparable items?** Start with [item reference discovery](ITEM-REFS.md) for local jars or zips, before any texture measurements or contact sheets. Check permission for pixel work and AI use first.
 
 **Host add-on or API question?** Start with [single-jar API inspection](API.md), not a whole-pack scan. It uses JDK `javap` and loader metadata, checked on [Create](https://github.com/Creators-of-Create/Create) and [Create Fabric](https://github.com/Fabricators-of-Create/Create). No game launch or pack required.
 

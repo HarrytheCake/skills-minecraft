@@ -54,6 +54,26 @@ _Avoid_: Quest data, chapters (alone)
 
 ### Style
 
+**Flat candidate**:
+An item reference whose metadata leads to one apparent layer on a generated item template. The texture entry exists; its pixels, runtime tint, final rendering and permission to use it are unknown.
+_Avoid_: Verified icon, rendered item
+
+**Item peer**:
+An example chosen for what it shows about the subject or the target inventory. It can illustrate a cue to use or a mismatch to avoid, depending on that role.
+_Avoid_: Template (a peer isn't a starting texture)
+
+**Palette grid**:
+A sprite written as a palette of one-character codes plus one text row per pixel row (`.` = transparent), which `draw_grid.py` checks and renders. Optional ramps say which codes are steps of one colour.
+_Avoid_: Pixel map, ASCII art, template
+
+**Colour ramp**:
+The steps of one colour from dark to light (shadow, mid-tone, highlight) in a texture's palette; straight (value only) or hue-shifted.
+_Avoid_: Gradient (implies smooth blending), shade set
+
+**Stray pixel**:
+A lone pixel whose colour belongs to none of the neighbouring ramps, or a pixel detached from the silhouette (touching it at a corner counts as attached). A lone lighter or darker step of a neighbour's ramp, like a glint, is not a stray. Exact when ramps are named; otherwise estimated from hue.
+_Avoid_: Noise (that is a whole-texture pattern), orphan pixel
+
 **Style file**:
 A written look of one mod family (GregTech, Mekanism, AE2, Create, generic tech, magic) that overrides named vanilla art rules.
 _Avoid_: Theme, preset, texture pack

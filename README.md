@@ -19,8 +19,8 @@ Give your coding agent a way to check a Minecraft project before it changes it. 
 
 | Profile | Plugins in this checkout | Skills | Of which beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.19.0](.claude-plugin/plugin.json) | 28 | 14 |
-| **Full** | [`mc-modding` 0.19.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
+| **Lite** | [`mc-modding` 0.20.0](.claude-plugin/plugin.json) | 28 | 14 |
+| **Full** | [`mc-modding` 0.20.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
 
 <!-- AUTO:profiles:end -->
 
@@ -179,7 +179,7 @@ Each folder is a standalone **Agent Skill**. Describe the task in plain language
 
 | Skill | Use it when |
 |---|---|
-| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | Creating models and pixel textures in vanilla or mod-specific styles. Check palette, lighting and tiling with generated previews. |
+| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | Creating models and pixel textures in vanilla or mod-specific styles. Design original inventory items from permitted peers, draw sprites pixel by pixel from palette rows, and check palette, lighting, stray pixels and tiling with generated previews. |
 
 ### beta
 
@@ -198,7 +198,7 @@ Included in both profiles. These skills are still evolving or apply beyond Minec
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | Writing READMEs and mod listings, adding GitHub badges, refreshing compatibility tables and checking local links across translations |
 | [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | Building and publishing a mod to GitHub, Modrinth or CurseForge with release checks |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | Exporting a packwiz `.mrpack`, testing credentials and verifying a published pack |
-| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | Inspecting host mod metadata and Java API signatures, pack IDs, recipes, quests, textures and multiblocks |
+| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | Inspecting host mod metadata and Java API signatures, item references in local jars, pack IDs, recipes, quests, textures and multiblocks |
 | [`mc-quests`](skills/beta/mc-quests/SKILL.md) | Editing FTB Quests with automatic layout, three-way merges and reference checks |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | Simulating progression, drop rates, difficulty and economies before a playtest |
 
@@ -247,5 +247,7 @@ The starter targets [FabricMC/fabric-loader](https://github.com/FabricMC/fabric-
 Status badges use [GitHub Actions](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge) and [badges/shields](https://github.com/badges/shields). `mc-readme` reads release snapshots using the [Modrinth version schema](https://docs.modrinth.com/api/operations/getprojectversions/).
 
 The plugin layout follows [mattpocock/skills](https://github.com/mattpocock/skills). [sikadi233-hub/minecraft-dev](https://github.com/sikadi233-hub/minecraft-dev) and [mc-dev](https://github.com/sikadi233-hub/mc-dev) inspired the intake questions and version groupings. [biliup/biliup](https://github.com/biliup/biliup) informed the distinction between submission and publication; it is not a bundled provider.
+
+The inventory item study tested [Pixagram’s Smart Downscaler](https://github.com/pixagram-blockchain/smart-downscaler) against ordinary resizing. The skills don't require or bundle it.
 
 Apache-2.0 ([`LICENSE`](LICENSE)). Credits for outside material, including the Blockbench Wiki "Minecraft Style Guide" behind the art skill, are in [`NOTICE`](NOTICE). Minecraft is a trademark of Mojang Synergies AB; this project is not affiliated with Mojang or Microsoft.

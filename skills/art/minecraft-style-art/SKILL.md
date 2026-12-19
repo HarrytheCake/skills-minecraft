@@ -9,6 +9,8 @@ Rules for making models and textures that fit the vanilla Minecraft look. Source
 
 **Scope:** These rules are for vanilla-style Minecraft art. They don't automatically apply to non-Minecraft art or to deliberately stylized packs. If the user wants a different style, say which rules you are setting aside.
 
+**Original inventory items:** before designing, revising or comparing sprites, follow [Item direction](ITEM-DIRECTION.md) for the brief, permitted peers, native-grid experiments, critique and blind review. Judge at 64 px display size before zooming.
+
 **Mod styles:** when the new art must sit next to a mod with its own look, read that style's file too. It lists which vanilla rules it overrides and keeps the rest. Each was measured from the mods' own textures and multiblock definitions and reviewed; its "Not measured yet" list is what to ask the user about (in-game screenshots) rather than guess.
 
 | Look | File | For |
@@ -20,7 +22,7 @@ Rules for making models and textures that fit the vanilla Minecraft look. Source
 | Generic tech | [`styles/tech.md`](styles/tech.md) | Machines and components that fit Thermal, Immersive Engineering, Industrial Foregoing, Powah, PneumaticCraft, Ender IO |
 | Generic magic | [`styles/magic.md`](styles/magic.md) | Altars, rituals, spell items that fit Botania, Ars Nouveau, Blood Magic, Nature's Aura, Eidolon, Forbidden Arcanus, Iron's Spells |
 
-No file for the look you need (Thaumcraft, a realistic or modern pack, another mod)? Measure it the same way with the `mc-inspect` skill (its style steps), and say which vanilla rules you set aside. The automatic check below compares with vanilla, so its WARN lines about colours, noise or light are expected in a mod style when the style file says so.
+No file for the look you need (Thaumcraft, a realistic or modern pack, another mod)? Compare permitted examples directly (or measure them with `mc-inspect` if available), and say which vanilla rules you set aside. The automatic check below compares with vanilla, so its WARN lines about colours, noise or light are expected in a mod style when the style file says so.
 
 **Terms:** "Texture" here means what many Minecraft players call a "material" (材质). One Blockbench unit = one model pixel.
 
@@ -98,16 +100,19 @@ No file for the look you need (Thaumcraft, a realistic or modern pack, another m
 | **Unneeded dithering** | Dithering that is too wide, used where no transition is needed, or applied unevenly (e.g. kelp) | Use it only where needed, and apply it consistently |
 | **Texture mixels** | Detail at a finer resolution, added while zoomed in (e.g. Heart of the Sea) | If 16×16 can't hold the detail, simplify or stop adding detail |
 | **Jaggies** | Rough step patterns on lines or edges | Keep the steps on a straight line the same length. Smooth curves with even steps and AA |
+| **Stray pixel** | A lone pixel, different from every pixel beside it, whose colour belongs to none of its neighbours' ramps, or a pixel cut off from the silhouette. A lone lighter or darker step of a neighbour's ramp (glint, shading step, light detail) is fine | Recolour it to a step of the ramp around it, join it to the form or remove it. Keep a deliberate one-pixel detail (gem, dial mark, vein tip) |
 
 ---
 
 ## 3. Workflows
 
-### Item textures (must fit a 16×16 grid)
+### Item textures (vanilla: 16×16; use the pack's native grid for HD)
 1. **Base shape:** fill it with a mid-tone and add a dark outline.
 2. **Light and shadow:** light comes from the **top-left**. Add highlights and shadows, and recolor the outline to match.
 3. **Detail:** add the rest of the palette and finer highlight and shadow detail.
 4. **Surface properties:** show what the surface is like, such as translucent and smooth (emerald), rough, cracked, wrinkled or dirty.
+
+**Drawing pixel by pixel:** write the sprite as a palette and one text row per pixel row, then run [`scripts/draw_grid.py`](scripts/draw_grid.py). [DRAW-GRID.md](DRAW-GRID.md) has the format and an example. The script lists malformed rows and unknown codes by position. It writes the PNG, a 64 px slot preview and a zoomed one, and reports the best vertical mirror axis and any stray pixels. List the colour ramps (`"ramps": ["KDRL"]`, dark to light) to make the stray test exact. Then run the automatic check below and look at the slot preview before you read the numbers.
 
 ### Block textures
 - A block must look good **on its own and when placed next to copies of itself**.
@@ -133,7 +138,7 @@ python scripts/check_texture.py <file.png | folder> --preview <out folder>    # 
 ```
 
 - **ERR** lines break in game (wrong size, an animation strip without its `.png.mcmeta`, unreadable file): fix them.
-- **WARN** lines mean the texture is outside what 95% of vanilla 1.21.1 textures of that kind do: semi-transparent pixels, too many or near-duplicate colours, noise, light not from the top-left. Look at each one. Some are right on purpose (glass is translucent).
+- **WARN** lines mean the texture is outside what 95% of vanilla 1.21.1 textures of that kind do: semi-transparent pixels, too many or near-duplicate colours, noise, light not from the top-left, stray pixels (listed by x, y). Look at each one. Some are right on purpose (glass is translucent). Strays are estimated from hue, so a gem or vein tip shows up too. In one reviewer's blind ratings of original sprites, strays didn't separate accepted from rejected sprites. That makes the check a pointer to look, not a quality score *(unchecked)*.
 - **INFO** shows the palette from dark to light, to check the ramps.
 - Open the previews: `<name>.x8.png` (scaled up) and, for blocks, `<name>.3x3.png` (the 3×3 wall).
 
@@ -154,7 +159,8 @@ Use this when critiquing or finishing a model or texture:
 - [ ] Is dithering used only where needed, and evenly?
 - [ ] Is there any detail finer than the texture grid?
 - [ ] Are lines and curves clean, with even steps?
-- [ ] Items: does it fit 16×16, with light from the top-left?
+- [ ] Is every lone pixel a lighter or darker step of a ramp beside it, and attached to the form (or a deliberate detail)?
+- [ ] Items: does it read in the slot and match the target grid and lighting (vanilla: 16×16, top-left)?
 - [ ] Blocks: did you test it on a 3×3 wall, with no visible repeat?
 - [ ] Entities: are tops and fronts lighter than bottoms and backs?
 

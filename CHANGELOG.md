@@ -1,15 +1,24 @@
 # Changelog
 
-## Unreleased
+## 0.20.0 (2026-12-19, mc-modding)
 
 - [PLAN](docs/PLAN.md#rehearsal-a-create-add-on-end-to-end-mc-modding-0190): the Create add-on rehearsal passed the offline Lite release check, with `mc-release`'s checker run in its documented order on the tested jar. The *fresh install* gate is still open. The art comparison is paused.
 - [PLAN](docs/PLAN.md#fresh-install-check-and-trial-staging-mc-modding-0190-2026-12-15): a fresh install of Lite from GitHub passed the *fresh install and setup* check; the Lite trial is staged with frozen conditions. [ZERO-SHOT.md](docs/ZERO-SHOT.md) now says how to isolate unattended arms (tokens, git credentials, build cache, earlier solutions, transcript check).
 - [PLAN](docs/PLAN.md#multiple-launchers-planned-2026-12-15): support for more launchers than Prism is planned (not built yet); [SCOPE](SCOPE.md) names the launchers in scope; the [inspection glossary](docs/glossary/inspection.md) defines *launcher*, *instance* and *game folder*. PLAN gives the fresh-install check's token counts.
 - README (English and Simplified Chinese): a *Tokens and time saved* table from one clean pair, the same setup question with Lite and with no skills (Lite: 9% fewer tokens, 41% less output, 19% cheaper, 36% faster). [PLAN](docs/PLAN.md#fresh-install-check-and-trial-staging-mc-modding-0190-2026-12-15) has the pair, why the first no-skills run was spoiled, and what reading the skills cost (about 9% of the Lite run).
+- `minecraft-style-art`: [original inventory items](skills/art/minecraft-style-art/ITEM-DIRECTION.md) now start from a brief and permitted examples, with native-grid construction, alignment checks, optional revisions and blind ratings at equal display size separate from PNG checks.
+- `minecraft-style-art`: `draw_grid.py` draws sprites from a palette and one text row per pixel row ([format](skills/art/minecraft-style-art/DRAW-GRID.md)). It lists malformed rows by position, writes the PNG with a 64 px slot preview and a zoomed one, and reports the best vertical mirror axis and stray pixels. The stray test is exact when the file names colour ramps. The [inspection glossary](docs/glossary/inspection.md) defines *palette grid*, *colour ramp* and *stray pixel*.
+- `minecraft-style-art`: `check_texture.py` lists stray pixels by (x, y): lone pixels whose hue matches no neighbour, and pixels detached from the sprite. The test is calibrated on vanilla 1.21.1: 97.7% of item textures have none, and 97.2% of block textures have at most one. The skill adds *stray pixel* to its mistakes table and checklist. A small set of blind-rated original sprites showed no link between strays and ratings.
+- README (English and Simplified Chinese): the Smart Downscaler credit now names the inventory item study; the `minecraft-style-art` row mentions original items and the drawing tool.
+- `mc-inspect`: search local jars and zips by item terms and synonyms, trace models to possible flat references and flag uncertain cases without opening images. Check rights and AI-use terms before pixel work.
 
 - Contributor glossaries: `GLOSSARY-MAP.md` points at `docs/glossary/` (library, evaluation, release and evidence, inspection and style), and `AGENTS.md` asks contributors to use and extend them.
 
 - `evals/zero-shot/prepare_lite.py`: stage empty baseline and Lite projects, separate profiles and an evaluator-only prompt and input inventory without launching paid sessions. Document the Create add-on rehearsal separately from benchmark results.
+
+- `mc-release`: the Forge and NeoForge checker reads quoted keys (`"side"="CLIENT"`, `'modId'`) like bare ones. Before, a quoted `side` was skipped and the dependency counted as `BOTH`, so a one-sided host dependency passed the preview. Dotted keys and metadata lines it can't read are now refused for manual review; `side` defaults to `BOTH` only when it is absent.
+- `evals/art/score.py reveal` refuses a ranks file that leaves out a task, names an unknown task, or has a ranking that doesn't name each of its task's columns once, and writes nothing.
+- `scripts/check_skills.py` refuses a top-level frontmatter key that appears twice.
 
 - `evals/art/`: an A/B/C comparison of the art skills (no skills, art skills, art skills + style files) on the same model and prompts: 9 item, block and GUI tasks, isolated `claude -p` runs, a style distance measured against the mods' real textures, checker counts, blind ranking sheets and a comparison image. Not part of any skill.
 
