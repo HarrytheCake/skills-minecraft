@@ -85,7 +85,16 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
   - ⬜ `mc-inspect` reads the game version and loader from each covered launcher's instance file, and takes the vanilla client jar from the official launcher's `versions/` folder as well.
   - ⬜ The checkers' `--jar` hints name both places to find the vanilla client jar.
 
-## Item reference discovery (unreleased)
+## Review fixes, drawing tool and stray pixels (0.20.0, 2026-12-19)
+
+- ✅ An outside review of `48d62cc` found three bugs, all confirmed and fixed with regression tests: `mc-release` skipped quoted TOML keys (`"side"="CLIENT"` passed as `BOTH`); `evals/art/score.py reveal` scored invalid rankings (`XXZ` gave one condition 3 points); `check_skills.py` let a repeated frontmatter key overwrite the first. The release check now refuses dotted keys and `mods.toml` lines it can't read, for manual review (author: strict everywhere). Rankings must name every task and each column once (author: no separators, no missing tasks).
+- ✅ `draw_grid.py` (minecraft-style-art): palette plus one text row per pixel row, PNG plus a 64 px slot preview, best vertical mirror axis, and stray pixels. With named colour ramps the stray test is exact. Author's rule: a lone pixel is fine when it's a lighter or darker step of its neighbours' ramp; a stray is a foreign colour or detached from the silhouette (corner contact counts as attached).
+- ✅ `check_texture.py` estimates strays from hue, calibrated on vanilla 1.21.1: 97.7% of items have none (WARN from 1), 97.2% of blocks have at most one (WARN from 2). On 79 blind-rated original sprites, strays didn't track the ratings, so the skill calls it a pointer to look *(unchecked)*.
+- First real use (2026-12-19): three wrenches and three electric furnaces drawn with `draw_grid.py`, furnace peers studied from mods' electric furnaces (author: mods, not vanilla). The tool caught a ramp listed in the wrong order; its stray test flagged only deliberate 1-pixel LEDs. Waiting on the author's blind ratings.
+- ⬜ A fresh agent session in which `minecraft-style-art`, `mc-inspect` and `mc-release` fire on their own and use the new tools (AGENTS.md "Checking a change", steps 2–3).
+- ⬜ Later, only on a real need: a diagonal mirror axis for tools, animation strips and non-square GUI sprites in `draw_grid.py` (author 2026-12-19: not now).
+
+## Item reference discovery (0.20.0)
 
 - Folder medians mix overlays and complete icons. For a specific item, `mc-inspect` now searches explicit archives by name and traces metadata before any pixel work. Synthetic checks plus a local metadata smoke test: four known item IDs returned two flat candidates, an animation and a custom model. Next: in a permitted session, check whether flat candidates match the inventory view. Keep runtime gaps and rights decisions separate from metadata.
 
