@@ -10,8 +10,15 @@ What it reports per texture (ERR = breaks in game, WARN = breaks the style rules
   - WARN more colours than --max-colours (default per 16 x 16: 32 items, 48 blocks; scaled with area);
          near-duplicate colours (items, entities)
   - WARN a share of isolated pixels above 95% of vanilla (noise); top-left edges darker than bottom-right (items)
+  - WARN stray pixels, listed by (x, y): a pixel that differs from all its 4-neighbours and whose hue matches
+         none of its 8 neighbours (off-ramp), or one with no opaque 8-neighbour (detached). A pixel touching the
+         sprite only at a corner counts as attached (diagonal lines). "Same ramp" is estimated from hue: within
+         45 degrees, or either colour near-neutral (max - min channel < 32: greys, near-black outlines and
+         near-white glints end every ramp). WARN from 1 stray in items, 2 in blocks; fewer are INFO.
   Thresholds are set so that about 95% of vanilla 1.21.1 textures of that kind pass: a WARN means "less
-  vanilla than almost all of vanilla", worth a look, not a rule broken.
+  vanilla than almost all of vanilla", worth a look, not a rule broken. Strays: 97.7% of 605 vanilla item
+  textures have none, 97.2% of 1012 block textures have at most one (16 x 16 only; what vanilla flags is
+  deliberate detail: amethyst's hue-shifted glints, clock dials, flowers on stems, copper patina).
   - INFO the palette, darkest to lightest, with pixel counts: check the ramps by eye
 With --preview: <name>.x8.png (scaled up, nearest neighbour) and, for blocks, <name>.3x3.png (a tiled
 3 x 3 wall to spot repeats and seams). Open the previews: the numbers point at problems, your eyes decide.
@@ -145,6 +152,61 @@ def value(p):
     return max(p[:3]) / 255 * 100  # HSV value, 0-100
 
 
+HUE_TOLERANCE = 45   # degrees; vanilla hue-shifted ramps (amethyst) span about 50
+NEUTRAL_CHROMA = 32  # max - min channel below this: grey, near-black or near-white, hue unreliable
+STRAY_WARN = {"item": 1, "block": 2}  # vanilla 1.21.1: 97.7% of items have 0 strays, 97.2% of blocks <= 1
+
+
+def hue(p):
+    r, g, b = p[:3]
+    hi, lo = max(r, g, b), min(r, g, b)
+    if hi == lo:
+        return 0.0
+    c = hi - lo
+    h = (g - b) / c % 6 if hi == r else (b - r) / c + 2 if hi == g else (r - g) / c + 4
+    return h * 60
+
+
+def same_ramp_by_hue(a, b):
+    """Estimate whether two colours could be steps of one ramp: similar hue at any brightness."""
+    if max(a[:3]) - min(a[:3]) < NEUTRAL_CHROMA or max(b[:3]) - min(b[:3]) < NEUTRAL_CHROMA:
+        return True  # greys, outlines and glints are the dark and light ends of every ramp
+    d = abs(hue(a) - hue(b)) % 360
+    return min(d, 360 - d) <= HUE_TOLERANCE
+
+
+def find_strays(rows, same_ramp=same_ramp_by_hue):
+    """Return [(x, y, reason)] for stray pixels in rows of (r, g, b, a) (alpha > 0 = opaque).
+
+    detached: no opaque pixel among the 8 neighbours. off-ramp: differs from every opaque 4-neighbour (or, if it
+    touches the sprite only at corners, every diagonal one) and same_ramp() is false for all 8 neighbours.
+    """
+    h, w = len(rows), len(rows[0]) if rows else 0
+    out = []
+    for y in range(h):
+        for x in range(w):
+            p = rows[y][x]
+            if p[3] == 0:
+                continue
+            def near(steps):
+                return [rows[y + dy][x + dx] for dx, dy in steps
+                        if 0 <= x + dx < w and 0 <= y + dy < h and rows[y + dy][x + dx][3] > 0]
+            side = near(((1, 0), (-1, 0), (0, 1), (0, -1)))
+            corner = near(((1, 1), (-1, 1), (1, -1), (-1, -1)))
+            if not side and not corner:
+                out.append((x, y, "detached"))
+            elif all(n[:3] != p[:3] for n in side or corner) and not any(same_ramp(p, n) for n in side + corner):
+                out.append((x, y, "off-ramp"))
+    return out
+
+
+def describe_strays(strays, rows, limit=12, label=None):
+    def one(x, y, why):
+        p = rows[y][x]
+        return f"({x},{y}) " + (f"{label(x, y)} " if label else "") + f"#{p[0]:02x}{p[1]:02x}{p[2]:02x} {why}"
+    return ", ".join(one(*s) for s in strays[:limit]) + (" ..." if len(strays) > limit else "")
+
+
 def guess_kind(path):
     parts = {s.lower() for s in path.parts}
     for kind, names in (("item", {"item", "items"}), ("block", {"block", "blocks"}),
@@ -222,6 +284,12 @@ def check(path, kind, max_colours, preview, scale):
     if total and lone / total > 0.75 and kind in ("item", "block"):  # vanilla 1.21.1 95th percentile
         res.append(("WARN", f"{lone / total:.0%} of inner pixels differ from every neighbour (more than 95% of vanilla "
                             "textures): may be noise; group pixels into shapes that say what the material is"))
+    strays = find_strays(frame)
+    if strays:
+        warn = kind in STRAY_WARN and len(strays) >= STRAY_WARN[kind]
+        res.append(("WARN" if warn else "INFO", f"{len(strays)} stray pixel(s) (x,y): {describe_strays(strays, frame)}. "
+                    "A lone pixel should be a lighter or darker step of a colour next to it, and touch the sprite; "
+                    "a deliberate one-pixel detail (gem, dial, flower) can stay"))
     # light direction for items: edges facing top-left vs bottom-right
     if kind == "item" and opaque:
         tl, br = [], []
