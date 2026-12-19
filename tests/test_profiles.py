@@ -57,6 +57,16 @@ class Profiles(unittest.TestCase):
         self.plugin.unlink()
         self.check('expected mc-modding')
 
+    def test_frontmatter_keys_appear_once(self):
+        skill = self.root / 'skills/beta/mc-modding/SKILL.md'
+        skill.write_text('---\nname: mc-modding\ndescription: Test\nmetadata:\n  status: beta\n  name: nested\n---\n')
+        self.check()
+        for text, key in [('name: mc-modding\nname: other\ndescription: Test', 'name'),
+                          ('name: mc-modding\ndescription: Test\ndescription: "Again"', 'description')]:
+            with self.subTest(key=key):
+                skill.write_text(f'---\n{text}\n---\n')
+                self.check(f'skills/beta/mc-modding/SKILL.md: frontmatter key {key!r} appears more than once')
+
     def test_install_cannot_activate_servers(self):
         (self.root / '.mcp.json').write_text('{}')
         self.check('MCP setup must be opt-in')
