@@ -203,16 +203,32 @@ def blind(work):
     print(f"blind sheets in {out} (key in {work / 'blind-key.json'}; don't open it before ranking)")
 
 
+def ranked(key, ranks):
+    """Blind ranks -> (conditions per task, points). Each ranking must name every column of its task once."""
+    if not isinstance(ranks, dict):
+        raise ValueError("ranks file: expected an object of task ID -> columns, best first")
+    out = {}
+    for task, order in ranks.items():
+        if task not in key:
+            raise ValueError(f"{task}: not a task in blind-key.json")
+        columns = key[task]
+        if not isinstance(order, str) or sorted(order.upper()) != sorted(columns):
+            raise ValueError(f"{task}: rank each of {', '.join(sorted(columns))} exactly once, best first (got {order!r})")
+        out[task] = "".join(columns[x] for x in order.upper())
+    points = {c: 0 for c in CONDS}
+    for conds in out.values():
+        for i, c in enumerate(conds):
+            points[c] += len(conds) - 1 - i
+    return out, points
+
+
 def reveal(work, ranks_file):
     key = json.loads((work / "blind-key.json").read_text(encoding="utf-8"))
     ranks = json.loads(pathlib.Path(ranks_file).read_text(encoding="utf-8"))
-    points = {c: 0 for c in CONDS}
-    out = {}
-    for task, order in ranks.items():
-        conds = [key[task][x] for x in order.upper() if x in "XYZ"]
-        out[task] = "".join(conds)
-        for i, c in enumerate(conds):
-            points[c] += 2 - i
+    try:
+        out, points = ranked(key, ranks)
+    except ValueError as e:
+        sys.exit(f"reveal: {e}; nothing written")
     (work / "ranks-revealed.json").write_text(json.dumps({"per_task": out, "points": points}, indent=1), encoding="utf-8")
     for t, o in out.items():
         print(f"{t:20} {' > '.join(o)}")

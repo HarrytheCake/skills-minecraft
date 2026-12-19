@@ -46,7 +46,7 @@ The numbers show only how close a result sits to a style. They don't tell you wh
 
 1. `score.py blind` puts each task's runs on one sheet in three columns (X, Y, Z) in random order.
 2. A person ranks the columns without knowing which condition is which.
-3. `score.py reveal` maps the ranks back to A, B and C.
+3. `score.py reveal` maps the ranks back to A, B and C. Each ranking must name every column of its task once (`"YXZ"`); otherwise it names the task, exits with an error and writes nothing.
 
 ## Running it
 
