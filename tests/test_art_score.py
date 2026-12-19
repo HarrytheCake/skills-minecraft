@@ -28,19 +28,23 @@ class Reveal(unittest.TestCase):
         for order in map(''.join, permutations('XYZ')):
             for given in (order, order.lower()):
                 with self.subTest(order=given):
-                    res = self.reveal({'item_one': given})
+                    res = self.reveal({'item_one': given, 'block_two': 'XYZ'})
                     self.assertEqual(res.returncode, 0, res.stderr)
                     saved = json.loads(self.result.read_text(encoding='utf-8'))
                     expected = ''.join(KEY['item_one'][x] for x in order)
-                    self.assertEqual(saved['per_task'], {'item_one': expected})
-                    self.assertEqual(saved['points'], {expected[0]: 2, expected[1]: 1, expected[2]: 0})
+                    self.assertEqual(saved['per_task'], {'item_one': expected, 'block_two': 'CAB'})
+                    points = {'C': 2, 'A': 1, 'B': 0}
+                    for i, c in enumerate(expected):
+                        points[c] += 2 - i
+                    self.assertEqual(saved['points'], points)
 
     def test_invalid_rankings_refused_and_result_kept(self):
         self.result.write_text('earlier result', encoding='utf-8')
         for ranks, task in [({'item_one': 'XYZ', 'block_two': 'XXZ'}, 'block_two'), ({'item_one': 'XY'}, 'item_one'),
                             ({'item_one': 'XYQ'}, 'item_one'), ({'item_one': 'XYZZ'}, 'item_one'),
                             ({'item_one': 'X Y Z'}, 'item_one'), ({'item_one': 3}, 'item_one'),
-                            ({'item_one': 'XYZ', 'gui_three': 'XYZ'}, 'gui_three')]:
+                            ({'item_one': 'XYZ', 'block_two': 'XYZ', 'gui_three': 'XYZ'}, 'gui_three'),
+                            ({'item_one': 'XYZ'}, 'block_two'), ({}, 'item_one, block_two')]:
             with self.subTest(ranks=ranks):
                 res = self.reveal(ranks)
                 self.assertNotEqual(res.returncode, 0)

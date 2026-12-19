@@ -204,7 +204,7 @@ def blind(work):
 
 
 def ranked(key, ranks):
-    """Blind ranks -> (conditions per task, points). Each ranking must name every column of its task once."""
+    """Blind ranks -> (conditions per task, points). Rank every task, naming each of its columns once."""
     if not isinstance(ranks, dict):
         raise ValueError("ranks file: expected an object of task ID -> columns, best first")
     out = {}
@@ -215,6 +215,9 @@ def ranked(key, ranks):
         if not isinstance(order, str) or sorted(order.upper()) != sorted(columns):
             raise ValueError(f"{task}: rank each of {', '.join(sorted(columns))} exactly once, best first (got {order!r})")
         out[task] = "".join(columns[x] for x in order.upper())
+    missing = [task for task in key if task not in out]
+    if missing:  # a partial ranking would make the points totals incomparable
+        raise ValueError(f"{', '.join(missing)}: not ranked; rank every task in blind-key.json")
     points = {c: 0 for c in CONDS}
     for conds in out.values():
         for i, c in enumerate(conds):

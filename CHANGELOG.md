@@ -12,7 +12,7 @@
 - `evals/zero-shot/prepare_lite.py`: stage empty baseline and Lite projects, separate profiles and an evaluator-only prompt and input inventory without launching paid sessions. Document the Create add-on rehearsal separately from benchmark results.
 
 - `mc-release`: the Forge and NeoForge checker reads quoted keys (`"side"="CLIENT"`, `'modId'`) like bare ones. Before, a quoted `side` was skipped and the dependency counted as `BOTH`, so a one-sided host dependency passed the preview. Dotted keys and metadata lines it can't read are now refused for manual review; `side` defaults to `BOTH` only when it is absent.
-- `evals/art/score.py reveal` refuses a blind ranking that doesn't name each of its task's columns once, or names an unknown task, and writes nothing.
+- `evals/art/score.py reveal` refuses a ranks file that leaves out a task, names an unknown task, or has a ranking that doesn't name each of its task's columns once, and writes nothing.
 - `scripts/check_skills.py` refuses a top-level frontmatter key that appears twice.
 
 - `evals/art/`: an A/B/C comparison of the art skills (no skills, art skills, art skills + style files) on the same model and prompts: 9 item, block and GUI tasks, isolated `claude -p` runs, a style distance measured against the mods' real textures, checker counts, blind ranking sheets and a comparison image. Not part of any skill.
