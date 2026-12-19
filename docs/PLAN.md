@@ -91,7 +91,7 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 
 ## Art comparison (`evals/art/`, pilot 2026-12-12)
 
-**Paused (author, 2026-12-15),** blind ranking included. The steps below resume from "Next".
+**Paused (author, 2026-12-15),** blind ranking included. Resume from the backlog in the "Human review" line below.
 
 - Author: show users what the skills add, mainly for GUI, block and item art: same model (Opus 5.5), same prompt, A = no skills, B = art skills without style files, C = with style files; scripts score + a blind ranking; one comparison image for the README.
 - Pilot ✅: 9 tasks × A/B/C × 3 = 81 runs, all produced a PNG. The traces show 53 runs invoking a skill, 42 using the checker and 18 reading style files. Of 75 runs that previewed the result, only 9 did further shell or file work. None inspected real textures or mod jars. This tested access to written guidance, not reference discovery. Median style distance (lower = closer): Mekanism front 2.04/2.08/**0.84**, GT casing 0.52/0.94/0.59, GT circuit 0.59/0.71/0.59, AE2 cell 0.43/0.48/0.51, Create stone 0.82/0.69/0.67, wrench 0.99/0.94/0.88, tin ore **0.94**/1.29/1.40.

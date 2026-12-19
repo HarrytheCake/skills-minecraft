@@ -198,7 +198,7 @@ python scripts/export_profile.py full --out ../mc-full
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | 编写项目 README 和模组发布页，添加 GitHub 徽章、自动更新兼容性表，检查本地链接及翻译 |
 | [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | 自动构建模组，检查发布配置，发布到 GitHub、Modrinth 或 CurseForge |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | 用 packwiz 导出 `.mrpack`，测试令牌并核对已发布的整合包 |
-| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | 只读检查前置模组元数据与 Java API 签名，查询整合包 ID、配方、任务、贴图和多方块定义 |
+| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | 只读检查前置模组元数据与 Java API 签名，在本地 jar 中查找物品参考，查询整合包 ID、配方、任务、贴图和多方块定义 |
 | [`mc-quests`](skills/beta/mc-quests/SKILL.md) | 编辑 FTB 任务书，自动布局、三方合并并检查引用 |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | 在试玩前模拟进度、掉落率、难度和经济系统 |
 

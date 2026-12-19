@@ -10,7 +10,7 @@ If using a concept prompt, carry the target into the prompt itself. For instance
 
 ## Study peers by role
 
-Inspect permitted examples visually. A local inventory view or user-approved sheet works; `mc-inspect` can help find candidates if available. Measurements alone can't tell which examples matter.
+Inspect permitted examples visually. A local inventory view or user-approved sheet works; `mc-inspect`'s item reference discovery can shortlist candidates from local jars or zips if available. Measurements alone can't tell which examples matter.
 
 - **Same subject:** what tells this object apart from similar ones, even across styles? Look at proportions, gaps and the angle that exposes the working part.
 - **Target inventory:** which neighbors set the apparent weight, contrast, materials and level of detail? A different object in the same family may teach more here than the right object in another pack.
