@@ -45,7 +45,7 @@ def parse_colour(text):
 
 
 def load(data):
-    """Validate the JSON object; return [(name, rows of RGBA, ramps as lists of RGB or None, codes grid)]."""
+    """Validate the JSON object; return [(name, rows of RGBA, ramp strings or None, grid rows, code -> RGBA)]."""
     errors = []
     if not isinstance(data, dict) or not isinstance(data.get("sprites"), dict) or not data["sprites"]:
         raise GridError(['the file must be an object with "sprites": {"name": {"grid": [...]}, ...}'])
