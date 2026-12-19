@@ -86,22 +86,27 @@ class Release(unittest.TestCase):
         self.invoke(error='differs from tested')
 
 
+BOTH = 'side="BOTH"'
+
+
 def mods_toml(mod, version, loader, deps):
-    """FML metadata with each dependency as (id, range); required and common on both sides."""
+    """FML metadata with each dependency as (id, range) or (id, range, side line); required, common by default."""
     flag = 'mandatory=true' if loader == 'forge' else 'type="required"'
-    rows = [f'[[dependencies.{mod}]]\nmodId="{dep}"\n{flag}\nversionRange="{spec}"\nside="BOTH"\n' for dep, spec in deps]
+    rows = [f'[[dependencies.{mod}]]\nmodId="{dep}"\n{flag}\nversionRange="{spec}"\n{(rest or [BOTH])[0]}\n'
+            for dep, spec, *rest in deps]
     return f'modLoader="javafml"\nlicense="Apache-2.0"\n[[mods]]\nmodId="{mod}"\nversion="{version}"\n' + ''.join(rows)
 
 
 class ForgeAddon(unittest.TestCase):
     """A Forge or NeoForge add-on is checked against the exact host jar it was tested with."""
 
-    def build(self, loader='neoforge', host_range='[1.2.0]', extra=None):
+    def build(self, loader='neoforge', host_range='[1.2.0]', extra=None, host_side=BOTH):
+        """host_side is the add-on's whole side line for its host dependency ('' leaves it out)."""
         descriptor = 'META-INF/neoforge.mods.toml' if loader == 'neoforge' else 'META-INF/mods.toml'
         base = [('minecraft', '[1.21.1]'), (loader, '[21.1.200,)')]
         for path, mod, version, deps, files in [
                 (self.host, 'gearbox', '1.2.0', base, {'com/example/gearbox/Gear.class': b'x'}),
-                (self.jar, 'demo_addon', '1.0.0', base + [('gearbox', host_range)], extra or {})]:
+                (self.jar, 'demo_addon', '1.0.0', base + [('gearbox', host_range, host_side)], extra or {})]:
             path.unlink(missing_ok=True)
             with ZipFile(path, 'x') as z:
                 z.writestr(descriptor, mods_toml(mod, version, loader, deps))
@@ -165,14 +170,57 @@ class ForgeAddon(unittest.TestCase):
         self.tested['checks'].pop('server')
         self.invoke(error='required side')
 
-    def test_optional_host_is_not_an_add_on(self):
-        self.build()
+    def test_host_side_read_from_bare_and_quoted_keys(self):
+        for loader in ('forge', 'neoforge'):
+            for key in ('side', '"side"', "'side'", ' "side" '):
+                for value in ('CLIENT', 'SERVER', 'BOTH'):
+                    with self.subTest(loader=loader, key=key, value=value):
+                        self.build(loader, host_side=f'{key}="{value}"')
+                        if value == 'BOTH':
+                            self.assertEqual(self.invoke()['candidate']['host'], 'gearbox')
+                        else:
+                            self.invoke(error='expected required common dependency: gearbox')
+
+    def test_omitted_host_side_defaults_to_both(self):
+        for loader in ('forge', 'neoforge'):
+            with self.subTest(loader=loader):
+                self.build(loader, host_side='')
+                self.assertEqual(self.invoke()['candidate']['host'], 'gearbox')
+
+    def test_unreadable_dependency_keys_refused(self):
+        for loader in ('forge', 'neoforge'):
+            for line, why in [('side.value="BOTH"', 'dotted key'), ('"side".x="BOTH"', 'dotted key'),
+                              ('side="BOTH"\n"side"="CLIENT"', 'duplicate mod field'),
+                              ('"si\\u0064e"="CLIENT"', 'unreadable metadata key'),
+                              ('= "CLIENT"', 'unreadable metadata key')]:
+                with self.subTest(loader=loader, line=line):
+                    self.build(loader, host_side=line)
+                    self.invoke(error=why)
+
+    def rewrite(self, old, new):
+        """Replace text in the add-on's neoforge.mods.toml and record the new jar's digest as tested."""
         with ZipFile(self.jar) as z:
             toml = z.read('META-INF/neoforge.mods.toml').decode()
+        self.assertIn(old, toml)
         self.jar.unlink()
         with ZipFile(self.jar, 'x') as z:
-            z.writestr('META-INF/neoforge.mods.toml', toml.replace('modId="gearbox"\ntype="required"', 'modId="gearbox"\ntype="optional"'))
+            z.writestr('META-INF/neoforge.mods.toml', toml.replace(old, new))
         self.tested['sha256'] = hashlib.sha256(self.jar.read_bytes()).hexdigest()
+
+    def test_quoted_mod_id_and_multiline_arrays_are_read(self):
+        self.build()
+        self.rewrite('modId="gearbox"', '"modId"="gearbox"')
+        self.assertEqual(self.invoke()['candidate']['host'], 'gearbox')
+        self.build()
+        self.rewrite('license="Apache-2.0"\n', 'license="Apache-2.0"\nauthors=[\n  "A [x]", # one\n  "B"\n]\n')
+        self.assertEqual(self.invoke()['candidate']['host'], 'gearbox')
+        self.build()
+        self.rewrite('modId="gearbox"\n', '')
+        self.invoke(error='dependency without modId')
+
+    def test_optional_host_is_not_an_add_on(self):
+        self.build()
+        self.rewrite('modId="gearbox"\ntype="required"', 'modId="gearbox"\ntype="optional"')
         self.invoke(error='expected required common dependency: gearbox')
 
     def test_fabric_jar_takes_no_host(self):
