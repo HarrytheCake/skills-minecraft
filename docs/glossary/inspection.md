@@ -54,6 +54,10 @@ _Avoid_: Quest data, chapters (alone)
 
 ### Style
 
+**Flat candidate**:
+An item reference whose metadata leads to one apparent layer on a generated item template. The texture entry exists; its pixels, runtime tint, final rendering and permission to use it are unknown.
+_Avoid_: Verified icon, rendered item
+
 **Item peer**:
 An example chosen for what it shows about the subject or the target inventory. It can illustrate a cue to use or a mismatch to avoid, depending on that role.
 _Avoid_: Template (a peer isn't a starting texture)

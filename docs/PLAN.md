@@ -85,6 +85,10 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
   - ⬜ `mc-inspect` reads the game version and loader from each covered launcher's instance file, and takes the vanilla client jar from the official launcher's `versions/` folder as well.
   - ⬜ The checkers' `--jar` hints name both places to find the vanilla client jar.
 
+## Item reference discovery (unreleased)
+
+- Folder medians mix overlays and complete icons. For a specific item, `mc-inspect` now searches explicit archives by name and traces metadata before any pixel work. Synthetic checks plus a local metadata smoke test: four known item IDs returned two flat candidates, an animation and a custom model. Next: in a permitted session, check whether flat candidates match the inventory view. Keep runtime gaps and rights decisions separate from metadata.
+
 ## Art comparison (`evals/art/`, pilot 2026-12-12)
 
 **Paused (author, 2026-12-15),** blind ranking included. The steps below resume from "Next".

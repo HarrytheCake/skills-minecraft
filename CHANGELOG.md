@@ -7,6 +7,7 @@
 - [PLAN](docs/PLAN.md#multiple-launchers-planned-2026-12-15): support for more launchers than Prism is planned (not built yet); [SCOPE](SCOPE.md) names the launchers in scope; the [inspection glossary](docs/glossary/inspection.md) defines *launcher*, *instance* and *game folder*. PLAN gives the fresh-install check's token counts.
 - README (English and Simplified Chinese): a *Tokens and time saved* table from one clean pair, the same setup question with Lite and with no skills (Lite: 9% fewer tokens, 41% less output, 19% cheaper, 36% faster). [PLAN](docs/PLAN.md#fresh-install-check-and-trial-staging-mc-modding-0190-2026-12-15) has the pair, why the first no-skills run was spoiled, and what reading the skills cost (about 9% of the Lite run).
 - `minecraft-style-art`: [original inventory items](skills/art/minecraft-style-art/ITEM-DIRECTION.md) now start from a brief and permitted examples, with native-grid construction, alignment checks, optional revisions and blind ratings at equal display size separate from PNG checks.
+- `mc-inspect`: search local jars and zips by item terms and synonyms, trace models to possible flat references and flag uncertain cases without opening images. Check rights and AI-use terms before pixel work.
 
 - Contributor glossaries: `GLOSSARY-MAP.md` points at `docs/glossary/` (library, evaluation, release and evidence, inspection and style), and `AGENTS.md` asks contributors to use and extend them.
 
