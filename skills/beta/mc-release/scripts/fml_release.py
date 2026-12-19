@@ -4,6 +4,9 @@ import re
 DESCRIPTORS = {'fabric.mod.json': 'fabric', 'META-INF/mods.toml': 'forge',
                'META-INF/neoforge.mods.toml': 'neoforge'}
 NUMBER = r'[0-9]+(?:\.[0-9]+)*'
+FIELDS = ('modId', 'version', 'versionRange', 'type', 'mandatory', 'side')
+# A bare, "basic" or 'literal' TOML key, then '=' or the '.' of a dotted key. Escapes in keys are not read.
+KEY = re.compile(r'''(?:([A-Za-z0-9_-]+)|"([^"\\]*)"|'([^']*)')\s*([.=])''')
 
 
 def loader_of(archive):
@@ -20,16 +23,48 @@ def read(archive, name):
     return archive.read(name).decode('utf-8-sig')
 
 
+def split_key(line):
+    """Return a key/value line's unquoted key and its value; refuse dotted or unreadable keys."""
+    match = KEY.match(line)
+    if not match:
+        raise ValueError('unreadable metadata key; review manually')
+    if match[4] == '.':
+        raise ValueError('unsupported dotted key; review manually')
+    key = next(part for part in match.groups()[:3] if part is not None)
+    return key, line[match.end():].strip()
+
+
+def depth(value):
+    """Net count of '[' minus ']' outside strings and comments, to skip multi-line arrays."""
+    count, quote, chars = 0, None, iter(value)
+    for char in chars:
+        if quote:
+            if char == '\\' and quote == '"':
+                next(chars, None)
+            elif char == quote:
+                quote = None
+        elif char in '"\'':
+            quote = char
+        elif char == '#':
+            break
+        else:
+            count += (char == '[') - (char == ']')
+    return count
+
+
 def metadata(archive, loader):
     descriptor = 'META-INF/neoforge.mods.toml' if loader == 'neoforge' else 'META-INF/mods.toml'
     mods, tables = [], []
-    multiline = None
+    multiline, array = None, 0
     fields = {}
     for line in read(archive, descriptor).splitlines():
         line = line.strip()
         if multiline:
             if multiline in line:
                 multiline = None
+            continue
+        if array:
+            array += depth(line)
             continue
         if not line or line.startswith('#'):
             continue
@@ -46,11 +81,12 @@ def metadata(archive, loader):
             elif 'dependencies' in header or 'mods' in header:
                 raise ValueError('unsupported metadata table')
             continue
-        key, _, value = line.partition('=')
-        key, value = key.strip(), value.strip()
-        if key not in ('modId', 'version', 'versionRange', 'type', 'mandatory', 'side'):
+        key, value = split_key(line)
+        if key not in FIELDS:
             if value.startswith(("'''", '"""')) and value[:3] not in value[3:]:
                 multiline = value[:3]
+            elif value.startswith('['):
+                array = max(depth(value), 0)
             continue
         if key == 'mandatory':
             match = re.fullmatch(r'(true|false)\s*(?:#.*)?', value)
@@ -59,7 +95,7 @@ def metadata(archive, loader):
         if not match or key in fields:
             raise ValueError('unsupported or duplicate mod field')
         fields[key] = match[1] if key == 'mandatory' else match[2]
-    if multiline or len(mods) != 1:
+    if multiline or array or len(mods) != 1 or not {'modId', 'version'} <= mods[0].keys():
         raise ValueError('expected one mod with simple FML metadata')
     mod, version = mods[0]['modId'], mods[0]['version']
     if version == '${file.jarVersion}':
@@ -72,6 +108,8 @@ def metadata(archive, loader):
         raise ValueError('invalid mod ID or unresolved version')
     deps = {}
     for owner, row in tables:
+        if 'modId' not in row:
+            raise ValueError('dependency without modId')
         name = row['modId']
         if owner != mod or name in deps:
             raise ValueError('ambiguous dependency owner or duplicate ID')
