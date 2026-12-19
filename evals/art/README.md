@@ -8,7 +8,7 @@ This test shows what `minecraft-style-art` and `mc-gui-design` change in the art
 | **B** | Art skills | `minecraft-style-art` + `mc-gui-design` as they were before the style files: vanilla rules only |
 | **C** | Art skills + style files | the same skills with `styles/` (GregTech, Mekanism, AE2, Create, tech, magic) |
 
-Comparing B with A shows what the vanilla rules add. Comparing C with B shows what the style files add.
+B vs A tests access to the vanilla rules; C vs B tests access to the style files. Check the traces for actual use. The [pilot](../../docs/PLAN.md#art-comparison-evalsart-pilot-2026-12-12) did not test finding or studying real item references. The human reviewer judged whole tasks, not the relative order of the three columns; don't turn that feedback into ranks.
 
 ## Tasks
 
@@ -42,7 +42,7 @@ The scripts measure every result:
 - **Checker.** `minecraft-style-art`'s `check_texture.py`: ERR and WARN counts.
 - **GUI.** Canvas and panel size, the number of slots found, and the share of the panel drawn in vanilla's container colours.
 
-The numbers show only how close a result sits to a style. They don't tell you whether it looks good. So every task also gets a **blind ranking**:
+The numbers show only how close a result sits to a style. They don't tell you whether it looks good. For a **blind ranking**, when the reviewer can order the columns:
 
 1. `score.py blind` puts each task's runs on one sheet in three columns (X, Y, Z) in random order.
 2. A person ranks the columns without knowing which condition is which.

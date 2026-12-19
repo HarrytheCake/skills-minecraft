@@ -62,6 +62,10 @@ _Avoid_: Arm, mode
 How far a made texture sits from the target style's real textures, 0 = typical; closeness, not quality.
 _Avoid_: Score, quality, accuracy
 
+**Blind rating**:
+A reviewer judging each design on its own without knowing which method made it. All can be acceptable without any being a favorite.
+_Avoid_: Ranking (requires an order), checker score
+
 **Blind ranking**:
 A person ordering each task's results without knowing which condition made them.
 _Avoid_: Rating, vote

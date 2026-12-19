@@ -9,6 +9,8 @@ Rules for making models and textures that fit the vanilla Minecraft look. Source
 
 **Scope:** These rules are for vanilla-style Minecraft art. They don't automatically apply to non-Minecraft art or to deliberately stylized packs. If the user wants a different style, say which rules you are setting aside.
 
+**Original inventory items:** before designing, revising or comparing sprites, follow [Item direction](ITEM-DIRECTION.md) for the brief, permitted peers, native-grid experiments, critique and blind review. Judge at 64 px display size before zooming.
+
 **Mod styles:** when the new art must sit next to a mod with its own look, read that style's file too. It lists which vanilla rules it overrides and keeps the rest. Each was measured from the mods' own textures and multiblock definitions and reviewed; its "Not measured yet" list is what to ask the user about (in-game screenshots) rather than guess.
 
 | Look | File | For |
@@ -20,7 +22,7 @@ Rules for making models and textures that fit the vanilla Minecraft look. Source
 | Generic tech | [`styles/tech.md`](styles/tech.md) | Machines and components that fit Thermal, Immersive Engineering, Industrial Foregoing, Powah, PneumaticCraft, Ender IO |
 | Generic magic | [`styles/magic.md`](styles/magic.md) | Altars, rituals, spell items that fit Botania, Ars Nouveau, Blood Magic, Nature's Aura, Eidolon, Forbidden Arcanus, Iron's Spells |
 
-No file for the look you need (Thaumcraft, a realistic or modern pack, another mod)? Measure it the same way with the `mc-inspect` skill (its style steps), and say which vanilla rules you set aside. The automatic check below compares with vanilla, so its WARN lines about colours, noise or light are expected in a mod style when the style file says so.
+No file for the look you need (Thaumcraft, a realistic or modern pack, another mod)? Compare permitted examples directly (or measure them with `mc-inspect` if available), and say which vanilla rules you set aside. The automatic check below compares with vanilla, so its WARN lines about colours, noise or light are expected in a mod style when the style file says so.
 
 **Terms:** "Texture" here means what many Minecraft players call a "material" (材质). One Blockbench unit = one model pixel.
 
@@ -103,7 +105,7 @@ No file for the look you need (Thaumcraft, a realistic or modern pack, another m
 
 ## 3. Workflows
 
-### Item textures (must fit a 16×16 grid)
+### Item textures (vanilla: 16×16; use the pack's native grid for HD)
 1. **Base shape:** fill it with a mid-tone and add a dark outline.
 2. **Light and shadow:** light comes from the **top-left**. Add highlights and shadows, and recolor the outline to match.
 3. **Detail:** add the rest of the palette and finer highlight and shadow detail.
@@ -154,7 +156,7 @@ Use this when critiquing or finishing a model or texture:
 - [ ] Is dithering used only where needed, and evenly?
 - [ ] Is there any detail finer than the texture grid?
 - [ ] Are lines and curves clean, with even steps?
-- [ ] Items: does it fit 16×16, with light from the top-left?
+- [ ] Items: does it read in the slot and match the target grid and lighting (vanilla: 16×16, top-left)?
 - [ ] Blocks: did you test it on a 3×3 wall, with no visible repeat?
 - [ ] Entities: are tops and fronts lighter than bottoms and backs?
 
