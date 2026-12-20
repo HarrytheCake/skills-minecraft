@@ -1,7 +1,9 @@
 """Check every skill against the Agent Skills format, so it loads in Claude Code, Codex, Copilot, Gemini CLI,
 Antigravity, DeepSeek Harness and the agents `npx skills` installs for.
 
-    python scripts/check_skills.py
+    python scripts/check_skills.py [--triggers lite|full]
+
+With --triggers, report character counts of names and descriptions after validation (JSON, not tokens).
 
 Checks per skill folder (any folder under skills/ that holds a SKILL.md):
   - frontmatter between --- lines at the top, with `name` and `description`; values with ': ' quoted (strict YAML)
@@ -19,15 +21,22 @@ And for the repo:
     local path (C:\\…, /home/…, /Users/…)
 Exit code 1 on any error. Standard library only.
 """
+import argparse
 import json
 import pathlib
 import re
 import subprocess
 import sys
 
-from export_profile import NAME, PLUGINS, plugin_skills, portable_files
-
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+from export_profile import NAME, PLUGINS, plugin_skills, portable_files, profile_skills
+
+parser = argparse.ArgumentParser(description='Check skill format, packaging and repository hygiene.')
+parser.add_argument('--triggers', choices=('lite', 'full'),
+                    help='on success, report name + description character counts as JSON (not tokens)')
+args = parser.parse_args()
+
 KNOWN_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools",
               "disable-model-invocation", "user-invocable", "whenToUse"}
 LINK = re.compile(r"\]\(([^)#\s]+)(#[^)]*)?\)")
@@ -123,6 +132,7 @@ for plugin_name, source in PLUGINS.items():
         err(path, str(exc))
 
 seen = {}
+trigger_chars = {}
 for skill_md in skill_files:
     folder = skill_md.parent
     fields, body = frontmatter(skill_md)
@@ -136,6 +146,7 @@ for skill_md in skill_files:
     if name in seen:
         err(skill_md, f"name {name!r} also used by {seen[name]}")
     seen[name] = folder.relative_to(ROOT).as_posix()
+    trigger_chars[name] = len(name) + len(desc)
     if not desc:
         err(skill_md, "missing description")
     elif len(desc) > 1024:
@@ -183,7 +194,8 @@ LOCAL_PATH = re.compile(r"\b[A-Za-z]:[\\/]+[A-Za-z]|(?<![\w.])/(?:home|Users)/[A
 for p in publish:
     if p.name.endswith(BUILD_OUTPUT) or "__pycache__" in p.parts:
         err(p, "build output (compiled files embed local paths): delete it; .gitignore should cover it")
-    elif p.suffix in (".md", ".py", ".json", ".yml", ".yaml", ".txt", ".toml", ".sh", ".cmd", "") or p.name == "NOTICE":
+    elif p.suffix.lower() in (".md", ".py", ".json", ".yml", ".yaml", ".txt", ".toml", ".sh", ".cmd", "",
+                              ".java", ".gradle", ".properties") or p.name == "NOTICE":
         for n, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             if LOCAL_PATH.search(line):
                 err(p, f"line {n}: an absolute local path; use a placeholder like <instance>/mods")
@@ -193,4 +205,9 @@ if errors:
     print("\n".join(errors))
     print(f"\n{len(errors)} problem(s) in {len(skill_files)} skills")
     sys.exit(1)
-print(f"{len(skill_files)} skills OK")
+if args.triggers:
+    counts = {name: trigger_chars[name] for name in profile_skills(ROOT, args.triggers)}
+    print(json.dumps(dict(profile=args.triggers, total_characters=sum(counts.values()),
+                          characters_by_skill=counts), indent=2))
+else:
+    print(f"{len(skill_files)} skills OK")

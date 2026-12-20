@@ -41,7 +41,7 @@ The inspector's read of one instance (mods, IDs, tags, recipes, quests), queried
 _Avoid_: Dump, export (that is KubeJS's), index
 
 **Fresh / stale**:
-Whether an inspection report still matches the instance's mod list.
+Whether an inspection report still matches the detected game and loader versions and the inputs it read. A fresh report can still have a runtime gap.
 _Avoid_: Valid, outdated
 
 **Runtime gap**:
@@ -89,6 +89,14 @@ _Avoid_: Analysis, scan
 **Contact sheet**:
 A grid of one folder's textures on a checkerboard, shown beside the numbers.
 _Avoid_: Preview, atlas, thumbnail
+
+**Style inspection**:
+A visual study of how selected pixel references construct a look (clusters, edges, lighting and palette), with the artist judging what to apply to a redraw.
+_Avoid_: Style score, palette matching
+
+**Subject inspection**:
+A visual study of what makes a concept recognisable (shape, gaps, colour masses and landmarks) and what may disappear at the target size. The artist chooses what to preserve.
+_Avoid_: Automatic sprite conversion, object recognition
 
 **Outside-agent job**:
 A scrubbed brief, read-only run and checked report by a second agent that describes what the measurements show; its rules count only after the main agent's review.

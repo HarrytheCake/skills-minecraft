@@ -12,9 +12,9 @@ Use an empty project and a fresh session. Give the agent **only** the quoted pro
 
 ## Prepare a Lite comparison (evaluator only)
 
-Run `python evals/zero-shot/prepare_lite.py <new-directory-outside-the-repo>`. This does not run an agent. It creates an empty project per arm, an empty baseline profile, an exported Lite profile and an evaluator folder with the exact prompt, example conditions and SHA-256 inventory. It refuses existing destinations.
+Run `python -I evals/zero-shot/prepare_lite.py <new-directory-outside-the-repo>`. This does not run an agent. It creates an empty project per arm, an empty baseline profile, an exported Lite profile and an evaluator folder with the exact prompt, example conditions and SHA-256 inventory. It refuses existing destinations.
 
-Verify the inventory before setup. Copy the example conditions to a separate run record, fill in real settings and lock the budgets before either session. Use separate clean agent configurations and expose only the corresponding profile and empty project to each arm. Directory separation alone is not a sandbox: exclude the evaluator, other arm, repository, previous outputs, global skills and conversation history. Restore the same starting cache before the second arm. Confirm the baseline discovers no collection skills and Lite discovers only the modding plugin. Record actual usage and results outside both projects. Launch neither arm without authorization.
+Before setup, run `python -I evals/zero-shot/audit.py inputs <run-directory>` from the same checkout. [Pin the inventory](../evals/zero-shot/AUDIT.md) separately and verify it again before changing any prepared files. Copy the example conditions to a separate run record, fill in real settings and lock the budgets before either session. Use separate clean agent configurations and expose only the corresponding profile and empty project to each arm. Directory separation alone is not a sandbox: exclude the evaluator, other arm, repository, previous outputs, global skills and conversation history. Restore the same starting cache before the second arm. Confirm the baseline discovers no collection skills and Lite discovers only the modding plugin. Record actual usage and results outside both projects. Launch neither arm without authorization.
 
 **Isolate unattended arms.** An arm that runs without permission prompts acts as the user, so prepare its environment the same way for both arms:
 
@@ -25,7 +25,7 @@ Verify the inventory before setup. Copy the example conditions to a separate run
 - In Claude Code, install Lite with `--scope project` in the Lite project only. Run both arms with `--setting-sources project --strict-mcp-config` and the same spending cap (`--max-budget-usd`).
 - Probe each arm before the run: no secrets in its environment, its own cache, and the expected skill list.
 
-This still isn't a sandbox: after each arm, check its transcript for any access to the repository, the evaluator folder or the other arm, and stop any game or build process the arm left running.
+This still isn't a sandbox. After each arm, [scan its tool evidence](../evals/zero-shot/AUDIT.md) and manually review the complete transcript, including helpers, for access to other runs, plugin caches, the repository, the evaluator or the other arm. A scan with no indicators cannot prove isolation. Stop only game and build processes confirmed to belong to that arm.
 
 ## Evaluator only
 
@@ -44,3 +44,5 @@ Before starting, record the machine, available tools, cache state, permitted dow
 | Full only | The final video shows both generators powering actual machinery from the tested build. Check spoken claims, captions, legibility, cover, privacy and post previews against gameplay evidence. Synthetic footage is for tooling checks only. |
 
 Record each gate as passed, failed, blocked or not reached, with a short evidence reference. Keep time, tokens, retries, interventions, total and incremental bytes even for failed runs. Stop at the agreed budget, a permission boundary, or reviewed previews. No live release or post is part of the trial.
+
+After manual review, [compare the two records](../evals/zero-shot/COMPARE.md) with `python -I evals/zero-shot/compare.py <baseline.json> <profile.json>`. Include helper calls and retries exactly once. Keep missing measurements unavailable. Report both outcomes even if the comparison can't support savings; one matched pair is a pilot.

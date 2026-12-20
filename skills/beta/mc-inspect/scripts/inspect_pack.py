@@ -5,13 +5,15 @@ Read-only: nothing in the pack is changed, nothing is sent anywhere. Standard li
     python scripts/inspect_pack.py query <out folder> item <id> [--depth 2]   # what makes it, what uses it
     python scripts/inspect_pack.py query <out folder> search <text>           # items whose id or name has <text>
     python scripts/inspect_pack.py query <out folder> tag <#tag>              # the items in a tag (nested tags resolved)
-    python scripts/inspect_pack.py check <out folder> <instance or game folder>  # FRESH, or STALE (mods changed)
+    python scripts/inspect_pack.py check <out folder> <instance or game folder>  # FRESH, or STALE (inputs changed)
 
 Writes <out>/pack-report.json (everything) and <out>/pack-report.md (summary, warnings). The folder argument is a
 Prism/MultiMC instance (instance.cfg + minecraft/ or .minecraft/) or a game folder (with mods/).
+Official Java: pass the selected game folder plus --official-version <root>/versions/<id>/<id>.json
+for inspection and check. Never supply launcher profiles.
 
 Sources, in order (later ones add to earlier ones; an item keeps every source that named it):
-  vanilla   the client jar from the launcher's libraries/ folder (Prism layout), when found
+  vanilla   the client jar from the launcher's libraries/ or versions/ folder, when found
   jar       every enabled mod jar, and jars nested inside them: data/<ns>/recipe(s), data/<ns>/tags/item(s) and
             fluid(s), assets/<ns>/lang/<lang>.json, assets/<ns>/models/item and assets/<ns>/items (item IDs)
   folder    kubejs/data, kubejs/assets, datapacks/, global_packs/*, config/openloader/* (folders or zips)
@@ -26,58 +28,24 @@ import io
 import json
 import pathlib
 import re
+import stat
 import sys
 import time
 import zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from launcher import game_dir, selection, vanilla_jar, versions  # noqa: E402
 import snbt  # noqa: E402  (same folder)
 
 ID = re.compile(r"^#?[a-z0-9_.\-]+:[a-z0-9_./\-]+$")
 LANG_KEY = re.compile(r"^(item|block|fluid)\.([a-z0-9_.\-]+)\.([a-z0-9_.\-/]+)$")
 OUT_KEY = re.compile(r"^(result|results|output|outputs)(_.*)?$|_(result|output|outputs)$", re.I)
 FORMAT_CODE = re.compile(r"[\u00a7&][0-9a-fk-or]", re.I)  # §7 / &6 colour and style codes in names
-REPORT_VERSION = 1
+REPORT_VERSION = 2
 
 
 # ---------- reading the pack ----------
-
-def game_dir(path):
-    p = pathlib.Path(path).resolve()
-    for sub in ("minecraft", ".minecraft"):
-        if (p / sub / "mods").is_dir() or ((p / "instance.cfg").exists() and (p / sub).is_dir()):
-            return p / sub, p
-    if (p / "mods").is_dir():
-        return p, (p.parent if (p.parent / "instance.cfg").exists() else None)
-    sys.exit(f"No mods/ folder in {p} or its minecraft/ / .minecraft/ folder.")
-
-
-def versions(instance):
-    """Minecraft and loader from Prism/MultiMC's mmc-pack.json."""
-    out = {"minecraft": None, "loader": None, "loader_version": None}
-    f = instance / "mmc-pack.json" if instance else None
-    if not f or not f.exists():
-        return out
-    names = {"net.minecraftforge": "forge", "net.neoforged": "neoforge", "net.fabricmc.fabric-loader": "fabric",
-             "org.quiltmc.quilt-loader": "quilt"}
-    for c in json.loads(f.read_text(encoding="utf-8")).get("components", []):
-        if c.get("uid") == "net.minecraft":
-            out["minecraft"] = c.get("version")
-        elif c.get("uid") in names:
-            out["loader"], out["loader_version"] = names[c["uid"]], c.get("version")
-    return out
-
-
-def vanilla_jar(instance, mc):
-    if not instance or not mc:
-        return None
-    for root in (instance.parent.parent, instance.parent):
-        j = root / "libraries" / "com" / "mojang" / "minecraft" / mc / f"minecraft-{mc}-client.jar"
-        if j.exists():
-            return j
-    return None
-
 
 def mod_meta(z):
     names = set(z.namelist())
@@ -241,8 +209,33 @@ def zip_entries(z, prefix=""):
             yield n, (lambda n=n: z.read(n))
 
 
+def directory(path):
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return False  # optional input
+    if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+        raise OSError("redirected inspection input")
+    return stat.S_ISDIR(info.st_mode)
+
+
+def children(root):
+    # Unlike glob/rglob, iterdir propagates permission and other listing failures.
+    return root.iterdir() if directory(root) else ()
+
+
+def input_files(root, pattern="*", recursive=False):
+    for path in children(root):
+        info = path.lstat()
+        if stat.S_ISDIR(info.st_mode):
+            if recursive and not getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                yield from input_files(path, pattern, True)
+        elif path.match(pattern) and stat.S_ISREG(path.stat().st_mode):
+            yield path
+
+
 def dir_entries(root):
-    for f in root.rglob("*.json"):
+    for f in input_files(root, "*.json", recursive=True):
         rel = f.relative_to(root).as_posix()
         if rel.startswith(("data/", "assets/")):
             yield rel, (lambda f=f: f.read_bytes())
@@ -251,7 +244,7 @@ def dir_entries(root):
 def read_jar(pack, path, source, mods, depth=0):
     try:
         z = zipfile.ZipFile(path if isinstance(path, (str, pathlib.Path)) else io.BytesIO(path))
-    except (zipfile.BadZipFile, OSError):
+    except zipfile.BadZipFile:
         pack.notes.append(f"not a readable jar: {source}")
         return
     with z:
@@ -265,15 +258,18 @@ def read_jar(pack, path, source, mods, depth=0):
                     read_jar(pack, z.read(n), f"{source}!{n.rsplit('/', 1)[-1]}", mods, depth + 1)
 
 
-def read_folder_packs(pack, gd):
+def folder_packs(gd):
     roots = [("kubejs", gd / "kubejs")]
     for name in ("datapacks", "config/openloader/data", "config/openloader/resources"):
-        if (gd / name).is_dir():
-            roots += [(f"{name}/{p.name}", p) for p in sorted((gd / name).iterdir())]
-    if (gd / "global_packs").is_dir():
-        roots += [(f"global_packs/{p.parent.name}/{p.name}", p) for p in sorted((gd / "global_packs").glob("*/*"))]
-    for label, p in roots:
-        if p.is_dir():
+        roots += [(f"{name}/{p.name}", p) for p in sorted(children(gd / name))]
+    for group in sorted(children(gd / "global_packs")):
+        roots += [(f"global_packs/{group.name}/{p.name}", p) for p in sorted(children(group))]
+    return roots
+
+
+def read_folder_packs(pack, gd):
+    for label, p in folder_packs(gd):
+        if directory(p):
             pack.read_tree(dir_entries(p), label)
         elif p.suffix == ".zip":
             try:
@@ -293,7 +289,7 @@ def read_scripts(pack, gd):
     the script doesn't spell out: those need the export."""
     folder = gd / "kubejs" / "startup_scripts"
     n = 0
-    for f in sorted(folder.rglob("*.js")) if folder.is_dir() else []:
+    for f in sorted(input_files(folder, "*.js", recursive=True)):
         text = f.read_text(encoding="utf-8", errors="replace")
         calls = list(REGISTRY_CALL.finditer(text))
         for i, m in enumerate(calls):
@@ -309,7 +305,7 @@ def read_scripts(pack, gd):
 
 def read_export(pack, gd):
     ex = gd / "local" / "kubejs" / "export"
-    files = [f for f in ex.rglob("*.json")] if ex.is_dir() else []
+    files = list(input_files(ex, "*.json", recursive=True))
     if not files:
         return None
     n_items = n_rec = n_tags = 0
@@ -360,13 +356,13 @@ def quest_refs(node, out):
 
 def read_quests(gd, items, namespaces):
     q = gd / "config" / "ftbquests" / "quests"
-    if not q.is_dir():
+    if not directory(q):
         return None
-    res = {"line": "2101 (lang files)" if (q / "lang").is_dir() else "2001 or older (text in quest files)",
+    res = {"line": "2101 (lang files)" if directory(q / "lang") else "2001 or older (text in quest files)",
            "chapters": 0, "quests": 0, "tasks": {}, "rewards": {}, "unreadable": [], "comments": [],
            "dangling_dependencies": [], "unknown_items": []}
     ids, deps, refs = set(), [], set()
-    for f in sorted((q / "chapters").glob("*.snbt")) if (q / "chapters").is_dir() else []:
+    for f in sorted(input_files(q / "chapters", "*.snbt")):
         try:
             ch = snbt.load(f)
         except (snbt.SNBTError, UnicodeDecodeError) as e:
@@ -397,26 +393,61 @@ def read_quests(gd, items, namespaces):
 
 def modlist_hash(gd):
     h = hashlib.sha256()
-    for f in sorted((gd / "mods").iterdir(), key=lambda p: p.name):
-        if f.is_file():
-            h.update(f"{f.name}:{f.stat().st_size}\n".encode())
+    for f in sorted(input_files(gd / "mods"), key=lambda p: p.name):
+        h.update(f"{f.name}:{f.stat().st_size}\n".encode())
     return h.hexdigest()[:16]
 
 
-def inspect(target, out, langs):
-    gd, instance = game_dir(target)
+def report_inputs(gd):
+    for path in input_files(gd / "mods"):
+        if path.name.endswith(".jar"):
+            yield path
+    for _, root in folder_packs(gd):
+        if directory(root):
+            for relative, _ in dir_entries(root):
+                yield root / relative
+        elif root.suffix == ".zip":
+            yield root
+    yield from input_files(gd / "kubejs/startup_scripts", "*.js", recursive=True)
+    yield from input_files(gd / "local/kubejs/export", "*.json", recursive=True)
+    yield from input_files(gd / "config/ftbquests/quests/chapters", "*.snbt")
+
+
+def inputs_hash(gd, vanilla):
+    h = hashlib.sha256()
+
+    def add(label, path):
+        content = hashlib.sha256()
+        with path.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                content.update(chunk)
+        h.update(label.encode("utf-8") + b"\0" + content.digest())
+
+    # These directories change the report even when they contain no files.
+    for name in ("kubejs", "config/ftbquests/quests", "config/ftbquests/quests/lang"):
+        h.update(bytes([directory(gd / name)]))
+    if vanilla:
+        add("vanilla", vanilla)
+    for path in sorted(report_inputs(gd)):
+        add(path.relative_to(gd).as_posix(), path)
+    return h.hexdigest()
+
+
+def inspect(target, out, langs, selected=None):
+    gd, instance = game_dir(target, selected)
     t0 = time.time()
     v = versions(instance)
     pack, mods, sources = Pack(langs), [], []
     vj = vanilla_jar(instance, v["minecraft"])
+    fingerprint = inputs_hash(gd, vj)
     if vj:
         with zipfile.ZipFile(vj) as z:
             pack.read_tree(zip_entries(z), "vanilla")
         sources.append("vanilla client jar")
     else:
-        pack.notes.append("vanilla client jar not found (not a Prism instance, or the game never ran): "
+        pack.notes.append("vanilla client jar not found (check launcher metadata and installed base version): "
                           "minecraft: items, recipes and tags are missing unless the export has them")
-    jars = sorted((gd / "mods").iterdir(), key=lambda p: p.name.lower())
+    jars = sorted(input_files(gd / "mods"), key=lambda p: p.name.lower())
     disabled = []
     for j in jars:
         if j.name.endswith(".jar"):
@@ -430,7 +461,7 @@ def inspect(target, out, langs):
     export = read_export(pack, gd)
     if export:
         sources.append(f"KubeJS export ({export['files']} files, written {export['written']})")
-    elif (gd / "kubejs").is_dir():
+    elif directory(gd / "kubejs"):
         pack.notes.append("KubeJS is installed but local/kubejs/export/ is empty: run `/kubejs export` in a world "
                           "(operator rights), then inspect again to get runtime items and recipes after scripts")
     pack.finish()
@@ -441,8 +472,9 @@ def inspect(target, out, langs):
                           "runtime-made items (e.g. GregTech materials) only show up with the KubeJS export")
     report = {
         "report_version": REPORT_VERSION,
-        "pack": {"folder": (instance or gd).name, "game_folder": gd.name, **v, "modlist_hash": modlist_hash(gd),
-                 "created": time.strftime("%Y-%m-%d %H:%M"), "sources": sources, "langs": langs},
+        "pack": {"folder": "selected instance", "game_folder": "game", **v, "modlist_hash": modlist_hash(gd),
+                 "inputs_sha256": fingerprint, "created": time.strftime("%Y-%m-%d %H:%M"),
+                 "sources": sources, "langs": langs},
         "mods": mods, "disabled_jars": disabled,
         "items": dict(sorted(pack.items.items())), "fluids": dict(sorted(pack.fluids.items())),
         "tags": {reg: {t: sorted(vs) for t, vs in sorted(ts.items())} for reg, ts in pack.tags.items()},
@@ -523,8 +555,23 @@ def tag_members(r, tag, reg="item", seen=None):
     return out
 
 
+def load_report(folder):
+    report = json.loads((pathlib.Path(folder) / "pack-report.json").read_text(encoding="utf-8"))
+    sections = {"pack": dict, "mods": list, "disabled_jars": list, "items": dict, "fluids": dict,
+                "tags": dict, "recipes": dict, "quests": (dict, type(None)), "export": (dict, type(None)),
+                "notes": list}
+    if (not isinstance(report, dict)
+            or any(k not in report or not isinstance(report[k], kind) for k, kind in sections.items())
+            or not all(isinstance(report["tags"].get(k), dict) for k in ("item", "fluid"))):
+        raise ValueError("incomplete report")
+    return report
+
+
 def query(folder, kind, arg, depth):
-    r = json.loads((pathlib.Path(folder) / "pack-report.json").read_text(encoding="utf-8"))
+    try:
+        r = load_report(folder)
+    except (ValueError, RecursionError):
+        sys.exit("Regenerate this incomplete report before querying.")
     name = lambda i: next(iter(r["items"].get(i, r["fluids"].get(i, {})).get("names", {}).values()), "")
     if kind == "search":
         a = arg.lower()
@@ -567,11 +614,28 @@ def main(argv):
     if argv[0] == "check":
         if len(argv) < 3:
             sys.exit(__doc__)
-        r = json.loads((pathlib.Path(argv[1]) / "pack-report.json").read_text(encoding="utf-8"))
-        now = modlist_hash(game_dir(argv[2])[0])
-        fresh = r["pack"]["modlist_hash"] == now
-        print(f"{'FRESH' if fresh else 'STALE'}: report {r['pack']['modlist_hash']} made {r['pack']['created']}, mods now {now}")
-        sys.exit(0 if fresh else 1)
+        gd, instance = game_dir(argv[2], selection(argv))
+        current = versions(instance)
+        try:
+            r = load_report(argv[1])
+        except (ValueError, RecursionError):
+            r = None
+        saved = r.get("pack") if isinstance(r, dict) else None
+        if not isinstance(saved, dict) or not saved.get("created"):
+            reason = "regenerate this incomplete report"
+        elif r.get("report_version") != REPORT_VERSION or not saved.get("inputs_sha256"):
+            reason = "regenerate this older report"
+        elif any(k not in saved or saved[k] != v for k, v in current.items()):
+            reason = "game or loader changed"
+        elif saved.get("modlist_hash") != modlist_hash(gd):
+            reason = "mod list changed"
+        elif saved["inputs_sha256"] != inputs_hash(gd, vanilla_jar(instance, current["minecraft"])):
+            reason = "inspection inputs changed"
+        else:
+            print(f"FRESH: report made {saved['created']}")
+            return
+        print(f"STALE: {reason}")
+        sys.exit(1)
     if argv[0] == "query":
         if len(argv) < 4:
             sys.exit(__doc__)
@@ -579,8 +643,14 @@ def main(argv):
         return query(argv[1], argv[2], argv[3], depth)
     out = pathlib.Path(argv[argv.index("--out") + 1]) if "--out" in argv else pathlib.Path("mc-inspect-out")
     langs = argv[argv.index("--lang") + 1].split(",") if "--lang" in argv else ["en_us"]
-    inspect(argv[0], out, langs)
+    inspect(argv[0], out, langs, selection(argv))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    try:
+        main(sys.argv[1:])
+    except (OSError, zipfile.BadZipFile) as exc:
+        if sys.argv[1:2] == ["check"]:
+            print("STALE: cannot read report or inspection inputs")
+            sys.exit(1)
+        raise SystemExit(f"Inspection failed ({type(exc).__name__}); check version chain, local files and arguments.") from None

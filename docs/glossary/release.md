@@ -18,6 +18,10 @@ _Avoid_: Edge case, failing test
 A generated first project (the bundled standalone Fabric one, or a loader's own generator); a compiled starter proves neither loading nor gameplay.
 _Avoid_: Template, scaffold (that is the action), boilerplate
 
+**Self-test attempt**:
+One instrumented run with its own identity, side, expected assertions, fresh results and actual exit status. A retry is a new attempt.
+_Avoid_: PASS line, gameplay proof
+
 **Runtime jar**:
 The jar a clean project build produces for players, as opposed to a sources jar or a smoke jar.
 _Avoid_: Build, artifact (alone), output
@@ -47,6 +51,12 @@ _Avoid_: Error, failure (alone)
 **Release brief**:
 The local hand-over from a release to Full work: release, supported builds, public link, verified highlights, approved media, sources.
 _Avoid_: Press kit, summary
+
+**Take**:
+One continuous recording from an identified build and source, with a known duration and audio state. A camera timeline is a plan for a take, not footage.
+
+**Camera export**:
+A silent take sampled at fixed camera times. The world simulation can advance independently. A real-time preview recording instead keeps the timestamps of the frames it receives.
 
 ### Going live
 

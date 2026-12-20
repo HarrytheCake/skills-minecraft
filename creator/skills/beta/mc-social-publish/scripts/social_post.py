@@ -93,12 +93,77 @@ def sau_call(executable, args):
         raise ValueError(f'sau {args[1]} failed; check the account and any pending delivery privately') from None
 
 
+def read_receipt(pending):
+    path = pending.with_suffix('.json')
+    if not path.exists():
+        return None
+    record = json.loads(path.read_text(encoding='utf-8'))
+    if (not isinstance(record, dict) or record.get('key') != pending.stem
+            or record.get('status') not in ('scheduled', 'published')
+            or not isinstance(record.get('id'), str) or not record['id'].strip()
+            or set(record) - {'key', 'status', 'id', 'evidence'}
+            or ('evidence' in record and record['evidence'] != 'operator-confirmed')):
+        raise ValueError('invalid receipt; reconcile the original submission')
+    return record
+
+
+def destination(post):
+    return hashlib.sha256(json.dumps([post['platform'], post['account']]).encode()).hexdigest()
+
+
+def reserve(pending, post):
+    pending.parent.mkdir(parents=True, exist_ok=True)
+    check_pending(pending, post)
+    with pending.open('x', encoding='ascii') as stream:
+        stream.write(destination(post))
+
+
+def prior(pending, post):
+    record = read_receipt(pending)
+    if record:
+        if (('provider' in post) != ('evidence' in record)
+                or (record['status'] == 'scheduled' and post['when'] == 'now')):
+            raise ValueError('receipt does not match this route or timing')
+        return record
+    if pending.exists():
+        return None  # reconcile this exact job, including old empty markers
+    # A new preview digest must not bypass a lost reply on the same account.
+    try:
+        pending.parent.stat()
+    except FileNotFoundError:
+        return None  # first use; create state only after successful preflight
+    check_pending(pending, post)
+    return None
+
+
+def check_pending(pending, post):
+    account_hash = destination(post)
+    for other in pending.parent.iterdir():  # glob suppresses listing failures
+        if not other.match('*.pending'):
+            continue
+        saved = other.read_text(encoding='ascii')
+        if re.fullmatch('[0-9a-f]{64}', saved) and saved != account_hash:
+            continue
+        previous = read_receipt(other)
+        if not previous or previous['status'] != 'published':
+            raise ValueError(f'reconcile pending job {other.stem} before starting another submission')
+
+
+def save_receipt(pending, previous, record):
+    if previous and previous['id'] != record['id']:
+        raise ValueError('post ID changed; reconcile the scheduled job')
+    # One writer. A stop during the write leaves the pending marker or old schedule intact.
+    with tempfile.NamedTemporaryFile(dir=pending.parent, mode='w', encoding='utf-8', delete=False) as stream:
+        json.dump(record, stream)
+    Path(stream.name).replace(pending.with_suffix('.json'))
+    return record
+
+
 def provider_delivery(job, post, key, args):
-    state = args.state
-    pending = state / (key + '.pending')
-    receipt = state / (key + '.json')
-    if receipt.exists():
-        return json.loads(receipt.read_text(encoding='utf-8'))
+    pending = args.state / (key + '.pending')
+    previous = prior(pending, post)
+    if previous and (not args.confirmed or previous['status'] == 'published'):
+        return previous
     if args.confirmed:
         status, remote = args.confirmed
         if (not pending.is_file() or status not in ('scheduled', 'published')
@@ -106,9 +171,7 @@ def provider_delivery(job, post, key, args):
                 or not re.fullmatch(r'[\w.-]{1,200}', remote)):
             raise ValueError('expected a pending job and independently confirmed status and post ID')
         record = dict(key=key, status=status, id=remote, evidence='operator-confirmed')
-        with receipt.open('x', encoding='utf-8') as stream:
-            json.dump(record, stream)
-        return record
+        return save_receipt(pending, previous, record)
     if pending.exists():
         return dict(key=key, status='pending', action='check remote status only; do not upload again')
     if args.verified_account != post['account']:
@@ -127,14 +190,12 @@ def provider_delivery(job, post, key, args):
                        '--title=' + post['title'], '--desc=' + post['text'] + '\n\n' + post['release_url']]
             if post['platform'] == 'youtube':
                 command.append('--visibility=public')
-            state.mkdir(parents=True, exist_ok=True)
-            pending.touch(exist_ok=False)
+            reserve(pending, post)
             sau_call(exe, command)
         return dict(key=key, status='pending', action='verify in the platform dashboard')
     if not args.handoff:
         raise ValueError('AiToEarn requires --handoff to the authorized MCP client')
-    state.mkdir(parents=True, exist_ok=True)
-    pending.touch(exist_ok=False)
+    reserve(pending, post)
     return dict(key=key, status='reserved', action='one MCP handoff; not uploaded', post=post)
 
 
@@ -145,30 +206,28 @@ def deliver(job, post, key, approved, state, adapter):
             or adapter.resolve().is_relative_to(job.parent.resolve())):
         raise ValueError('select a trusted adapter outside staging by absolute Python file path')
     pending = state / (key + '.pending')
-    receipt = state / (key + '.json')
-    if receipt.exists():
-        return json.loads(receipt.read_text(encoding='utf-8'))
+    previous = prior(pending, post)
+    if previous and previous['status'] == 'published':
+        return previous
     request = {'key': key, 'post': post}
     account = adapter_call(adapter, dict(request, action='check'))
     if account != {'platform': post['platform'], 'account': post['account'], 'ready': True}:
         raise ValueError('adapter is not ready for the approved destination')
-    state.mkdir(parents=True, exist_ok=True)
-    if not pending.exists():
+    if not previous and not pending.exists():
         with tempfile.TemporaryDirectory() as tmp:
             stage_media(job, post, Path(tmp))
-            # The exclusive marker outlives a timeout: subsequent runs only query status.
-            pending.touch(exist_ok=False)
+            reserve(pending, post)
             adapter_call(adapter, dict(request, action='publish', media_dir=tmp))
     result = adapter_call(adapter, dict(request, action='status'))
-    expected = {'published'} if post['when'] == 'now' else {'scheduled', 'published'}
+    status = result.get('status')
+    if result.get('key') == key and status in ('accepted', 'moderating'):
+        raise ValueError(f'unconfirmed delivery ({status}); check status only, not a publication')
+    expected = ('published',) if post['when'] == 'now' else ('scheduled', 'published')
     remote = result.get('id')
-    if (result.get('key') != key or result.get('status') not in expected
+    if (set(result) != {'key', 'id', 'status'} or result['key'] != key or status not in expected
             or not isinstance(remote, str) or not remote.strip()):
         raise ValueError('unconfirmed delivery; rerun to check status only, not to repost')
-    record = {'key': key, 'id': remote, 'status': result['status']}
-    with receipt.open('x', encoding='utf-8') as stream:
-        json.dump(record, stream)
-    return record
+    return save_receipt(pending, previous, result)
 
 
 def main():
@@ -205,4 +264,5 @@ def main():
 
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
     main()

@@ -13,8 +13,8 @@ class PngError(Exception):
     pass
 
 
-def read_png(path_or_bytes):
-    """Return (width, height, rows of (r, g, b, a) tuples) from a file path or the file's bytes."""
+def read_png(path_or_bytes, *, max_side=None):
+    """Return width, height, RGBA rows. For bounded inspection pass size-limited bytes and max_side."""
     data = path_or_bytes if isinstance(path_or_bytes, (bytes, bytearray)) else pathlib.Path(path_or_bytes).read_bytes()
     if not data.startswith(PNG_SIG):
         raise PngError("not a PNG file")
@@ -22,10 +22,26 @@ def read_png(path_or_bytes):
     width = height = depth = ctype = interlace = None
     while pos < len(data):
         length, kind = struct.unpack(">I4s", data[pos:pos + 8])
+        if max_side is not None:
+            end = pos + 8 + length
+            if end + 4 > len(data) or zlib.crc32(data[pos + 4:end]) != int.from_bytes(data[end:end + 4], 'big'):
+                raise PngError('truncated or corrupt PNG chunk')
+            if (pos == 8) != (kind == b'IHDR') or len(idat) > 8192:
+                raise PngError('invalid header or too many data chunks')
+            if kind == b'PLTE' and (not 0 < length <= 768 or length % 3):
+                raise PngError('invalid PNG palette')
+            if kind == b'acTL' or (kind == b'tRNS' and (ctype != 3 or length > 256)):
+                raise PngError('export a single RGBA frame for animation or keyed transparency')
         chunk = data[pos + 8:pos + 8 + length]
         pos += 12 + length
         if kind == b"IHDR":
-            width, height, depth, ctype, _, _, interlace = struct.unpack(">IIBBBBB", chunk)
+            width, height, depth, ctype, compression, filtering, interlace = struct.unpack(">IIBBBBB", chunk)
+            if max_side is not None:
+                if not (1 <= width <= max_side and 1 <= height <= max_side):
+                    raise PngError(f'expected 1..{max_side} pixels per side')
+                depths = {0: (1, 2, 4, 8, 16), 3: (1, 2, 4, 8)}
+                if compression or filtering or interlace > 1 or depth not in depths.get(ctype, (8, 16)):
+                    raise PngError('unsupported PNG header')
         elif kind == b"PLTE":
             palette = [tuple(chunk[i:i + 3]) for i in range(0, len(chunk), 3)]
         elif kind == b"tRNS":
@@ -37,8 +53,22 @@ def read_png(path_or_bytes):
     channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}.get(ctype)
     if channels is None:
         raise PngError(f"unknown colour type {ctype}")
-    raw = zlib.decompress(b"".join(idat))
+    adam7 = ((0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4), (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2))
     bits = depth * channels
+    if max_side is None:
+        raw = zlib.decompress(b"".join(idat))
+    else:
+        if kind != b'IEND' or length or (ctype == 3 and not palette):
+            raise PngError('incomplete PNG')
+        size = 0
+        for x0, y0, dx, dy in adam7 if interlace else ((0, 0, 1, 1),):
+            w, h = len(range(x0, width, dx)), len(range(y0, height, dy))
+            if w:
+                size += h * (1 + (w * bits + 7) // 8)
+        decoder = zlib.decompressobj()
+        raw = decoder.decompress(b''.join(idat), size + 1)
+        if len(raw) != size or not decoder.eof or decoder.unused_data:
+            raise PngError('wrong PNG data length')
     bpp = max(1, bits // 8)
 
     def unfilter(i, w, h):
@@ -46,6 +76,8 @@ def read_png(path_or_bytes):
         rows, prev = [], bytearray(stride)
         for _ in range(h):
             f, line = raw[i], bytearray(raw[i + 1:i + 1 + stride])
+            if max_side is not None and f > 4:
+                raise PngError('invalid scanline filter')
             i += 1 + stride
             for x in range(stride):
                 a = line[x - bpp] if x >= bpp else 0
@@ -100,7 +132,7 @@ def read_png(path_or_bytes):
         return width, height, [pixels(line, width) for line in rows]
     out = [[(0, 0, 0, 0)] * width for _ in range(height)]
     i = 0
-    for x0, y0, dx, dy in ((0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4), (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2)):
+    for x0, y0, dx, dy in adam7:
         w, h = (width - x0 + dx - 1) // dx, (height - y0 + dy - 1) // dy
         if w <= 0 or h <= 0:
             continue

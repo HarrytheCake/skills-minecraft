@@ -7,7 +7,7 @@ metadata:
 
 # From idea to first mod jar
 
-**Beta:** host-led add-on checks and one bundled Fabric Java starter. The initializer compiles against Fabric Loader; the Gradle build and gameplay are *(unchecked)*. Uses Fabric Loader metadata, Fabric Loom and the Gradle Wrapper. No installer, wrapper binary or game files included.
+**Beta:** host-led add-on checks and one bundled Fabric Java starter. The generated Fabric Loader initializer passed a clean offline Fabric Loom build with cached dependencies. Gradle Wrapper generation and gameplay remain *(unchecked)*. No installer, wrapper binary or game files included.
 
 **Extending another mod?** For a required host such as [Create](https://github.com/Creators-of-Create/Create), follow [the add-on route](ADDONS.md) instead of steps 1–6. Inspect the host's actual jar, API and loader constraints before choosing the stack. The bundled generator and its doctor target standalone Fabric only.
 

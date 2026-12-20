@@ -19,8 +19,8 @@
 
 | 版本 | 当前代码中的插件 | 技能总数 | 其中 Beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.20.0](.claude-plugin/plugin.json) | 28 | 14 |
-| **Full** | [`mc-modding` 0.20.0](.claude-plugin/plugin.json) + [`mc-creator` 0.16.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
+| **Lite** | [`mc-modding` 0.21.0](.claude-plugin/plugin.json) | 28 | 14 |
+| **Full** | [`mc-modding` 0.21.0](.claude-plugin/plugin.json) + [`mc-creator` 0.17.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
 
 <!-- AUTO:profiles:end -->
 
@@ -123,18 +123,27 @@ python scripts/export_profile.py full --out ../mc-full
 
 </details>
 
+### 可选的配套技能
+
+开发模组时，通用工程任务推荐搭配 [mattpocock/skills](https://github.com/mattpocock/skills)（MIT）。比如，用 `diagnosing-bugs` 定位回归问题，再用 `tdd` 先写一个能复现问题的失败测试，然后修复。还可以用 `domain-modeling` 统一项目术语，用 `writing-for-agents` 编写 `AGENTS.md`，用 `pr` 撰写拉取请求说明。
+
+Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpocock/skills`，按需选择技能并勾选 `setup-matt-pocock-skills`，然后在智能体中为每个仓库运行一次 `/setup-matt-pocock-skills`。
+
 ## 验证情况
 
 | 功能 | 已验证 | 尚未验证 |
 |---|---|---|
 | Claude Code | 本地市场安装、技能触发、从 Full 退回 Lite | 其他客户端的插件安装 |
 | 文件夹导出 | Lite 和 Full 的文件清单、独立脚本 | 每个下游智能体的自动触发 |
-| Fabric 发布 | 仅依赖 Loader 的编译检查、Wrapper 校验样例、GitHub 和 Modrinth 离线发布记录比对 | Gradle 全新构建、实机玩法与线上发布 |
+| 启动器查找 | Windows 便携版 Prism 和官方启动器目录标记；用模拟数据验证自定义游戏目录和版本继承 | 官方启动器实机版本选择、其他 MultiMC 分支和非 Windows 默认目录 |
+| Fabric 模板与发布 | 使用缓存依赖离线运行 Gradle `clean build`、校验 jar、用样例检查 Wrapper 版本和校验值、比对 GitHub 和 Modrinth 离线发布记录 | 生成 Wrapper、无缓存环境搭建、实机玩法与线上发布 |
+| 开发客户端与移植工具 | 模拟前台进程、Java 自测程序、模拟 Windows 调用和虚构映射 | Minecraft 客户端 tick 回调、实机[窗口截图](skills/dev/mc-dev-client-test/WINSHOT.md)和移植后 Mixin 的实际注入效果 |
 | 附属模组发布 | 用真实的 Create 6.0.10 jar 核对 NeoForge 附属模组元数据；Forge 与 NeoForge 测试样例 | 线上发布 |
-| 短片制作 | 模拟录制、剪辑、字幕时间轴及黑屏、画面冻结和静音检测 | 游戏实机录制、编辑器预览与人工内容审核 |
+| 录制 | 在 Windows 上用 [OBS 窗口采集（Window Capture）](creator/skills/beta/mc-recording/OBS.md) 实录 Minecraft 画面和游戏音频 | OBS 游戏采集（Game Capture）、ImmersiveCinematics 实机预览与游戏内原生镜头导出 |
+| 短片制作 | 模拟录制、剪辑、字幕时间轴及黑屏、画面冻结和静音检测 | 编辑器预览与人工内容审核 |
 | 封面 | 在模拟画面上排版中英文标题，生成 JPEG 大图和小样 | 图像生成服务与模型 |
 | 旁白 | Windows 本地语音（en-US、zh-TW）、WAV 时间对齐与混音 | 发音听审、zh-CN 语音合成 |
-| 社交平台 | 离线预览、模拟提交、超时与防重复 | 真实账号的上传和审核结果 |
+| 社交平台 | [离线演练](tests/test_distribution.py)：两个账号分别预览和批准，模拟审核、失败重试和定时发布，均未重复提交 | 真实账号的上传和审核结果 |
 
 详细范围见[验证记录](docs/PLAN.md)。在 [Issues](https://github.com/HarrytheCake/skills-minecraft/issues) 反馈问题时，请注明智能体、安装方式、游戏版本和加载器，并删除日志中的个人信息。
 
@@ -162,10 +171,10 @@ python scripts/export_profile.py full --out ../mc-full
 | 技能 | 什么时候用 |
 |---|---|
 | [`mc-intake`](skills/dev/mc-intake/SKILL.md) | 智能体第一次接触某个 Minecraft 项目，或者请求里没说版本和加载器 |
-| [`mc-porting`](skills/dev/mc-porting/SKILL.md) | 把模组移植到别的 Minecraft 版本或加载器，或者代码换了版本就出错 |
-| [`mc-dev-client-test`](skills/dev/mc-dev-client-test/SKILL.md) | 核对游戏内行为及本次客户端、专用服务器自测结果，确认测试文件未变更 |
+| [`mc-porting`](skills/dev/mc-porting/SKILL.md) | 跨版本或加载器移植模组，使用[本地 Yarn 与 Mojang 映射检查 Mixin 字符串](skills/dev/mc-porting/MIXIN-STRINGS.md) |
+| [`mc-dev-client-test`](skills/dev/mc-dev-client-test/SKILL.md) | 验证游戏内行为、[运行开发客户端](skills/dev/mc-dev-client-test/SMOKE.md)、截取游戏窗口，另行核对已安装 jar 本次客户端和专用服务器的测试证据 |
 | [`mc-crash-diagnosis`](skills/dev/mc-crash-diagnosis/SKILL.md) | 游戏崩溃、Mixin 注入失败、模组加载不了，或者模组之间冲突 |
-| [`mc-instance`](skills/dev/mc-instance/SKILL.md) | 查看或修改 Prism Launcher 实例：模组、配置、日志 |
+| [`mc-instance`](skills/dev/mc-instance/SKILL.md) | 核对 [Prism、MultiMC 和官方 Java 版启动器实例](skills/dev/mc-instance/LAUNCHERS.md)中的模组、配置和日志 |
 | [`mc-licence-check`](skills/dev/mc-licence-check/SKILL.md) | 要发布、打包、移植或借用别人的模组、代码、美术素材或文本 |
 | [`mc-library-choice`](skills/dev/mc-library-choice/SKILL.md) | 按需求选择加载器 API、前置库或整合包工具，核对当前可用性 |
 | [`mc-resource-pack`](skills/dev/mc-resource-pack/SKILL.md) | 检查资源包或模组 jar 中缺失的贴图、模型、精灵图、声音和语言文件 |
@@ -188,7 +197,7 @@ python scripts/export_profile.py full --out ../mc-full
 | 技能 | 什么时候用 |
 |---|---|
 | [`mc-workflow`](skills/beta/mc-workflow/SKILL.md) | 协调发布准备、从中断处恢复，检查哪些产物需要重新构建 |
-| [`mc-environment`](skills/beta/mc-environment/SKILL.md) | 核对项目版本、本机 JDK、Gradle 和启动器报告，估算下载量与磁盘占用 |
+| [`mc-environment`](skills/beta/mc-environment/SKILL.md) | 查找标准安装和便携版实例，核对 Java 和 Gradle 版本要求，估算下载量与磁盘占用 |
 | [`mc-scaffold`](skills/beta/mc-scaffold/SKILL.md) | 为附属模组选择兼容的前置版本并核对成品依赖，或生成独立的 Fabric Java 项目 |
 | [`mc-release`](skills/beta/mc-release/SKILL.md) | 筹备首次发布，用已测试的单版本 Fabric jar，或连同已测试前置模组的 Forge / NeoForge 附属模组，核对 GitHub 或 Modrinth 发布记录快照和独立下载的文件 |
 | [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | 在不同界面尺寸和语言下设计屏幕、菜单和 HUD |
@@ -198,7 +207,7 @@ python scripts/export_profile.py full --out ../mc-full
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | 编写项目 README 和模组发布页，添加 GitHub 徽章、自动更新兼容性表，检查本地链接及翻译 |
 | [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | 自动构建模组，检查发布配置，发布到 GitHub、Modrinth 或 CurseForge |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | 用 packwiz 导出 `.mrpack`，测试令牌并核对已发布的整合包 |
-| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | 只读检查前置模组元数据与 Java API 签名，在本地 jar 中查找物品参考，查询整合包 ID、配方、任务、贴图和多方块定义 |
+| [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | 只读检查游戏和加载器版本、前置模组元数据与 Java API 签名、本地 jar 中的物品参考、整合包 ID、配方、任务、贴图和多方块定义。[对比像素画风格，查看概念图缩小后会丢失哪些细节](skills/beta/mc-inspect/VISUAL.md)。 |
 | [`mc-quests`](skills/beta/mc-quests/SKILL.md) | 编辑 FTB 任务书，自动布局、三方合并并检查引用 |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | 在试玩前模拟进度、掉落率、难度和经济系统 |
 
@@ -208,7 +217,7 @@ python scripts/export_profile.py full --out ../mc-full
 |---|---|
 | [`mc-guide`](creator/skills/beta/mc-guide/SKILL.md) | 为特定版本编写玩家指南，核对前置条件、操作步骤和游戏内结果 |
 | [`mc-cinematics`](creator/skills/beta/mc-cinematics/SKILL.md) | 录制前规划运镜，可通过 ImmersiveCinematics Editor 的 MCP 服务编辑展示片时间轴 |
-| [`mc-recording`](creator/skills/beta/mc-recording/SKILL.md) | 将 ImmersiveCinematics 的 H.264 游戏预览录成无声 MP4，或规划带声音的游戏窗口录制 |
+| [`mc-recording`](creator/skills/beta/mc-recording/SKILL.md) | 录制 ImmersiveCinematics 无声预览，控制 Windows 上的 OBS 专用场景录制游戏画面和声音，或检查实验性镜头导出 |
 | [`mc-video`](creator/skills/beta/mc-video/SKILL.md) | 剪辑录屏并生成 SRT 字幕；本地渲染 MP4 需另装 FFmpeg（含 libx264）和 ffprobe |
 | [`mc-narration`](creator/skills/beta/mc-narration/SKILL.md) | 按预设切换 TTS 模型和命令行语音，试听单句，按剪辑时间轴编排旁白并混入获准使用的游戏声音 |
 | [`mc-thumbnail`](creator/skills/beta/mc-thumbnail/SKILL.md) | 用截图或视频帧在本地排版，生成封面与手机尺寸小样，也可导入已授权的背景图 |
@@ -220,7 +229,7 @@ python scripts/export_profile.py full --out ../mc-full
 Full 不连接账号也能使用。以下项目均未打包进插件，安装时不会自动启动。编辑器实机连接和真实投稿尚未验证。
 
 - **运镜：** [SanZiNEO/ImmersiveCinematics](https://github.com/SanZiNEO/ImmersiveCinematics) 提供游戏内镜头，[SanZiNEO/ImmersiveCinematicsEditor](https://github.com/SanZiNEO/ImmersiveCinematicsEditor) 提供时间轴和本地 MCP 服务。[连接编辑器](creator/skills/beta/mc-cinematics/MCP.md) 后可编辑关键帧，录屏需另行完成。录制后由 [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) 渲染和检查视频。
-- **录制和旁白：** [FFmpeg](https://github.com/FFmpeg/FFmpeg) 无需二次编码即可封装游戏预览，也可混合旁白。[Windows System.Speech](https://learn.microsoft.com/dotnet/api/system.speech.synthesis.speechsynthesizer) 为可选项，各平台均可使用编号音频片段。[原生导出与编辑器控制](docs/PLAN.md#gameplay-recording-immersivecinematics-fork-full-proposed) 仍在规划中。使用 Full 无需安装两个开发 Fork。
+- **录制和旁白：** [FFmpeg](https://github.com/FFmpeg/FFmpeg) 无需二次编码即可封装游戏预览，也可混合旁白。[Windows System.Speech](https://learn.microsoft.com/dotnet/api/system.speech.synthesis.speechsynthesizer) 为可选项，各平台均可使用编号音频片段。可选用 [OBS Studio](https://github.com/obsproject/obs-studio) 在 Windows 上采集游戏画面和声音，通过 [obs-websocket](https://github.com/obsproject/obs-websocket) 协议在本地控制录制。[固定帧率镜头导出](creator/skills/beta/mc-recording/NATIVE.md) 需要单独构建实验版模组。Windows 上的 OBS 窗口采集已通过实机验证，包括游戏音频。原生镜头导出尚未在游戏中验证。
 - **语音预设：** 通过 FFmpeg Flite 或可信的本地命令行工具[切换模型或试听单句](creator/skills/beta/mc-narration/VOICES.md)。参数示例参考了 [nazdridoy/kokoro-tts](https://github.com/nazdridoy/kokoro-tts) 和 [OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl)，未打包或实测其模型。
 - **封面与成片检查：** [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) 用于标题排版、制作小样和扫描成片。可选背景的[候选方案对比](docs/THUMBNAILS.md) 参考了 [OpenMOSS/MOSS-Image](https://github.com/OpenMOSS/MOSS-Image) 的布局控制说明、[Comfy-Org 工作流模板](https://github.com/Comfy-Org/workflow_templates) 和 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 的节点实现，对比本地 Krea 2、MOSS 与云端 GPT Image。插件不安装图像生成器。
 - **联网发布：** [yikart/AiToEarn](https://github.com/yikart/AiToEarn) 提供[分区 MCP 连接](creator/skills/beta/mc-social-publish/aitoearn.md)。本地脚本登记待处理任务，由已获授权的智能体核对渠道能力并提交。

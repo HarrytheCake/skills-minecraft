@@ -68,22 +68,18 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 
 ## Companion skills in the README (decided 2026-12-15)
 
-- Author: the README recommends [mattpocock/skills](https://github.com/mattpocock/skills) alongside this collection, for the general engineering work around a mod (test-first development, diagnosing bugs, domain modelling, writing for agents, PR bodies). This collection stays Minecraft-specific and doesn't copy those skills. The README so far only credits that repository's layout.
-- ⬜ Write it in both READMEs: which of its skills to name, where (the install section or a short "Works well with" section), and its install command; check its current skill names and licence when writing.
+- Author: the README recommends [mattpocock/skills](https://github.com/mattpocock/skills) alongside this collection, for the general engineering work around a mod (test-first development, diagnosing bugs, domain modelling, writing for agents, PR bodies). This collection stays Minecraft-specific and doesn't copy those skills.
+- ✅ Both READMEs recommend `tdd`, `diagnosing-bugs`, `domain-modeling`, `writing-for-agents` and `pr` under Install, with selective installation and per-repository setup. Checked the names, instructions and MIT licence upstream.
 
 ## Multiple launchers (planned 2026-12-15)
 
 - **Observed failure:** the fresh-install session didn't find a portable Prism Launcher on another drive; it searched only the standard install locations.
-- **Prism assumptions today:**
-  - `mc-instance` describes only Prism.
-  - `mc-inspect` reads Prism/MultiMC instances or a plain game folder, and finds the vanilla client jar only in Prism's `libraries/` layout.
-  - The resource-pack and datapack checkers point at Prism for that jar.
-  - `mc-environment` doesn't look for launchers at all.
-- **Plan** (each launcher's layout is read from a real install before it's written down, else marked *(unchecked)*; checkable here: Prism, installed and portable, and the official launcher):
-  - ⬜ A *find the instances* step: ask the user where their launchers and instances live, or search the known locations, portable folders on other drives included. Report what was searched and what wasn't.
-  - ⬜ `mc-instance` becomes launcher-neutral. Its game-folder rules stay; a `LAUNCHERS.md` reference gives, per launcher, where instances live, which file holds the game version, loader and Java, mod metadata, and logs. First the MultiMC family (Prism, MultiMC) and the official launcher (`launcher_profiles.json`, per-profile game folder, `versions/`). The CurseForge app, Modrinth App, ATLauncher and others follow when a user needs them.
-  - ⬜ `mc-inspect` reads the game version and loader from each covered launcher's instance file, and takes the vanilla client jar from the official launcher's `versions/` folder as well.
-  - ⬜ The checkers' `--jar` hints name both places to find the vanilla client jar.
+- **Implemented locally in mc-modding 0.21.0 (unreleased).** Windows portable Prism and official Java launcher directory markers observed read-only. Installed Prism defaults, other MultiMC variants, non-Windows defaults and live official profile selection remain *(unchecked)*. Other launchers follow on demand.
+  - ✅ [Find instances](../skills/beta/mc-environment/SKILL.md) checks selected standard, portable and custom locations, including other Windows fixed drives on request, and reports coverage and limits.
+  - ✅ `mc-instance` separates shared game-folder rules from [launcher layouts](../skills/dev/mc-instance/LAUNCHERS.md).
+  - ✅ `mc-inspect` reads Prism components or an explicitly selected official version JSON, follows local inheritance and finds the base vanilla jar. Custom game folders and conflicting selections tested with fixtures. No account or profile files read.
+  - ✅ The same-size replacement of a mod jar and the installation of a missing vanilla jar used to leave a report `FRESH`. [Report checks](../skills/beta/mc-inspect/SKILL.md#pack-ids-recipes-quests) now compare input contents as well as versions. Fixtures cover data packs, KubeJS startup scripts and exports, and quest chapters. Older reports must be regenerated.
+  - ✅ Both pack checkers' `--jar` hints name the Prism and official Java layouts.
 
 ## Review fixes, drawing tool and stray pixels (0.20.0, 2026-12-19)
 
@@ -91,6 +87,7 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - ✅ `draw_grid.py` (minecraft-style-art): palette plus one text row per pixel row, PNG plus a 64 px slot preview, best vertical mirror axis, and stray pixels. With named colour ramps the stray test is exact. Author's rule: a lone pixel is fine when it's a lighter or darker step of its neighbours' ramp; a stray is a foreign colour or detached from the silhouette (corner contact counts as attached).
 - ✅ `check_texture.py` estimates strays from hue, calibrated on vanilla 1.21.1: 97.7% of items have none (WARN from 1), 97.2% of blocks have at most one (WARN from 2). On 79 blind-rated original sprites, strays didn't track the ratings, so the skill calls it a pointer to look *(unchecked)*.
 - First real use (2026-12-19): three wrenches and three electric furnaces drawn with `draw_grid.py`, furnace peers studied from mods' electric furnaces (author: mods, not vanilla). The tool caught a ramp listed in the wrong order; its stray test flagged only deliberate 1-pixel LEDs. Waiting on the author's blind ratings.
+- ✅ Separate local self-review (2026-12-19): kept the prototype and three redraws of a wrench, gear, power cell and electric furnace. All 38 texture files across the four passes regenerated byte-for-byte from their grids. At 64 px the first redraw’s steel rim hid the gear opening against slot grey despite clean texture checks. A darker rim and wider opening restored the contrast. The last pass changed only the teeth and rim, and four pixels in the hot side vent. The gallery preserves each pass and the rear-view projection correction. No player ratings or in-game test; the blind review above remains open.
 - ⬜ A fresh agent session in which `minecraft-style-art`, `mc-inspect` and `mc-release` fire on their own and use the new tools (AGENTS.md "Checking a change", steps 2–3).
 - ⬜ Later, only on a real need: a diagonal mirror axis for tools, animation strips and non-square GUI sprites in `draw_grid.py` (author 2026-12-19: not now).
 
@@ -100,13 +97,17 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 
 ## Art comparison (`evals/art/`, pilot 2026-12-12)
 
-**Paused (author, 2026-12-15),** blind ranking included. Resume from the backlog in the "Human review" line below.
+**Benchmark paused.** The author reviewed the blind sheets on 2026-12-17: all nine Create cut stone and all nine vanilla tin ore samples looked good; none of the other seven sheets did. This is feedback by task, not a ranking of A/B/C.
 
 - Author: show users what the skills add, mainly for GUI, block and item art: same model (Opus 5.5), same prompt, A = no skills, B = art skills without style files, C = with style files; scripts score + a blind ranking; one comparison image for the README.
-- Pilot ✅: 9 tasks × A/B/C × 3 = 81 runs, all produced a PNG. The traces show 53 runs invoking a skill, 42 using the checker and 18 reading style files. Of 75 runs that previewed the result, only 9 did further shell or file work. None inspected real textures or mod jars. This tested access to written guidance, not reference discovery. Median style distance (lower = closer): Mekanism front 2.04/2.08/**0.84**, GT casing 0.52/0.94/0.59, GT circuit 0.59/0.71/0.59, AE2 cell 0.43/0.48/0.51, Create stone 0.82/0.69/0.67, wrench 0.99/0.94/0.88, tin ore **0.94**/1.29/1.40.
+- Pilot ✅: 9 tasks × A/B/C × 3 = 81 runs, all produced a PNG. The transcripts show 53 runs invoking a skill, 42 using the checker and 18 reading a style file. Median style distance (lower = closer): Mekanism front 2.04/2.08/**0.84**, GT casing 0.52/0.94/0.59, GT circuit 0.59/0.71/0.59, AE2 cell 0.43/0.48/0.51, Create stone 0.82/0.69/0.67, wrench 0.99/0.94/0.88, tin ore **0.94**/1.29/1.40.
 - Found: (a) the skills make block textures noisier than vanilla ores (lone pixels at the cap in most B/C tin ores): check the block advice; (b) the GregTech GUI looks vanilla in every condition: style files have no GUI rules (GUI textures never measured); (c) B applies vanilla top-left light to GT casings, C fixes it.
 - Claude's blind ranking (2 points for first, 1 for second): A 11, B 9, C 7. C won tin ore, GT casing and the GT GUI; A won wrench, AE2 cell, Mekanism front and Create stone. On the Mekanism front, taste and the measured style disagree: C's dark front is closest by numbers but ranked last.
-- Human review: all nine Create cut-stone attempts and all nine vanilla tin ores looked good; the other seven tasks did not. This was a judgment by subject, not an A/B/C ranking. Hold the README comparison and reruns. Backlog: review ore noise and GUI guidance before rerunning those tasks. A possible fourth condition would test guide-derived techniques separately, with source permissions and credits checked first.
+- **Inspection gap:** the [pilot runner](../evals/art/run.py) supplied neither `mc-inspect` nor visual references. Of 75 runs with a preview, 66 made no further shell or file-edit calls. The pilot can't tell us whether studying references and revising a draft improves the art.
+- ✅ [Visual inspection](../skills/beta/mc-inspect/VISUAL.md) (2026-12-17): standalone style and subject studies on synthetic PNGs, including a transparent 1024 px concept at 16 px. The opening survived while fine seams disappeared. Without a usable alpha split the tool shows greyscale rather than guessing a silhouette. The studies support a redraw; no improvement in artistic quality has been measured.
+- [Artist practice and rights register](PIXEL-ARTISTS.md): two credited Wesnoth artists, five proposed exercises and work-specific limits on reuse and AI input. Research only, not a new benchmark condition.
+- [Pixelization algorithms and reuse](PIXELIZATION.md): compare plain resizing with fixed-palette downscaling for illustrations. Test grid recovery separately on enlarged pixel art. The research snapshot covers sources and licences only; the later paired ballot is separate.
+- **If resumed:** only reveal and plot an author ranking if one is supplied. Test reference-assisted drawing separately from the original A/B/C comparison. Keep the proposed noise and GUI checks and guide-derived techniques (Derek Yu, Slynyrd, saint11, Lospec; credit any sources used in `NOTICE`) separate so their effects can be distinguished.
 
 ## Original inventory items (separate from A/B/C)
 
@@ -144,9 +145,25 @@ Keep the upstream projects as installation references. Neither development fork 
 2. **If native export is still missing**, consider a dedicated recording consumer for the mod's [capture layer](https://github.com/SanZiNEO/ImmersiveCinematics/blob/main/plans/complete/0.3.6/J-media/capture.md). In a checkout of the mod, branch from the current upstream base, keep the change focused, and test both exported footage and existing preview playback. Editor or MCP controls are a separate change.
 3. **Contribute upstream if approved.** Push each feature branch to its corresponding fork and open a pull request against the matching upstream project following its contribution rules. Include the tested game, loader and mod versions, reproduction steps, recording results and known limits. Distinguish fork-only features from released upstream support.
 
+### Recording stage checks (mc-creator 0.17.0, 2026-12-16)
+
+- **Rehearsal footage:** reconstructed a silent 12-second edit from the archived Create client frames using capture timestamps. A suspected freeze in the first edit prompted closer framing of the two activation shots. The revised edit decoded to 360 frames with three timed captions and no flagged events. The contact sheet and small cover were inspected. This is not a new live camera take or a Full trial.
+- **Discovery and review:** Two fresh read-only Claude Code sessions in a Minecraft datapack fixture selected `mc-recording` without naming it. The first kept OBS isolated, asked for a cue sample and made no connection. The second distinguished real-time preview from the development adapter and camera time from world ticks, but described expected output and sound sync too confidently. The skill now calls out both limits. Review added a Windows game process check, recording replacement detection, interior packet gap checks and game-side restrictions on the shot and output folder. A simulated preview stream made from the edited footage decoded to 360 frames over 12 seconds (34 ms largest gap); those timestamps were generated, not measured in game.
+- **OBS recording — isolated checks and one live Windows recording route passed.** The initial [Windows controller](../creator/skills/beta/mc-recording/OBS.md) checks used protocol fixtures. The isolated tests used the installed OBS Studio 31.0.2 engine directly, not the controller's WebSocket start/stop path. Those tests captured no desktop, microphone or live application audio and changed no user profile.
+- **Isolated recording test:** looped archived Minecraft footage as a Media Source with synthetic flash/beep pairs at 2, 6 and 10 seconds. The source measured 0.06 ms audio delay at each cue. Six 12-second attempts used x264, 960×540 at 30 fps, stereo AAC at 48 kHz and OBS Hybrid MP4. OBS reported zero drops and `obs_take.verify` passed all six. Only take 03 passed `mc-video-review` (360 decoded frames, 12.000 s, no flagged events, contact sheet inspected). Takes 04–08 failed with `decoded frame count differs from MP4`: each had one video packet marked for discard near the end. Declared/decoded frames: 04 = 359/358, 05 = 358/357, 06–08 = 359/358 each. Take 05 also had a 66.7 ms gap at the last decoded frame. A clean packet check is not a delivery pass.
+- **Cue timing:** sound led the first flash by 50.21, 52.56 and 32.67 ms in takes 03–05. A temporary +45 ms source offset did not reliably correct it: leads of 46.54, 34.12 and 47.73 ms in takes 06–08. The measured first-to-last change was at most 0.02 ms per take (visual sampling at 30 fps). These figures describe the media fixture only. No game offset was set or recommended.
+- ✅ **OBS retest (2026-12-17):** three alternating pairs with the same Media Source, Hybrid MP4 and zero source offset. OBS reported no drops. With default x264, takes 09/11/13 each declared 359 frames, decoded 358 and had one discarded video packet. With `bframes=0`, takes 10/12/14 decoded all 359/359/358 declared frames respectively (11.966/11.966/11.933 s, largest gap 33.33 ms). All three passed the unchanged `mc-video-review` checks with no events; inspected all three contact sheets. Sound still led the first flash by 32.56–50.62 ms on those takes. This is a workaround for this encoder and container, not a game sync preset.
+- ✅ **Controller verification:** compare FFmpeg's final decoded video count with the declared count when present, without a second decode. A one-second MP4 regression caught the old false pass. The controller now agrees with review on all twelve recordings (03–14). In the Full folder export, simulated OBS replies and window checks exercised `--check` without starting a recording, then one start/stop per `--record` run. The controller handed off take 10 and rejected take 09 before handoff.
+- ✅ **Encoder startup (2026-12-17):** two live Windows OBS attempts with NVENC HEVC reached start and stop, but the controller reported a stall and the files contained only 55 and 56 frames at 60 fps. Reproduced the zero first reading with delayed x264 on an isolated Media Source. Waiting for 12 seconds of encoded output produced a 13.433-second file as buffered frames flushed. Timing capture separately and allowing three seconds for startup produced 360 decoded frames in 12.000 seconds with no review events. Regression tests also cover sustained stalls, pauses and recording replacement.
+- **Live retest:** the saved 60 fps single-player take passed media review (11.933 s, 716 decoded frames). Across ten door actions, sound followed the visible change by a median of about 76 ms at a −45 dB onset threshold. This measures the game and recording together, not a universal OBS offset. The original run left no completion record. Reproduced that failure by checking an unfinished MP4: obs-websocket 5.5.5 acknowledges `StopRecord` before the file is closed. The controller now requires a matching `STOPPED` event and an inactive recorder. Delayed, missing and mismatched events tested with fixtures.
+- ✅ **Live recording and handoff (2026-12-17):** OBS Studio 31.0.2 on Windows, [Window Capture with application audio](../creator/skills/beta/mc-recording/OBS.md), Minecraft Java 1.21.11 single-player. The controller completed the take and the local helper saved a verified receipt with the selected −75 ms audio offset. Independent review passed (1280×720 at 60 fps, 11.933 s, 716 decoded frames, no flagged events). Continuous background sound ruled out silence detection. Matched 17 visual door changes to pitch-adjusted audio from the original take using waveform correlation; all peaks exceeded the strongest off-cue match 120–220 ms away. Median sound lead about 8 ms (range: 36 ms early to 2 ms late). One frame is 16.7 ms. The original offset was not logged and the detection methods differed: keep this calibration local. This verifies one recording route, not the Full media gate. Native development stays paused.
+- **Camera export:** checked upstream mod `b9c9c57` and editor `9fc9520`; found preview and overlay playback, not a native video exporter. Local mod prototype on `feature/native-timeline-export`, plus [a control client](../creator/skills/beta/mc-recording/NATIVE.md). Only camera time is sampled at a fixed rate. The world is not paused. The Fabric 1.20.1 adapter built on JDK 17 with the pinned Gradle 8.8 wrapper. The local runtime jar contains the opt-in command and final writer. The build reported a mapping warning for `RenderSystem.clear` in the existing level renderer mixin; there were no Gradle test sources. Separate Forge and live-client work was blocked by execution permissions. Before release: run a private shot, compare known poses and timestamps, interrupt a second take and verify ordinary preview still works. No upstream PR, editor UI or game audio in the native path.
+
+- **Standalone Java writer:** the 12-second rehearsal edit was fed through the real 1920×1080 RGBA input path. The silent 960×540 output decoded to 360 frames at 30 fps, every timestamp matched, and all 360 RGB frame hashes matched the reference after scaling. Mid-encode cancellation initially left a partial MP4 on Windows; waiting for process exit and retrying a transient sharing violation on the worker thread passed 20 cancellation and missing-probe cycles. This was not game-side capture.
+
 ### Recording and narration checks (mc-creator 0.14.0)
 
-- [mc-recording](../creator/skills/beta/mc-recording/SKILL.md) uses the existing game socket, not an editor command or fork. A simulated WebUI session supplied real H.264 with irregular timestamps. The MP4 decoded to 24 matching frames over 1.002 seconds. The preview has no game sound. Still open: a live take in a compatible game, timing under load, visual review, and recording game audio via a separate capture route.
+- [mc-recording](../creator/skills/beta/mc-recording/SKILL.md) uses the existing game socket, not an editor command or fork. A simulated WebUI session supplied real H.264 with irregular timestamps. The MP4 decoded to 24 matching frames over 1.002 seconds. The preview has no game sound. Still open for the WebUI preview: a live take in a compatible game, timing under load and visual review. The separate Windows OBS route passed with game audio in 0.17.0 (Window Capture, not Game Capture).
 - [mc-narration](../creator/skills/beta/mc-narration/SKILL.md) used two reordered cuts from synthetic footage. Installed Windows voices produced eight-second English (en-US) and Taiwanese Mandarin (zh-TW) WAVs and MP4s, with and without mixed source audio. The Windows subtitle preview initially failed on Chinese text; UTF-8 output fixed it. Still open: listening review, zh-CN synthesis and higher-quality local model evaluation. Numbered WAVs are the portable handoff.
 - Fresh read-only Claude Code sessions with the Full export in a Fabric fixture selected both skills independently. The recording session chose game-window capture when sound was required. The narration session kept zh-CN distinct from zh-TW. These were discovery checks, not live sessions with the game or a full workflow trial.
 
@@ -173,7 +190,7 @@ Track the [total toolkit size](../SCOPE.md#total-toolkit-size) alongside time an
 
 1. **Coordination:** [mc-workflow](../skills/beta/mc-workflow/SKILL.md) records local evidence and blockers, not proof of execution or approval. Verify resumption and selective invalidation before adding more stages.
 2. **Environment:** [mc-environment](../skills/beta/mc-environment/SKILL.md) checks local JDK and Gradle candidates and size budgets before setup. A discovered executable still needs a trusted launch check.
-3. **Starter:** use the [compile probe and wrapper checks](../skills/beta/mc-scaffold/SKILL.md). Close the clean build and gameplay gaps before expanding loader coverage.
+3. **Starter:** use the [compile probe and wrapper checks](../skills/beta/mc-scaffold/SKILL.md). Verify a pinned wrapper build and gameplay before expanding loader coverage.
 4. **Release:** [prepare and reconcile](../skills/beta/mc-release/SKILL.md) one tested artifact at a time, independently of social jobs.
 5. **Thumbnail:** start with [local composition](../creator/skills/beta/mc-thumbnail/SKILL.md). Compare [optional generation routes](THUMBNAILS.md) only if a real frame needs additional artwork.
 6. **Media review:** [scan the final delivery files](../creator/skills/beta/mc-video-review/SKILL.md), then review content and privacy against the intended destination. Keep the full acceptance run behind the readiness gates below.
@@ -193,6 +210,16 @@ Use one add-on, one loader and one Minecraft version first. Each stage must prod
 Across stages, test resuming after interruption: record the build identity, completed checks, artifact locations and pending decisions locally. Reuse only matching evidence. A changed artifact needs fresh checks and approval. Never store credentials in the handoff.
 
 Lite can enter its own trial once the first three gates pass. Full needs all five. One proven route is enough to begin; additional loaders, agents, editors and publishing providers can follow. A live release and each social post require separate explicit authorization. A dry run proves preparation only; claim live delivery only after verifying the remote artifact or post.
+
+### Full distribution: offline rehearsal (mc-creator 0.17.0, 2026-12-17)
+
+✅ One simulated custom adapter passed. Run `python -IB tests/test_distribution.py -v` to repeat the [rehearsal](../tests/test_distribution.py) with a standalone copy of `mc-social-publish`, fictional accounts and disposable state. The two summaries are simulation results, not publication receipts.
+
+- Each destination had a separate preview and approval covering the account, audience, time, text, release link and ordered media hashes. Changing the payload or media invalidated approval.
+- The immediate public job retried a failed preflight, then went through acceptance and moderation before simulated publication. The scheduled private job lost its first reply. After a restart the helper checked status until it found a schedule, then confirmed publication under the same ID. The adapter counted exactly one submission per destination.
+- An edit could previously bypass a pending submission. With one writer and persistent state, the helper now blocks a new digest for the same platform and account until the earlier job is resolved. It cannot detect aliases or reconstruct missing state.
+
+No uploads, provider verification or playable footage. This exercises distribution control flow only; it does not satisfy the Full media gate or either zero-shot trial.
 
 ### Rehearsal: a Create add-on end to end (mc-modding 0.19.0)
 
@@ -243,10 +270,11 @@ A coached, agent-led run of the Lite task on one route: Minecraft 1.21.1, NeoFor
     - `mc-environment`'s `SKILL.md` (about 1,250 tokens) stayed in the context for the 8 calls after it was read: about 10,000.
     - Together about 37,750 tokens, 9.1% of the run. The `doctor` output (about 340 tokens per call) is counted as work, not skill reading.
     - The rest of the Lite run took about 378,000 tokens against the no-skills run's 459,228: the skills paid for themselves by cutting the searching.
-  - ⬜ Watch the per-skill list cost as skills are added, and repeat the pair on a build task (the staged trial) before quoting the saving as general.
+  - ✅ For a local size check, `python scripts/check_skills.py --triggers lite` (or `full`) reports each name plus description in characters. It excludes skill bodies and agent-specific formatting; use matched first-call telemetry to measure tokens.
+  - ⬜ Repeat the pair on a build task (the staged trial) before quoting the saving as general.
 - **Misses to fix:**
-  - ⬜ A portable launcher on another drive wasn't found; only the standard install locations were searched. `mc-environment` should ask where launchers live, or search them.
-  - ⬜ The first `doctor` call left out the Java and Gradle pins it requires.
+  - ✅ The portable launcher missed by the standard search was found using a bounded portable parent check.
+  - ✅ `mc-environment` now requests both project or starter pins before the first `doctor` call. A fresh agent retry is still unverified.
 - **All three Lite gates now have evidence on one route.** The Lite trial is staged with its [conditions](ZERO-SHOT.md) frozen before either arm ran:
   - $40 and 3 hours per arm, Opus 5.5 in both;
   - web on, permission checks skipped (the author's choice);
@@ -254,6 +282,17 @@ A coached, agent-led run of the Lite task on one route: Minecraft 1.21.1, NeoFor
   - a cold, separate Gradle cache per arm;
   - baseline first.
   - Not run yet.
+
+### Stage check: offline Fabric build (mc-modding 0.21.0, local)
+
+- ✅ Generated the [standalone starter](../skills/beta/mc-scaffold/SKILL.md) in an empty directory. The Loader-only probe passed. The selected Gradle distribution reported the pinned version and launcher JVM. `gradle --offline clean build` succeeded with cached dependencies, including Loom. `check_starter.py` verified the expanded metadata, main class header and resources; a second check matched the jar's saved SHA-256.
+- ⬜ No independent wrapper and distribution checksums were available locally. Generating and verifying the wrapper, a cold setup and client and dedicated-server gameplay remain open. The starter has only an initializer; this stage check does not test a playable feature or the add-on task.
+
+### Stage check: folder exports (0.21.0 / 0.17.0, local)
+
+- ✅ Exported Lite, Full and Lite again into separate disposable Fabric projects. Both Lite exports were byte-identical. Full included every Lite file unchanged.
+- ✅ Fresh agents were directed to the exported folders, not to particular skills. With Lite, the agent previewed launch and capture and ran a synthetic Java probe. With Full, the agent found the two unambiguous mapping candidates, left two selectors for review and distinguished a shot plan from footage. Back on Lite, the agent found the portable instance fixture, checked both build pins, separated flat and layered item leads, spotted a detached pixel at slot size and correctly withheld a release for missing gameplay evidence.
+- ⬜ These were reference checks, not automatic discovery in a newly installed agent. The [fresh-session check](#review-fixes-drawing-tool-and-stray-pixels-0200-2026-12-19) and real-project use remain open.
 
 ### Stage checks: host add-ons (mc-modding 0.18.0)
 
@@ -287,13 +326,22 @@ Use the [Create add-on prompts and evaluator rubric](ZERO-SHOT.md). Both profile
 3. **Record costs by stage and overall.** Use reported input and output tokens, with cache reads/writes broken out where available and counted only once. Include retries and subagents. Record wall-clock time, setup and build waits, time waiting for people, human interventions, failed attempts and any skipped checks. Use “unavailable” for missing telemetry, not zero.
 4. **Report like-for-like results.** Show completion rate and failures alongside totals. For pairs meeting the same quality bar, calculate token and time savings separately as `(baseline - with skills) / baseline × 100` for a nonzero baseline. Report negative results too. An incomplete baseline is a completion comparison, not a percentage saving. Repeat matched runs before making general claims; label a single pair a pilot.
 
-## Phase 2: tools inside the skills (after phase 1 has been used for a while)
+### Stage check: offline evaluation tools (local)
 
-Only for things a skill keeps having to rebuild by hand:
-- Generic `smoke.py` (dev client runner with self-test verdict and a two-client limit) and `winshot.py` (PrintWindow capture) as `scripts/` in `mc-dev-client-test`, from the Cake multiloader kit's tools.
-- `yarn2moj.py` (Yarn names left in mixin strings) as a script in `mc-porting`.
-- A self-test mode template (small Java class per loader) for projects that don't have one.
-- Candidate skills, each waiting for an observed need (SCOPE.md): `mc-multiloader-kit`, `mc-mixin` (writing and debugging mixins, MixinExtras), `mc-modpack` (packwiz / `.mrpack` / Prism pre-launch updates), `mc-major-mods` (hooking into JEI/REI/EMI, Create, AE2, Mekanism: Maven coordinates, optional-dependency pattern), art follow-ups (`mc-sound`, item/block model JSON).
+- ✅ The [Lite input audit](../evals/zero-shot/AUDIT.md) matched a freshly prepared fixture and its independently recorded inventory hash. It rejected a different pin. Synthetic tool records flagged plugin access, references to previous runs, ambiguous paths and incomplete calls without printing their contents. Review full transcripts manually; no indicators does not prove isolation.
+- ✅ The [pair calculator](../evals/zero-shot/COMPARE.md) reproduced the documented synthetic example, including a negative saving. Tests separate approvals from corrective hints, reject impossible waits and withhold percentages for unequal conditions or incomplete runs.
+- ⬜ Neither helper runs an arm. Both quoted prompts are unchanged. Lite zero-shot, the Full media rehearsal and Full zero-shot remain deferred.
+
+## Phase 2: tools inside the skills (mc-modding 0.21.0, local)
+
+The [Create rehearsal](#rehearsal-a-create-add-on-end-to-end-mc-modding-0190) exposed two test failures: a client crashed after PASS and reload assertions ran before the block entity was back. The porting workflow also left strings unchecked after Java remapping. These helpers extend existing skills rather than adding more triggers.
+
+- ✅ [Dev client runner](../skills/dev/mc-dev-client-test/SMOKE.md): preview first; a reviewed foreground command, a private attempt, a timeout and two cooperating slots. Dummy clients confirmed that a crash after PASS, a timeout, a changed plan and a third simultaneous attempt all fail.
+- ✅ [Java test template](../skills/dev/mc-dev-client-test/TEMPLATE.md): one shared client-only test class; the project supplies loader hooks, real observations and negative controls. The runner rejected a compiled Java probe's failed assertion, then verified active, inactive and reload checks in a fresh process. A late callback or a second start under the failed run ID couldn't produce a pass.
+- ✅ [Windows capture](../skills/dev/mc-dev-client-test/WINSHOT.md): `PrintWindow` for one explicitly confirmed Java process and window, never a desktop fallback. Simulated calls and synthetic pixels exercised owner changes, timeouts, blank frames, PNG orientation and refusal to replace an existing file.
+- ✅ [Mixin string check](../skills/dev/mc-porting/MIXIN-STRINGS.md): read-only candidates from local same-version Tiny v2 mappings. Invented mappings exercise overloads, object arrays and conflicting owners. Ambiguous or unsupported selectors need manual review; no mapping data is bundled.
+- ⬜ Confirm on real projects: launcher and game-directory handoff, client tick and shutdown hooks, game-window content and injection behavior after porting. A dev classpath result cannot verify an installed jar.
+- ⬜ Candidates still need an observed failure ([scope](../SCOPE.md)): `mc-multiloader-kit`, `mc-modpack`, `mc-major-mods`, sound and model JSON. [Mixin writing and debugging](../skills/dev/mc-mixin/SKILL.md) is already covered.
 
 ## Phase 3: MCP game bridge (only if the dev-client loop is the slow part)
 
