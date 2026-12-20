@@ -1,6 +1,6 @@
 ---
 name: mc-inspect
-description: Inspect a mod jar for host dependencies and Java API signatures before building an add-on. Find item references in local jars or zips. Query a Minecraft pack's IDs, recipes, tags, broken quests, texture style or multiblocks, or prepare a scrubbed inspection brief.
+description: Inspect a mod jar for host dependencies and Java API signatures before building an add-on. Find item references in local jars or zips. Query pack IDs, recipes, tags, broken quests, textures or multiblocks. Study pixel art style or concept art for a redraw, or prepare a scrubbed inspection brief.
 metadata:
   status: beta
 ---
@@ -10,6 +10,8 @@ metadata:
 **Finding comparable items?** Start with [item reference discovery](ITEM-REFS.md) for local jars or zips, before any texture measurements or contact sheets. Check permission for pixel work and AI use first.
 
 **Host add-on or API question?** Start with [single-jar API inspection](API.md), not a whole-pack scan. It uses JDK `javap` and loader metadata, checked on [Create](https://github.com/Creators-of-Create/Create) and [Create Fabric](https://github.com/Fabricators-of-Create/Create). No game launch or pack required.
+
+**Drawing or critiquing from PNGs?** Use [visual inspection](VISUAL.md): **style** for how selected pixel references build a material, **subject** for what must survive a concept redraw. Run both when you have both. Local files suffice; no instance or outside agent needed.
 
 **Beta:** the pack part was drafted on four real packs (Forge 1.20.1 and NeoForge 1.21.1, 166–238 mods, FTB Quests 2001 and 2101, up to 1,934 quests); the texture and multiblock parts on three (GregTech CEu with 107 KubeJS multiblocks, Immersive Engineering templates, Patchouli books), with one outside-agent run through the Antigravity CLI. Reading the KubeJS export is *(unchecked)*: no export from a real pack has been read yet.
 
@@ -24,7 +26,7 @@ Files:
 
 ## Pack: IDs, recipes, quests
 
-1. **Find the instance folder.** A Prism/MultiMC instance holds `instance.cfg` and `minecraft/` or `.minecraft/`; a plain game folder holds `mods/`. Done = a folder the script accepts.
+1. **Find the instance folder.** Use a Prism/MultiMC instance (`mmc-pack.json`) or a plain game folder (`mods/`, version unknown without metadata). For official Java, confirm the selected installation's **game folder** and exact installed version in the launcher UI. Pass that game folder, even if custom, and append `--official-version <launcher-root>/versions/<id>/<id>.json` to report, `check` and texture commands. Never pass a profile file or infer a selection from the newest version. The [reader](scripts/launcher.py) follows local `inheritsFrom` links and checks loader libraries and the base client jar. Missing parents, unknown loaders or shared folders need confirmation; custom layouts and live official inheritance are *(unchecked)*.
 2. **Report:** `python scripts/inspect_pack.py <instance> --out mc-inspect-out` (add `--lang en_us,zh_cn` for names in more languages). In a git repo, add `mc-inspect-out/` to `.gitignore`. Done = `pack-report.md` printed, its Sources line naming the vanilla jar and the mod jars.
 3. **Fill the runtime gap.** The jars hold what mods ship; items and recipes made at runtime (GregTech materials and machines, KubeJS-added or removed recipes) exist only in the game. When the Notes say the KubeJS export is empty and the task touches such items or recipes, ask the user to open a world with operator rights, run `/kubejs export`, and close the game; then rerun step 2. Done = Sources lists the KubeJS export, or the user declined and the answer says which facts are incomplete.
 4. **Answer from queries, not from the JSON.** `pack-report.json` runs to several MB; read `pack-report.md` and ask the rest:
@@ -32,14 +34,14 @@ Files:
    - `query mc-inspect-out search <text>`: IDs whose ID or name contains the text.
    - `query mc-inspect-out tag <#tag>`: the tag's items, nested tags resolved.
    Done = every ID the work writes (quest task, recipe, script) was found by `item` or `search`.
-5. **Before reusing an old report:** `check mc-inspect-out <instance>` prints FRESH or STALE (the mod list changed). STALE → rerun step 2.
+5. **Before reusing an old report:** close the game and run `python scripts/inspect_pack.py check mc-inspect-out <instance>` with the same launcher selection. Require exit 0 and `FRESH`: the detected versions and local inputs (including the vanilla jar, mod jars, data packs, KubeJS startup scripts and export, and quest chapters) still match. `STALE` or an older report format → rerun step 2. Freshness doesn't establish that an export reflects the running game; repeat step 3 after runtime changes.
 
 ## Style: textures and multiblocks
 
 For drawing textures or designing multiblocks that fit a mod (GregTech, Mekanism, AE2, Create, …). Scripts measure; a second agent may describe; the main agent reviews before anything is used.
 
 1. **Pick the namespaces:** `python scripts/inspect_textures.py list <instance>` lists namespaces with texture counts. Done = the namespaces whose look the task follows.
-2. **Measure textures:** `python scripts/inspect_textures.py <instance> --mod <ns>[,<ns>] --out mc-inspect-out` (`--kinds block,item` by default; add `gui` or `entity` when the task needs them; `--jars-only` leaves out the pack's own `kubejs/assets` textures, for a mod's own look). Done = `textures/<ns>.md` per namespace. Read it, then open the sheets of the folders the task touches: the numbers say what is typical, the sheets show it.
+2. **Measure textures:** `python scripts/inspect_textures.py <instance> --mod <ns>[,<ns>] --out mc-inspect-out` (`--kinds block,item` by default; add `gui` or `entity` when needed). Add `--jars-only` to both commands to exclude `kubejs/assets`. For `minecraft` this also excludes mod replacements: require the base client jar. Done = exit 0 and a new `textures/<ns>.md` per requested namespace. Read it, then open the sheets of the folders the task touches: the numbers say what is typical, the sheets show it. For a redraw, follow up with [style inspection](VISUAL.md) of individual examples.
 3. **Measure multiblocks:** `python scripts/inspect_multiblock.py <instance> --out mc-inspect-out`. Done = `multiblocks/summary.md`. Multiblocks a mod builds in Java (GregTech CEu's own, Mekanism's) aren't in files: the summary lists what it couldn't read; for those, ask the user for in-game screenshots (JEI/EMI multiblock previews) instead of guessing. KubeJS-defined machines show as `kubejs/<registry>`: the pack's own designs, a sample of the style, not the mod's.
 4. **Describe (optional, outside agent).** For a written style description, build a job:
    `python scripts/agent_job.py brief mc-inspect-out --name <job> --pack <instance> --about "<what to describe>" --input mc-inspect-out/textures/<ns>.md --input <sheet.png> … --input mc-inspect-out/multiblocks/summary.md`

@@ -9,7 +9,7 @@ The same `data/` layout serves a datapack (a folder or zip in a world's `datapac
 
 ## Steps
 
-1. **Pin the target:** Minecraft version(s), and whether this is a datapack, a mod's data, or both. Find the vanilla client jar of each target: Prism `libraries/com/mojang/minecraft/<version>/`, or Loom's `~/.gradle/caches/fabric-loom/<version>/minecraft-client.jar`. Its `version.json` gives the data format, and its `data/minecraft/` is the reference for every file type. Done when each target has a jar path.
+1. **Pin the target:** Minecraft version(s), and whether this is a datapack, a mod's data, or both. Find the vanilla client jar of each target: Prism `libraries/com/mojang/minecraft/<version>/minecraft-<version>-client.jar`, official Java launcher `versions/<version>/<version>.jar` under the launcher root (base game version, not the loader ID or custom game folder), or Loom's `~/.gradle/caches/fabric-loom/<version>/minecraft-client.jar`. Its `version.json` gives the data format, and its `data/minecraft/` is the reference for every file type. Done when each target has a jar path.
 2. **Copy the shape from vanilla.** For a recipe, loot table, advancement or worldgen file, open the closest vanilla file of the **target** version from its jar and change it. Don't write the JSON from memory: these formats change between versions. For a mod, generate data with the loader's data generation and hand-write only what it can't make.
 3. **Write functions** in `function/` (`functions/` before 1.21). Commands have no leading `/`. The `minecraft:load` and `minecraft:tick` function tags run them at load and every tick.
 4. **Check:** `python scripts/pack_check.py <pack|zip|mod.jar> --jar <client.jar>`. Done = no ERR, and each WARN fixed or explained.

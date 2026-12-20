@@ -9,7 +9,7 @@ The same `assets/` layout serves a resource pack (a zip with `pack.mcmeta`) and 
 
 ## Steps
 
-1. **Pin the target:** Minecraft version(s), and whether this is a standalone pack, a mod's assets, or an overlay pack serving several versions. Find the vanilla client jar of each target: Prism `libraries/com/mojang/minecraft/<version>/`, or Loom's `~/.gradle/caches/fabric-loom/<version>/minecraft-client.jar`. Its `version.json` `pack_version` is the format. Done when each target has a jar path or a format number.
+1. **Pin the target:** Minecraft version(s), and whether this is a standalone pack, a mod's assets, or an overlay pack serving several versions. Find the vanilla client jar of each target: Prism `libraries/com/mojang/minecraft/<version>/minecraft-<version>-client.jar`, official Java launcher `versions/<version>/<version>.jar` under the launcher root (base game version, not the loader ID or custom game folder), or Loom's `~/.gradle/caches/fabric-loom/<version>/minecraft-client.jar`. Its `version.json` `pack_version` is the format. Done when each target has a jar path or a format number.
 2. **Lay it out** per [`STRUCTURE.md`](STRUCTURE.md), crossing every version boundary between what you have and the target. For a mod, let data generation write models, blockstates and item definitions wherever the loader supports it. Hand-write only what datagen can't make.
 3. **Draw or change textures** with `minecraft-style-art` and its `check_texture.py`.
 4. **Check:** `python scripts/pack_check.py <pack|zip|mod.jar> --jar <client.jar>`. Done = no ERR. Every WARN is either fixed or explained: another mod provides that namespace, or a lenient-JSON comment you keep on purpose.

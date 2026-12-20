@@ -38,7 +38,7 @@ def project_pins(project, java, gradle):
                 raise ValueError('unexpected or conflicting wrapper distribution; inspect manually')
             gradle = match[1]
     if not re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,2}', gradle or '') or not java or java <= 0:
-        raise ValueError('specify a Java major and an exact stable Gradle version')
+        raise ValueError('read project or starter pins first: supply --java MAJOR and --gradle EXACT.VERSION or --project with both pins')
     return java, gradle
 
 
@@ -108,6 +108,13 @@ def footprint(items, scratch, free, download_limit, disk_limit):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='action', required=True)
+    find = commands.add_parser('find-instances', help='look for local launcher markers in selected locations')
+    find.add_argument('--standard', action='store_true', help='platform defaults only')
+    find.add_argument('--fixed-drives', action='store_true', help='Windows: portable candidates at fixed drive roots')
+    find.add_argument('--root', type=Path, action='append', default=[], help='launcher root, instance or game folder')
+    find.add_argument('--instances-dir', type=Path, action='append', default=[], help='custom MultiMC instance list')
+    find.add_argument('--portable-root', type=Path, action='append', default=[], help='parent of portable launchers')
+    find.add_argument('--show-paths', action='store_true', help='private local inspection only')
     check = commands.add_parser('doctor', help='find exact build tool candidates without launching them')
     check.add_argument('--project', type=Path, help='read literal Java and Gradle pins and the wrapper URL')
     check.add_argument('--java', type=int)
@@ -126,7 +133,10 @@ def main():
     budget.add_argument('--max-disk', type=int)
     args = parser.parse_args()
     try:
-        if args.action == 'doctor':
+        if args.action == 'find-instances':
+            from instances import discover
+            report, ok = discover(args), True
+        elif args.action == 'doctor':
             report, ok = doctor(args)
         else:
             if not args.volume.is_dir():

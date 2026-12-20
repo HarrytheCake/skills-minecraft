@@ -2,7 +2,8 @@
 
     python scripts/pack_check.py <pack folder | .zip | mod .jar> [--jar <vanilla client.jar>] [--lang en_us]
 
---jar points at the vanilla client jar of the target version (Prism: libraries/com/mojang/minecraft/<v>/,
+--jar points at the vanilla client jar of the target version (Prism: libraries/com/mojang/minecraft/<v>/minecraft-<v>-client.jar,
+official Java launcher: versions/<v>/<v>.jar under the launcher root; use the base version, not a loader ID,
 Loom: ~/.gradle/caches/fabric-loom/<v>/minecraft-client.jar). With it the check knows the target's pack
 formats (version.json) and can resolve references into the minecraft namespace.
 

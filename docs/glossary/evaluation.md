@@ -28,6 +28,10 @@ _Avoid_: Benchmark, demo, end-to-end test
 One side of a comparison: the baseline without the collection, or the same setup with one profile.
 _Avoid_: Variant, run, condition (that is the art comparison)
 
+**Contamination**:
+An arm gaining access to excluded material, such as another arm's solution or a skill the baseline should not see. A matching word in a transcript is a reason to review, not proof of access.
+_Avoid_: Corrective hint (a different reason to exclude a completion)
+
 **Matched pair**:
 Two arms run with the same agent, model, settings, machine, tools, permissions and starting cache.
 _Avoid_: A/B test

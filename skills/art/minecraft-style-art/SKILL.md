@@ -11,7 +11,7 @@ Rules for making models and textures that fit the vanilla Minecraft look. Source
 
 **Original inventory items:** before designing, revising or comparing sprites, follow [Item direction](ITEM-DIRECTION.md) for the brief, permitted peers, native-grid experiments, critique and blind review. Judge at 64 px display size before zooming.
 
-**Mod styles:** when the new art must sit next to a mod with its own look, read that style's file too. It lists which vanilla rules it overrides and keeps the rest. Each was measured from the mods' own textures and multiblock definitions and reviewed; its "Not measured yet" list is what to ask the user about (in-game screenshots) rather than guess.
+**Mod styles:** when the new art must sit next to a mod with its own look, read that style's file too. It lists which vanilla rules it overrides. Use its measurements as examples of common choices, not design limits. For gaps marked "Not measured yet", look at relevant local references or ask for an in-game screenshot.
 
 | Look | File | For |
 |---|---|---|
@@ -106,6 +106,13 @@ No file for the look you need (Thaumcraft, a realistic or modern pack, another m
 
 ## 3. Workflows
 
+### Before drawing: what should survive at game size?
+
+Use original references or ones cleared for the intended use, including any AI analysis or transfer to a hosted agent. With `mc-inspect`, open each visual study (`study.png`) alongside its `report.md`. Without it, compare the originals at actual size and enlarged with nearest-neighbour scaling. With no reference, sketch directly on the target grid and check the result against the brief.
+
+- **Style inspection:** choose references with the same role as the new asset. Look for how groups of pixels describe a surface or separate parts. Identify a technique to try and where it works, not just a palette size to match.
+- **Subject inspection:** for a concept image or sketch, pick the shapes, gaps and material boundaries that identify the object. Check which disappear at the target size. Redraw the important ones first, even if the proportions change. A wrench may need a wider gap between its jaws more than it needs a detailed grip.
+
 ### Item textures (vanilla: 16×16; use the pack's native grid for HD)
 1. **Base shape:** fill it with a mid-tone and add a dark outline.
 2. **Light and shadow:** light comes from the **top-left**. Add highlights and shadows, and recolor the outline to match.
@@ -142,11 +149,11 @@ python scripts/check_texture.py <file.png | folder> --preview <out folder>    # 
 - **INFO** shows the palette from dark to light, to check the ramps.
 - Open the previews: `<name>.x8.png` (scaled up) and, for blocks, `<name>.3x3.png` (the 3×3 wall).
 
-The script can't see banding, pillow shading or form. That's what the checklist below is for. Done = no ERR, every WARN fixed or explained, and the checklist gone through.
+Compare the draft at game size with the brief and any references. Can you still recognize the subject and distinguish its materials? If a key feature is lost, change the shape or shading, rerun the check and compare the two drafts at the same size. Report any context you couldn't check. A clean file alone doesn't establish a visual match.
 
 ## 5. Review checklist
 
-Use this when critiquing or finishing a model or texture:
+Done = no ERR, every WARN fixed or explained, and the relevant checklist items reviewed on the final draft.
 
 - [ ] Is the element count as low as possible while the object is still recognizable?
 - [ ] Are there stair-stepped slopes or curves? Are all rotations justified?

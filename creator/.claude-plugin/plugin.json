@@ -1,7 +1,7 @@
 {
   "name": "mc-creator",
-  "version": "0.16.0",
-  "description": "Full add-on for mc-modding: guides, ImmersiveCinematics camera and preview recording, local editing, narration, thumbnails, video review and approved social posts.",
+  "version": "0.17.0",
+  "description": "Full add-on for mc-modding: guides, ImmersiveCinematics camera, preview and OBS recording, local editing, narration, thumbnails, video review and approved social posts.",
   "author": {
     "name": "HarrytheCake"
   },

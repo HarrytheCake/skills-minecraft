@@ -78,6 +78,11 @@ Credits for material used:
   These optional integrations use separately installed or authorized tools; no upstream software is bundled.
 - docs/PLAN.md: BiliUp contributors, "biliup" (https://github.com/biliup/biliup), README, licence and CLI uploader
   source reviewed as an integration candidate. No code or binaries bundled.
+- creator/skills/beta/mc-recording: OBS Project and contributors, OBS Studio Windows game/window capture settings
+  (https://github.com/obsproject/obs-studio/tree/31.0.2/plugins/win-capture) and obs-websocket v5 protocol
+  (https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md), including duration and
+  stop semantics checked against obs-websocket 5.5.5 (https://github.com/obsproject/obs-websocket/tree/5.5.5/src).
+  No code or binaries bundled.
 - creator/skills/beta/mc-recording: SanZiNEO and contributors, ImmersiveCinematics WebUI preview wire format
   (https://github.com/SanZiNEO/ImmersiveCinematics/tree/main/runtimes/mc-1.20-1.21/src/main/java/com/immersivecinematics/immersive_cinematics/editor/webui).
   Protocol facts only; no upstream code included. FFmpeg developers, FFmpeg and ffprobe (https://github.com/FFmpeg/FFmpeg),
@@ -93,6 +98,30 @@ Credits for material used:
 - creator/skills/beta/mc-thumbnail and mc-video-review: FFmpeg developers, FFmpeg Filters
   (https://ffmpeg.org/ffmpeg-filters.html), for glyph measurement, composition, black/freeze and audio detection,
   and ffprobe Documentation (https://ffmpeg.org/ffprobe.html), for stream metadata.
+- docs/PIXELIZATION.md: algorithm and licence research only; no source, artwork or binaries included.
+  Timothy Gerstner, Doug DeCarlo, Marc Alexa, Adam Finkelstein, Yotam Gingold and Andrew Nealen,
+  Pixelated Image Abstraction (https://cragl.cs.gmu.edu/pixelate/) and Pixelated Image Abstraction with
+  Integrated User Constraints (https://cragl.cs.gmu.edu/pixelate/journal.html), publication metadata only.
+  Pixagram, smart-downscaler (MIT, https://github.com/pixagram-blockchain/smart-downscaler);
+  AleksTomatoOnion, Pixel-Art Converter (MIT code, https://github.com/AleksTomatoOnion/Pixel_Art_Converter);
+  Astropulse, LLC / Retro Diffusion, Pixel Art Fixer (MIT classical code, https://github.com/Retro-Diffusion/pixel-art-fixer);
+  Nicolas Weber, Michael Waechter, Sandra C. Amend, Stefan Guthe and Michael Goesele, Rapid, Detail-Preserving
+  Image Downscaling (BSD-3-Clause code by Weber and Amend / GCC / TU-Darmstadt, https://github.com/mergian/dpid);
+  Apache Software Foundation, Apache License, Version 2.0, section 4 (https://www.apache.org/licenses/LICENSE-2.0.txt).
+- docs/PIXEL-ARTISTS.md: practice research from The Battle for Wesnoth Wiki contributors (GFDL): Wayfarer,
+  Creating a scratch built sprite (https://wiki.wesnoth.org/Creating_a_scratch_built_sprite); Jetrel,
+  Basic Animation Tutorial (https://wiki.wesnoth.org/Basic_Animation_Tutorial); Creating Unit Art
+  (https://wiki.wesnoth.org/Creating_Unit_Art), Choosing your palette (https://wiki.wesnoth.org/Choosing_your_palette),
+  How to Shade (https://wiki.wesnoth.org/How_to_Shade), Credits (https://wiki.wesnoth.org/Credits) and Copyrights
+  (https://wiki.wesnoth.org/Wesnoth%3ACopyrights). Factual observations only; no tutorial text or art reproduced.
+  Rights and access references only: Derek Yu, Pixel Art Tutorial: Basics (https://www.derekyu.com/makegames/pixelart.html)
+  and Pixel Art (https://www.derekyu.com/art/pixel.html); SLYNYRD, About (https://www.slynyrd.com/about/) and
+  Pixelblog (https://www.slynyrd.com/blog/); Saint11 / Miniboss, Pixel Art Tutorials
+  (https://saint11.art/blog/pixel-art-tutorials/ and https://studiominiboss.itch.io/pixel-art-tutorials);
+  Developers Artist Studio LLC, Farming Assets (https://developersartiststudiollc.itch.io/farming-assets);
+  Thanabits, ThanTale (https://turn3ase.itch.io/thantale); Seliel the Shaper, Mana Seed User License
+  (https://selieltheshaper.weebly.com/user-license.html) and Farmer Sprite System (https://seliel-the-shaper.itch.io/farmer-base);
+  Construct, Terms and Conditions (https://www.construct.net/en/terms-and-conditions).
 - docs/THUMBNAILS.md and creator/skills/beta/mc-thumbnail: optional background research, based on the following materials:
   OpenMOSS contributors, MOSS-Image (https://github.com/OpenMOSS/MOSS-Image) and MOSS-Image-SFT model card
   (https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT); Krea, Krea 2 open source (https://www.krea.ai/krea-2-open-source),

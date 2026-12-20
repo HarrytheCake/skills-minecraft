@@ -1,6 +1,6 @@
 # One self-test attempt
 
-Use [the verifier](scripts/selftest.py) for an instrumented project that can emit this protocol. It does not launch the game, add tests or interpret arbitrary logs. For an existing runner with another format use its equivalent fresh-run evidence. If no runner exists, collect observed results manually or report untested.
+Use [the verifier](scripts/selftest.py) for an instrumented project that can emit this protocol. It does not launch the game, add tests or interpret arbitrary logs. For an existing runner with another format use its equivalent fresh-run evidence. For a direct dev client, [the foreground runner](SMOKE.md) performs steps 1 and 3 and supplies the environment for step 2. If the project lacks instrumentation, adapt the [test-only Java template](TEMPLATE.md), collect manual observations or report untested.
 
 1. **Before launch**, name each assertion. Include the negative controls. In a private workspace, from the skill folder run:
 

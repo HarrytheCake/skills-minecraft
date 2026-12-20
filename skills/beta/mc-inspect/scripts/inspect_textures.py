@@ -4,11 +4,11 @@ sheets to look at. Read-only, standard library only (Python 3.9+).
 
     python scripts/inspect_textures.py <instance or game folder> --mod gtceu[,ae2] [--out mc-inspect-out]
                                        [--kinds block,item] [--sheet 64] [--jars-only]
-    python scripts/inspect_textures.py list <instance or game folder>      # namespaces with texture counts
+    python scripts/inspect_textures.py list <instance or game folder> [--jars-only]  # namespaces with texture counts
 
 Writes <out>/textures/<ns>.json (every texture's numbers + per-folder summary), <out>/textures/<ns>.md (the
 summary to read) and <out>/textures/sheets/<ns>/<folder>.png (up to --sheet textures per folder, scaled up on a
-grey checkerboard; the .md lists which cell is which file). Sources: the vanilla client jar (Prism layout, so
+grey checkerboard; the .md lists which cell is which file). Sources: the vanilla client jar (Prism or official --official-version <root>/versions/<id>/<id>.json, so
 `--mod minecraft` gives the vanilla baseline to compare with), enabled mod jars (and jars nested in them),
 then kubejs/assets/ (the pack's own textures, which replace a jar's at the same path and add new ones; leave them
 out with --jars-only to describe the mod's own look rather than the pack's; with it, `minecraft` is the vanilla
@@ -34,7 +34,7 @@ import zlib
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import png  # noqa: E402  (same folder)
-from inspect_pack import game_dir, vanilla_jar, versions  # noqa: E402
+from inspect_pack import game_dir, selection, vanilla_jar, versions  # noqa: E402
 
 TEX = re.compile(r"^assets/([a-z0-9_.\-]+)/textures/(.+)\.png$")
 HUES = ["red", "orange", "yellow", "lime", "green", "teal", "cyan", "azure", "blue", "violet", "magenta", "pink"]
@@ -65,7 +65,7 @@ def find_textures(gd, want, jars_only=False, instance=None):
     vj = vanilla_jar(instance, versions(instance)["minecraft"]) if instance else None
     if vj:
         jar_textures(vj, f"vanilla {vj.name}", want, out)
-    mod_want = (lambda ns, p: ns != "minecraft" and want(ns, p)) if jars_only and vj else want  # pure vanilla baseline
+    mod_want = (lambda ns, p: ns != "minecraft" and want(ns, p)) if jars_only else want
     for j in sorted((gd / "mods").glob("*.jar")):
         jar_textures(j, f"mods/{j.name}", mod_want, out)
     root = gd / "kubejs" / "assets"
@@ -269,10 +269,11 @@ def main(argv):
             stream.reconfigure(encoding="utf-8", errors="replace")
     if not argv or argv[0] in ("-h", "--help"):
         sys.exit(__doc__)
+    jars_only = "--jars-only" in argv
     if argv[0] == "list":
-        gd, _ = game_dir(argv[1])
+        gd, instance = game_dir(argv[1], selection(argv))
         counts = {}
-        for (ns, path) in find_textures(gd, lambda ns, p: True):
+        for (ns, path) in find_textures(gd, lambda ns, p: True, jars_only, instance):
             counts.setdefault(ns, {}).setdefault(path.split("/")[0], 0)
             counts[ns][path.split("/")[0]] += 1
         for ns, c in sorted(counts.items(), key=lambda kv: -sum(kv[1].values())):
@@ -280,12 +281,12 @@ def main(argv):
         return
     if "--mod" not in argv:
         sys.exit("--mod <namespace>[,<namespace>] is required (see `list`).\n" + __doc__)
-    gd, instance = game_dir(argv[0])
+    gd, instance = game_dir(argv[0], selection(argv))
     mods = argv[argv.index("--mod") + 1].split(",")
     kinds = argv[argv.index("--kinds") + 1].split(",") if "--kinds" in argv else ["block", "item"]
     per_sheet = int(argv[argv.index("--sheet") + 1]) if "--sheet" in argv else 64
     out = pathlib.Path(argv[argv.index("--out") + 1]) if "--out" in argv else pathlib.Path("mc-inspect-out")
-    found = find_textures(gd, lambda ns, p: ns in mods and p.split("/")[0] in kinds, "--jars-only" in argv, instance)
+    found = find_textures(gd, lambda ns, p: ns in mods and p.split("/")[0] in kinds, jars_only, instance)
     for ns in mods:
         entries, palettes, decoded, bad = [], {}, {}, []
         for (n, path), (source, data, meta) in sorted(found.items()):
@@ -308,6 +309,8 @@ def main(argv):
                         if p[3] > 0:
                             pal[quant(p)] = pal.get(quant(p), 0) + 1
         if not entries:
+            if jars_only and ns == "minecraft":
+                raise SystemExit("vanilla baseline unavailable: check the installed base client jar and texture kinds")
             print(f"{ns}: no {'/'.join(kinds)} textures found (check the namespace with `list`)")
             continue
         summary = summarise(entries, palettes)
@@ -332,4 +335,7 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    try:
+        main(sys.argv[1:])
+    except (OSError, zipfile.BadZipFile) as exc:
+        raise SystemExit(f"Inspection failed ({type(exc).__name__}); check version chain, local files and arguments.") from None

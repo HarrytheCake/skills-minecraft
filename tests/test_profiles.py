@@ -67,6 +67,31 @@ class Profiles(unittest.TestCase):
                 skill.write_text(f'---\n{text}\n---\n')
                 self.check(f'skills/beta/mc-modding/SKILL.md: frontmatter key {key!r} appears more than once')
 
+    def test_trigger_report_counts_names_and_descriptions_by_profile(self):
+        skill = self.root / 'skills/beta/mc-modding/SKILL.md'
+        skill.write_text('---\nname: mc-modding\ndescription: "测试: X"\n---\nNot a trigger.', encoding='utf-8')
+        for profile, expected in [('lite', {'mc-modding': 15}),
+                                  ('full', {'mc-modding': 15, 'mc-creator': 14})]:
+            with self.subTest(profile=profile):
+                result = subprocess.run([sys.executable, '-B', 'scripts/check_skills.py', '--triggers', profile],
+                                        cwd=self.root, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertTrue(result.stdout.startswith('{'), result.stdout)
+                report = json.loads(result.stdout)
+                self.assertEqual(report['profile'], profile)
+                self.assertEqual(report['characters_by_skill'], expected)
+                self.assertEqual(report['total_characters'], sum(expected.values()))
+
+    def test_template_sources_cannot_embed_local_paths(self):
+        template = self.root / 'skills/beta/mc-modding/templates'
+        template.mkdir()
+        for name in ('Probe.java', 'build.gradle', 'gradle.properties'):
+            with self.subTest(name=name):
+                path = template / name
+                path.write_text('path = ' + 'X:' + '/private/example')
+                self.check(name + ': line 1: an absolute local path')
+                path.unlink()
+
     def test_install_cannot_activate_servers(self):
         (self.root / '.mcp.json').write_text('{}')
         self.check('MCP setup must be opt-in')

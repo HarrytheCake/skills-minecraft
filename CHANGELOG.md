@@ -1,8 +1,28 @@
 # Changelog
 
+## Unreleased
+
+- `mc-modding` 0.21.0: `mc-dev-client-test` adds a [foreground runner](skills/dev/mc-dev-client-test/SMOKE.md) that checks both results and actual exit status, an [opt-in Java test template](skills/dev/mc-dev-client-test/TEMPLATE.md) and an [optional Windows game-window capture](skills/dev/mc-dev-client-test/WINSHOT.md). Launch and capture default to preview. Dev results do not verify the installed jar.
+- `mc-modding` 0.21.0: `mc-porting` can [check Java mixin strings](skills/dev/mc-porting/MIXIN-STRINGS.md) against local Tiny v2 mappings. It reports candidates or requests manual review without editing the source.
+- Offline evaluators can [verify prepared Lite inputs and flag transcript indicators](evals/zero-shot/AUDIT.md) and [compare two reviewed records](evals/zero-shot/COMPARE.md). The audit checks foreign arm paths and nested Read results. It ignores Gradle `plugins {` headers but flags a `plugins` listing followed by JSON on the next line. Neither command starts a trial.
+
+- `mc-modding` 0.21.0: `mc-environment` finds launcher candidates in selected locations and asks for both build pins before `doctor`. `mc-instance` covers Prism, MultiMC and the official Java launcher. `mc-inspect` follows selected local version metadata to the base client jar, and both pack checkers now point to both jar layouts.
+
+- `mc-modding` 0.21.0: `mc-inspect` now checks the contents of the vanilla jar, mod jars, data packs, KubeJS inputs and quest chapters before reusing a report. Marked Prism instances take precedence over stray `mods/` folders. Unlistable inputs and incomplete reports block reuse. Regenerate older reports. Mixed launcher selections and mod replacements masquerading as a vanilla texture baseline are rejected.
+- `mc-modding` 0.21.0: the generated `mc-scaffold` starter passed an offline Gradle clean build and jar check using cached dependencies. Wrapper generation and gameplay are still unverified.
+- `scripts/check_skills.py --triggers lite` (or `full`) reports the character count of each name and description, not a token estimate. The local-path check now covers Java, Gradle and properties files.
+
+- `mc-modding` 0.21.0: [visual inspection](skills/beta/mc-inspect/VISUAL.md) compares clusters, edges, shading and colours across selected pixel art and shows which features a concept may lose at sprite size. Art and GUI guidance now uses relevant references and checks the redraw at game size.
+
+- `mc-creator` 0.17.0: `mc-social-publish` blocks edited previews from bypassing an unresolved submission to the same account and requires a readable state listing before reservation. It validates saved receipts, distinguishes acceptance and moderation from publication, rechecks scheduled posts by ID and writes UTF-8 previews on Windows. The [offline rehearsal](tests/test_distribution.py) exercises two fictional destinations without uploading.
+
+- `mc-creator` 0.17.0: `mc-recording` adds an optional local OBS controller for a dedicated Windows game source and a client for experimental fixed-rate camera export. Preview sockets handle ping frames. The OBS controller rejects recordings whose decoded frame count disagrees with the file, even when OBS reports zero drops. Two live takes stopped early on encoder startup. The controller now tolerates buffered frames and checks for sustained stalls against a capture deadline. A live recording passed media review but lacked a completion record. The controller now waits for OBS to finish writing the matching file before verification. The live Windows retest with Minecraft Window Capture and application audio passed verification and produced a completion record. Subsequent local-path guards and deadline-aware scene polling have synthetic tests only; slow calls can still delay stopping. The development mod is not bundled.
+
+- Both READMEs now recommend [mattpocock/skills](https://github.com/mattpocock/skills) as an optional companion and explain how to install selected skills.
+
 ## 0.20.0 (2026-12-19, mc-modding)
 
-- [PLAN](docs/PLAN.md#rehearsal-a-create-add-on-end-to-end-mc-modding-0190): the Create add-on rehearsal passed the offline Lite release check, with `mc-release`'s checker run in its documented order on the tested jar. The *fresh install* gate is still open. The art comparison is paused.
+- [PLAN](docs/PLAN.md#rehearsal-a-create-add-on-end-to-end-mc-modding-0190): the Create add-on rehearsal passed the offline Lite release check, with `mc-release`'s checker run in its documented order on the tested jar. The art comparison is paused.
 - [PLAN](docs/PLAN.md#fresh-install-check-and-trial-staging-mc-modding-0190-2026-12-15): a fresh install of Lite from GitHub passed the *fresh install and setup* check; the Lite trial is staged with frozen conditions. [ZERO-SHOT.md](docs/ZERO-SHOT.md) now says how to isolate unattended arms (tokens, git credentials, build cache, earlier solutions, transcript check).
 - [PLAN](docs/PLAN.md#multiple-launchers-planned-2026-12-15): support for more launchers than Prism is planned (not built yet); [SCOPE](SCOPE.md) names the launchers in scope; the [inspection glossary](docs/glossary/inspection.md) defines *launcher*, *instance* and *game folder*. PLAN gives the fresh-install check's token counts.
 - README (English and Simplified Chinese): a *Tokens and time saved* table from one clean pair, the same setup question with Lite and with no skills (Lite: 9% fewer tokens, 41% less output, 19% cheaper, 36% faster). [PLAN](docs/PLAN.md#fresh-install-check-and-trial-staging-mc-modding-0190-2026-12-15) has the pair, why the first no-skills run was spoiled, and what reading the skills cost (about 9% of the Lite run).
