@@ -1,6 +1,6 @@
 ---
 name: mc-environment
-description: Find Minecraft launcher instances, check Java and Gradle prerequisites or estimate toolchain downloads and disk space.
+description: Check Minecraft build prerequisites (installed JDKs, cached Gradle), estimate toolchain downloads and disk space, or search unknown locations for launcher instance folders.
 metadata:
   status: beta
 ---

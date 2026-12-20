@@ -1,6 +1,6 @@
 ---
 name: mc-recording
-description: Record Minecraft gameplay with game audio in OBS, save a silent ImmersiveCinematics preview, or export a fixed-rate cinematic camera shot.
+description: Record Minecraft gameplay with game audio in OBS, or save a silent ImmersiveCinematics preview of a cinematic take for editing.
 metadata:
   status: beta
 ---

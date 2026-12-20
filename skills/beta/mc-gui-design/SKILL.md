@@ -9,7 +9,7 @@ metadata:
 
 **Beta:** a first draft. Its rules come from vanilla's own GUI files and from real mod UI work, but it hasn't been used across many projects yet. Expect changes.
 
-Measurements and vanilla facts are in [`REFERENCE.md`](REFERENCE.md). Pick the UI library with `mc-library-choice`. Draw the textures with `minecraft-style-art`, and check their files with `mc-resource-pack`. For a mod-specific screen, compare its actual GUI sprites and screenshots. Use `mc-inspect` style inspection on relevant sprites when available. Identify how a slot differs from a button and how active states stand out. A machine casing alone tells you little about the mod's panels.
+Measurements and vanilla facts are in [`REFERENCE.md`](REFERENCE.md). Pick the UI library with `mc-library-choice`. Draw the textures with `minecraft-style-art`, and check their files with `mc-resource-pack`. For a mod-specific screen, start from that look's style file in `minecraft-style-art` (`styles/`) if one exists, then compare the mod's actual GUI sprites and screenshots. Use `mc-inspect` style inspection on relevant sprites when available. Identify how a slot differs from a button and how active states stand out. A machine casing alone tells you little about the mod's panels.
 
 ## Steps
 
