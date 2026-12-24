@@ -19,8 +19,8 @@ Give your coding agent a way to check a Minecraft project before it changes it. 
 
 | Profile | Plugins in this checkout | Skills | Of which beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.21.0](.claude-plugin/plugin.json) | 28 | 14 |
-| **Full** | [`mc-modding` 0.21.0](.claude-plugin/plugin.json) + [`mc-creator` 0.17.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
+| **Lite** | [`mc-modding` 0.22.0](.claude-plugin/plugin.json) | 28 | 12 |
+| **Full** | [`mc-modding` 0.22.0](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 36 | 20 |
 
 <!-- AUTO:profiles:end -->
 
@@ -183,6 +183,8 @@ Each folder is a standalone **Agent Skill**. Describe the task in plain language
 | [`mc-performance`](skills/dev/mc-performance/SKILL.md) | Reproducing lag, profiling with spark or JFR, and comparing frame times against baseline noise |
 | [`mc-translation`](skills/dev/mc-translation/SKILL.md) | Checking translation keys, arguments, fallback text and layouts for longer strings or CJK |
 | [`mc-mod-compat`](skills/dev/mc-mod-compat/SKILL.md) | Checking required hosts, missing dependencies and safe optional integrations such as JEI or Jade |
+| [`mc-mod-ci`](skills/dev/mc-mod-ci/SKILL.md) | Building and publishing a mod to GitHub, Modrinth or CurseForge with release checks |
+| [`mc-quests`](skills/dev/mc-quests/SKILL.md) | Editing FTB Quests with automatic layout, three-way merges and reference checks |
 
 ### art
 
@@ -205,10 +207,8 @@ Included in both profiles. These skills are still evolving or apply beyond Minec
 | [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | Choosing JUnit, headless GameTests or client tests for a loader and wiring them into CI |
 | [`mc-datagen`](skills/beta/mc-datagen/SKILL.md) | Generating models, loot tables, recipes, tags and lang from code, and keeping the output in step with it |
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | Writing READMEs and mod listings, adding GitHub badges, refreshing compatibility tables and checking local links across translations |
-| [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | Building and publishing a mod to GitHub, Modrinth or CurseForge with release checks |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | Exporting a packwiz `.mrpack`, testing credentials and verifying a published pack |
 | [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | Inspecting game and loader versions, host metadata and Java APIs, item references in local jars, pack IDs, recipes, quests, textures and multiblocks. [Compare pixel art or study a concept at sprite size](skills/beta/mc-inspect/VISUAL.md). |
-| [`mc-quests`](skills/beta/mc-quests/SKILL.md) | Editing FTB Quests with automatic layout, three-way merges and reference checks |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | Simulating progression, drop rates, difficulty and economies before a playtest |
 
 ### Full only: creator (beta)
@@ -259,4 +259,4 @@ The plugin layout follows [mattpocock/skills](https://github.com/mattpocock/skil
 
 The inventory item study tested [Pixagram’s Smart Downscaler](https://github.com/pixagram-blockchain/smart-downscaler) against ordinary resizing. The skills don't require or bundle it.
 
-Apache-2.0 ([`LICENSE`](LICENSE)). Credits for outside material, including the Blockbench Wiki "Minecraft Style Guide" behind the art skill, are in [`NOTICE`](NOTICE). Minecraft is a trademark of Mojang Synergies AB; this project is not affiliated with Mojang or Microsoft.
+Apache-2.0 ([`LICENSE`](LICENSE)). Credits for outside material are in [`NOTICE`](NOTICE). Minecraft is a trademark of Mojang Synergies AB; this project is not affiliated with Mojang or Microsoft.

@@ -19,8 +19,8 @@
 
 | 版本 | 当前代码中的插件 | 技能总数 | 其中 Beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.21.0](.claude-plugin/plugin.json) | 28 | 14 |
-| **Full** | [`mc-modding` 0.21.0](.claude-plugin/plugin.json) + [`mc-creator` 0.17.0](creator/.claude-plugin/plugin.json) | 36 | 22 |
+| **Lite** | [`mc-modding` 0.22.0](.claude-plugin/plugin.json) | 28 | 12 |
+| **Full** | [`mc-modding` 0.22.0](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 36 | 20 |
 
 <!-- AUTO:profiles:end -->
 
@@ -183,6 +183,8 @@ Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpococ
 | [`mc-performance`](skills/dev/mc-performance/SKILL.md) | 复现卡顿，用 spark 或 JFR 分析，对照基线噪声比较帧时间 |
 | [`mc-translation`](skills/dev/mc-translation/SKILL.md) | 检查翻译键、参数、回退文本，以及长字符串和中日韩文字的排版 |
 | [`mc-mod-compat`](skills/dev/mc-mod-compat/SKILL.md) | 检查必需前置、缺失依赖以及 JEI、Jade 等可选联动的加载安全性 |
+| [`mc-mod-ci`](skills/dev/mc-mod-ci/SKILL.md) | 自动构建模组，检查发布配置，发布到 GitHub、Modrinth 或 CurseForge |
+| [`mc-quests`](skills/dev/mc-quests/SKILL.md) | 编辑 FTB 任务书，自动布局、三方合并并检查引用 |
 
 ### art（美术）
 
@@ -205,10 +207,8 @@ Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpococ
 | [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | 按加载器选择 JUnit、无界面 GameTest 或客户端测试并接入 CI |
 | [`mc-datagen`](skills/beta/mc-datagen/SKILL.md) | 用代码生成模型、战利品表、配方、标签和语言文件，并让生成结果和代码保持一致 |
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | 编写项目 README 和模组发布页，添加 GitHub 徽章、自动更新兼容性表，检查本地链接及翻译 |
-| [`mc-mod-ci`](skills/beta/mc-mod-ci/SKILL.md) | 自动构建模组，检查发布配置，发布到 GitHub、Modrinth 或 CurseForge |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | 用 packwiz 导出 `.mrpack`，测试令牌并核对已发布的整合包 |
 | [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | 只读检查游戏和加载器版本、前置模组元数据与 Java API 签名、本地 jar 中的物品参考、整合包 ID、配方、任务、贴图和多方块定义。[对比像素画风格，查看概念图缩小后会丢失哪些细节](skills/beta/mc-inspect/VISUAL.md)。 |
-| [`mc-quests`](skills/beta/mc-quests/SKILL.md) | 编辑 FTB 任务书，自动布局、三方合并并检查引用 |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | 在试玩前模拟进度、掉落率、难度和经济系统 |
 
 ### Full 专属：创作工具（beta）
@@ -259,4 +259,4 @@ python -m unittest discover -s tests
 
 物品栏图标研究测试了 [Pixagram 的 Smart Downscaler](https://github.com/pixagram-blockchain/smart-downscaler)，并与普通缩放的效果作了比较。技能不依赖该工具，也未打包该工具。
 
-Apache-2.0（见 [`LICENSE`](LICENSE)）。外部素材的致谢写在 [`NOTICE`](NOTICE) 里，其中包括美术技能所依据的 Blockbench Wiki《Minecraft Style Guide》（作者 MasterianoX，参考了 B 站用户“爱喝咖啡的当麻”的中文翻译）。Minecraft 是 Mojang Synergies AB 的商标；本项目与 Mojang 和 Microsoft 没有关联。
+Apache-2.0（见 [`LICENSE`](LICENSE)）。外部素材的致谢写在 [`NOTICE`](NOTICE) 里。Minecraft 是 Mojang Synergies AB 的商标；本项目与 Mojang 和 Microsoft 没有关联。

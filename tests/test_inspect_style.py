@@ -261,6 +261,23 @@ class AgentJobTest(unittest.TestCase):
             self.assertIn(word, text)
         self.assertFalse((self.out / "jobs" / "job2").exists())
 
+    def test_brief_needs_a_rights_note_for_images(self):
+        sheet = self.out / "sheet.png"
+        sheet.write_bytes(b"made up")
+        base = ("agent_job.py", "brief", self.out, "--name", "job3", "--about", "x", "--input", sheet)
+        for extra in ((), ("--image-rights", " ")):
+            code, text = run(*base, *extra)
+            self.assertEqual(code, 1)
+            self.assertIn("--image-rights", text)
+            self.assertFalse((self.out / "jobs" / "job3").exists())
+        code, text = run(*base, "--image-rights", "asked mock@example.com")
+        self.assertEqual(code, 1)
+        self.assertIn("--image-rights: e-mail", text)
+        code, text = run(*base, "--image-rights", "Mock Mod textures: MIT, LICENSE in its repository")
+        self.assertEqual(code, 0, text)
+        job = json.loads((self.out / "jobs" / "job3" / "job.json").read_text(encoding="utf-8"))
+        self.assertIn("MIT", job["image_rights"])
+
     def test_check(self):
         job = self.out / "jobs" / "j"
         job.mkdir(parents=True)

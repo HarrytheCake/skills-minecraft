@@ -1,13 +1,11 @@
 ---
 name: mc-quests
 description: "Write or change FTB Quests chapters and quests (1.20.1 and 1.21.1 lines) through a JSON working copy that never overwrites hand or in-game edits: add quests, tasks, rewards, dependencies, lang text, automatic layout, checks for broken dependencies and unknown items. Use when making or editing a modpack's quest book, or designing a quest line from the pack's progression."
-metadata:
-  status: beta
 ---
 
 # FTB Quests books
 
-**Beta:** drafted on two real FTB Quests books (2001 line on Forge 1.20.1, 2101 line on NeoForge 1.21.1, up to 1,934 quests) and measured on four more for layout. Better Questing and other quest mods are not covered.
+Covers FTB Quests only (the 2001 line on Minecraft 1.20.1, the 2101 line on 1.21.1), not Better Questing or other quest mods. Writing into a live book that is also edited in game has been used on the 2001 line; on the 2101 line only copies were written *(unchecked in a live book)*.
 
 Quest books are edited by hand in game **and** by tools, often on the same day. The script is built for that **mix**: it changes only the fields the spec changed, refuses when a field was also changed in the files since the import, and leaves every untouched file byte-identical. Keep that guarantee: every edit to the book goes through `write`, and the files are never edited from the spec by other means.
 
@@ -25,7 +23,8 @@ Files:
 5. **Check:** `python scripts/quests.py check quests-spec --report mc-inspect-out`. Done = 0 errors, and every warning about an item ID either fixed or explained (runtime-made item, confirmed in game).
 6. **Plan:** `python scripts/quests.py write quests-spec <quests folder>`. Show the user the plan. A `CONFLICT` means the files changed under the spec: take the files' value into the spec, or ask the user which wins. Done = 0 conflicts and the user approved the plan.
 7. **Apply** with the game closed (FTB saves the book from memory and would overwrite the files): `write ... --apply`, plus `--allow-delete` only when the user asked for the deletions. Done = "Spec and .base re-imported from the files"; backups are in `quests-spec/.backups/`.
-8. **In game:** the user opens the book and checks the new quests (positions, icons, text). Their fixes in the game editor are safe: the next `import` (or the next `write`) picks them up.
+8. **Shipping the book in a pack?** The pack must carry the book as it is now, in-game edits included: compare the export with the instance (`mc-pack-ci`, *Compare with the instance*).
+9. **In game:** the user opens the book and checks the new quests (positions, icons, text). Their fixes in the game editor are safe: the next `import` (or the next `write`) picks them up.
 
 ## Designing a quest line
 

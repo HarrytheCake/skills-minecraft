@@ -2,6 +2,8 @@
 
 Overrides for the vanilla rules in [`../SKILL.md`](../SKILL.md) for new tech content (machines, generators, conduits, components) that should fit next to common tech mods without copying any one of them. For GregTech, Mekanism, AE2 or Create, use their own style files. Measured for Minecraft 1.20.1 on Thermal Series, Immersive Engineering, Industrial Foregoing, Powah, PneumaticCraft: Repressurized and Ender IO (about 3,300 block and item textures from their jars) against vanilla 1.20.1 (1,510 textures). Multiblock numbers come from 46 structure templates of Immersive Engineering and two of its add-ons. A rule here holds for most of the six; where one mod differs, it is named.
 
+**Your own pixels:** this file describes a look so that new art can stand beside it. Draw from an empty grid; don't trace, recolour or paste the mod's textures. These mods' terms differ: Thermal's repositories reserve all rights, and Immersive Engineering asks for permission before its assets are copied. Checked 2026-12-24; read the current terms before any use of the files themselves.
+
 ## What changes from vanilla
 
 | Vanilla rule | Tech |

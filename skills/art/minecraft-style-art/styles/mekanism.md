@@ -2,6 +2,8 @@
 
 Overrides for the vanilla rules in [`../SKILL.md`](../SKILL.md) when new art must sit next to Mekanism (machines, factories, tiered storage and transmitters). Measured on Mekanism and Mekanism Generators 10.4.16 for Minecraft 1.20.1 (732 block and item textures from their jars, interlaced files included) against vanilla 1.20.1 (1,510 textures). Numbers are medians per texture folder. Mekanism's multiblocks (boilers, induction matrix, evaporation tower, turbine, reactors) are assembled in code; only their parts' textures were read.
 
+**Your own pixels:** this file describes a look so that new art can stand beside it. Draw from an empty grid; don't trace, recolour or paste the mod's textures. Mekanism is MIT (its LICENSE). Checked 2026-12-24; read the current terms before any use of the files themselves.
+
 ## What changes from vanilla
 
 | Vanilla rule | Mekanism |
@@ -76,7 +78,7 @@ Overrides for the vanilla rules in [`../SKILL.md`](../SKILL.md) when new art mus
 - Don't leave machine faces smooth; do leave model sheets smooth.
 - Don't frame factory or bin faces; do frame machine faces and casings.
 - Don't paint tier colours, side-config colours or active lights into shared base textures; use the `led` or `glow` layer or the grey mask.
-- Don't drop the factory hazard band or its latch tabs, and don't reorder the tier colours.
+- Don't reorder the tier colours: players read them as information. Mark a new factory as one with a warning band and side details of your own design.
 
 ## Not measured yet
 

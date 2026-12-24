@@ -2,7 +2,7 @@
 read-only, check the answer. The agent only reads and answers; this script writes every file. Standard library only.
 
     python scripts/agent_job.py brief <out folder> --name <job> --about "<what to describe>" --input <file> [--input …]
-                                [--pack <instance folder>] [--model <model>]
+                                [--pack <instance folder>] [--model <model>] [--image-rights "<licence and source>"]
     python scripts/agent_job.py run <out folder>/jobs/<job> [--timeout 900]
     python scripts/agent_job.py check <out folder>/jobs/<job>
 
@@ -10,7 +10,9 @@ brief  makes <out>/jobs/<job>/: brief.md (task, rules, report format), inputs/ (
        .txt and .png only) and job.json. Text is scrubbed first: the out folder's and --pack's absolute paths become
        relative; then any absolute path, e-mail address, UUID or the user's account name left in a file stops the
        brief (exit 1, every hit listed). Files that hold personal data by nature (options.txt, servers.dat,
-       usercache.json, logs, …) are refused outright.
+       usercache.json, logs, …) are refused outright. PNG inputs are someone's art: they need --image-rights, a
+       note saying which licence or permission allows sending them. It is scrubbed like the rest and recorded in
+       job.json; the script doesn't judge it.
 run    starts the Antigravity CLI (`agy`, found on PATH or in its default install folder) headless and read-only:
        `agy -p <prompt> --mode plan --output-format json` in the job folder, with `--model` only when job.json
        names one. Saves the raw answer as raw.json and its text as report.md. Without `agy`: exit 2 and the
@@ -91,7 +93,7 @@ def scrub(text, roots):
     return text, hits
 
 
-def make_brief(out, name, about, inputs, pack, model):
+def make_brief(out, name, about, inputs, pack, model, image_rights=None):
     if not re.fullmatch(r"[a-z0-9][a-z0-9_\-]*", name):
         sys.exit("--name: lowercase letters, digits, - and _ only")
     job = out / "jobs" / name
@@ -118,8 +120,13 @@ def make_brief(out, name, about, inputs, pack, model):
         text, hits = scrub(f.read_text(encoding="utf-8", errors="replace"), roots)
         problems += [f"{rel}: {kind} {what}" for kind, what in hits]
         staged.append((rel, f, text))
+    images = [rel for rel, _, text in staged if text is None]
+    if images and not (image_rights or "").strip():
+        problems.append(f"{', '.join(images)}: say what allows sending these images with --image-rights "
+                        '"<art licence or permission, and where it is stated>", or leave them out')
     _, hits = scrub(about, roots)
     problems += [f"--about: {kind} {what}" for kind, what in hits]
+    problems += [f"--image-rights: {kind} {what}" for kind, what in scrub(image_rights or "", roots)[1]]
     if problems:
         print("Brief not made: fix these at the source (or leave the file out) and run again:")
         print("\n".join(f"  - {p}" for p in problems))
@@ -138,6 +145,7 @@ def make_brief(out, name, about, inputs, pack, model):
     (job / "brief.md").write_text(BRIEF.format(name=name, about=about.strip(), inputs=listing,
                                                sections="\n".join(f"- {s}" for s in SECTIONS)), encoding="utf-8")
     (job / "job.json").write_text(json.dumps({"name": name, "model": model, "inputs": [r for r, _, _ in staged],
+                                              "image_rights": (image_rights or "").strip() or None,
                                               "created": datetime.datetime.now().isoformat(timespec="seconds")},
                                              indent=1), encoding="utf-8")
     print(f"brief ready: {job / 'brief.md'} ({len(staged)} inputs). Read it before running.")
@@ -246,7 +254,8 @@ def main(argv):
         inputs = [argv[i + 1] for i, a in enumerate(argv) if a == "--input"]
         if "--name" not in argv or "--about" not in argv or not inputs:
             sys.exit("brief needs --name, --about and at least one --input\n" + __doc__)
-        make_brief(pathlib.Path(argv[1]), opt("--name"), opt("--about"), inputs, opt("--pack"), opt("--model"))
+        make_brief(pathlib.Path(argv[1]), opt("--name"), opt("--about"), inputs, opt("--pack"), opt("--model"),
+                   opt("--image-rights"))
     elif argv[0] == "run":
         run(pathlib.Path(argv[1]), int(opt("--timeout", "900")))
     elif argv[0] == "check":

@@ -1,13 +1,11 @@
 ---
 name: mc-mod-ci
 description: "Set up or fix automated build and release for a Minecraft mod: GitHub Actions builds, GitHub releases, publishing to Modrinth and CurseForge, secrets, version bumps. Use when adding CI or auto-publishing to a mod, or when a release workflow fails or publishes the wrong thing."
-metadata:
-  status: beta
 ---
 
 # Mod CI and auto-publishing
 
-**Beta:** drafted from one real multi-mod setup: a dozen mods, each with GitHub Actions builds and releases once per version, plus GitLab copies. It hasn't been used for a second project yet, and Modrinth/CurseForge publishing of **mods** through it is untested here.
+Used on a dozen single mods with GitHub releases, and on one mod with 14 loader and version builds sent to CurseForge from GitHub Actions. Publishing a **mod** to Modrinth, and the `mc-publish` step in the template, are *(unchecked)* here.
 
 **Publishing is public and hard to undo:** a version on Modrinth or CurseForge is downloaded, cached and mirrored within minutes. The agent sets things up and runs dry runs freely, but **asks the user before any step that publishes for real**: the first push that triggers a release, a manual workflow run, or an upload by hand.
 
@@ -37,4 +35,15 @@ Files: [`templates/build-release.yml`](templates/build-release.yml) (build on ev
 - **A mod that a pack or another mod depends on is published before the thing that uses it.**
 - Check the publish actions' and plugins' current versions on their READMEs before copying: `Kira-NT/mc-publish` (GitHub Action), or the Gradle plugins `me.modmuss50.mod-publish-plugin`, `com.modrinth.minotaur` and `net.darkhax.curseforgegradle`. Pick one route per platform.
 - Multi-loader or multi-version builds publish each jar with its own loaders and game versions. Don't let one jar's metadata stand for all of them.
-- CurseForge and Modrinth review new projects, and CurseForge may hold new files for approval *(unchecked: timing varies)*. "Published" means visible on the project page, not "the workflow passed".
+- CurseForge and Modrinth review new projects, and CurseForge holds new files for approval. "Published" means visible on the project page, not "the workflow passed".
+
+## CurseForge without a publish action
+
+A small script against the official [Upload API](https://support.curseforge.com/support/solutions/articles/9000197321-curseforge-upload-api) is enough. What a real 14-file release showed:
+
+- **Name the versions.** Send `gameVersionNames`, such as `["1.20.4", "Fabric", "Client"]`. Looking up numeric IDs failed: one version name didn't resolve to exactly one ID.
+- **Test with one held file.** Upload a single jar with `releaseType: "alpha"` and `isMarkedForManualRelease: true`, after the user agrees. It proves the token can upload to this project; reading the version list only proves the token is valid.
+- **One jar per upload,** each with its own loader and version. Keep the returned file ID as the receipt: it means submitted, not approved.
+- **Never retry an unclear answer.** After a timeout or a missing ID, look at the project's Files page first, or the file goes up twice.
+- **Keep credentials narrow.** Put the token in a GitHub environment limited to the release branch, and gate the upload job on a repository variable the user switches on for that release.
+- **Check the jar against CurseForge's file policy before submitting.** In that release, self-test classes and code that contacts a server address set at run time had to come out first.

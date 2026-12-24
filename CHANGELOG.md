@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- `mc-modding` 0.22.0: `minecraft-style-art` is rewritten from our own measurements of vanilla and our own drawing sessions. It no longer builds on the Blockbench Wiki guide, for which no licence was found ([NOTICE](NOTICE)). New: [held items](skills/art/minecraft-style-art/HELD-ITEMS.md) covers slanted tools, narrow blades and bow stages, including the model files each version needs.
+- `mc-modding` 0.22.0: `draw_grid.py` adds a silhouette sheet, a [mirror option](skills/art/minecraft-style-art/DRAW-GRID.md#mirror) with two diagonals, diagonal symmetry and a list of rim pixels that fade into the slot grey.
+- `mc-modding` 0.22.0: art rights come first. Every style file says to draw your own pixels and names the mods' art terms; `mc-inspect` checks the art licence before opening sheets, and `agent_job.py brief` refuses images without an `--image-rights` note. `NOTICE` credits four measured sources it had left out.
+- `mc-modding` 0.22.0: `mc-pack-ci` adds [`pack_drift.py`](skills/beta/mc-pack-ci/scripts/pack_drift.py), which lists quest, script and config files that differ between an export and the live instance. A real pack build had left out a quest its author wrote in game.
+- `mc-modding` 0.22.0: `mc-mod-ci` explains CurseForge uploads through the official API, from a real 14-file release. `mc-crash-diagnosis` covers Forge 1.20.1 event handlers that share a generated name.
+- `mc-modding` 0.22.0: `mc-quests` and `mc-mod-ci` leave beta after use in real projects.
+- `mc-modding` 0.22.0, `mc-creator` 0.17.1: `check_readme.py` and the three recording scripts now start under `python -I`.
+
+## 0.21.0 (2026-12-19, mc-modding; mc-creator 0.17.0)
+
 - `mc-modding` 0.21.0: `mc-dev-client-test` adds a [foreground runner](skills/dev/mc-dev-client-test/SMOKE.md) that checks both results and actual exit status, an [opt-in Java test template](skills/dev/mc-dev-client-test/TEMPLATE.md) and an [optional Windows game-window capture](skills/dev/mc-dev-client-test/WINSHOT.md). Launch and capture default to preview. Dev results do not verify the installed jar.
 - `mc-modding` 0.21.0: `mc-porting` can [check Java mixin strings](skills/dev/mc-porting/MIXIN-STRINGS.md) against local Tiny v2 mappings. It reports candidates or requests manual review without editing the source.
 - Offline evaluators can [verify prepared Lite inputs and flag transcript indicators](evals/zero-shot/AUDIT.md) and [compare two reviewed records](evals/zero-shot/COMPARE.md). The audit checks foreign arm paths and nested Read results. It ignores Gradle `plugins {` headers but flags a `plugins` listing followed by JSON on the next line. Neither command starts a trial.
