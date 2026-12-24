@@ -190,7 +190,7 @@ Each folder is a standalone **Agent Skill**. Describe the task in plain language
 
 | Skill | Use it when |
 |---|---|
-| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | Creating models and pixel textures in vanilla or mod-specific styles. Design original inventory items from permitted peers, draw sprites pixel by pixel from palette rows, and check palette, lighting, stray pixels and tiling with generated previews. |
+| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | Creating models and pixel textures in vanilla or mod-specific styles. Design original inventory items from permitted peers, draw [slanted tools, narrow blades and bow stages](skills/art/minecraft-style-art/HELD-ITEMS.md), build sprites pixel by pixel from palette rows, and check silhouette, palette, lighting, stray pixels and tiling with generated previews. |
 
 ### beta
 
@@ -207,7 +207,7 @@ Included in both profiles. These skills are still evolving or apply beyond Minec
 | [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | Choosing JUnit, headless GameTests or client tests for a loader and wiring them into CI |
 | [`mc-datagen`](skills/beta/mc-datagen/SKILL.md) | Generating models, loot tables, recipes, tags and lang from code, and keeping the output in step with it |
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | Writing READMEs and mod listings, adding GitHub badges, refreshing compatibility tables and checking local links across translations |
-| [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | Exporting a packwiz `.mrpack`, testing credentials and verifying a published pack |
+| [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | Exporting a packwiz `.mrpack`, comparing it with the live instance so in-game quest and config edits aren't left out, testing credentials and verifying a published pack |
 | [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | Inspecting game and loader versions, host metadata and Java APIs, item references in local jars, pack IDs, recipes, quests, textures and multiblocks. [Compare pixel art or study a concept at sprite size](skills/beta/mc-inspect/VISUAL.md). |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | Simulating progression, drop rates, difficulty and economies before a playtest |
 

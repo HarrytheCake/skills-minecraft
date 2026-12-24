@@ -190,7 +190,7 @@ Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpococ
 
 | 技能 | 什么时候用 |
 |---|---|
-| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 按原版或特定模组的风格制作模型和像素贴图；参考允许使用的同类物品设计原创物品栏图标，用调色板加逐行字符逐像素绘制，生成预览并检查调色板、光照、杂点和平铺效果 |
+| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 制作原版或指定模组风格的模型和像素贴图。参考获准使用的同类物品设计原创物品图标，绘制[斜向工具、窄刃武器和弓的拉弓阶段](skills/art/minecraft-style-art/HELD-ITEMS.md)，用调色板和字符行逐像素绘制，并通过自动生成的预览图检查轮廓、配色、光照、杂点和平铺效果 |
 
 ### beta（测试中）
 
@@ -207,7 +207,7 @@ Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpococ
 | [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | 按加载器选择 JUnit、无界面 GameTest 或客户端测试并接入 CI |
 | [`mc-datagen`](skills/beta/mc-datagen/SKILL.md) | 用代码生成模型、战利品表、配方、标签和语言文件，并让生成结果和代码保持一致 |
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | 编写项目 README 和模组发布页，添加 GitHub 徽章、自动更新兼容性表，检查本地链接及翻译 |
-| [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | 用 packwiz 导出 `.mrpack`，测试令牌并核对已发布的整合包 |
+| [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | 导出 packwiz `.mrpack`，与正在使用的实例比对，避免漏掉游戏内修改的任务和配置，测试发布凭据并核对已发布的整合包 |
 | [`mc-inspect`](skills/beta/mc-inspect/SKILL.md) | 只读检查游戏和加载器版本、前置模组元数据与 Java API 签名、本地 jar 中的物品参考、整合包 ID、配方、任务、贴图和多方块定义。[对比像素画风格，查看概念图缩小后会丢失哪些细节](skills/beta/mc-inspect/VISUAL.md)。 |
 | [`game-balancing`](skills/beta/game-balancing/SKILL.md) | 在试玩前模拟进度、掉落率、难度和经济系统 |
 
