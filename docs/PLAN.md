@@ -90,7 +90,9 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
   - ✅ `mc-mod-ci` graduated: 14 builds of one mod sent to CurseForge. Publishing a mod to Modrinth stays unchecked.
   - ⬜ `mc-gametest` stays beta: the sessions reviewed wrote JUnit tests, and no completed GameTest run was found.
   - ⬜ `mc-gui-design` and `mc-sides` stay beta until an in-game screen check and a dedicated-server run back them.
-  - ⬜ Several checkers have no tests of their own (`mixin_check`, `pack_check`, `side_check`, `lang_check`, `ci_check`), and CI runs only on Linux with Python 3.12.
+  - ✅ The five checkers (`mixin_check`, `side_check`, `lang_check`, `pack_check`, `ci_check`) have tests (0.22.1). Writing them turned up wrong passes, now fixed. On 18 Cake mods and three `mods/` folders the exit codes stayed the same.
+  - ✅ The check also runs on Windows.
+  - ⬜ Still without tests of their own: `frametimes`, `lib_facts`, `modrinth_upload` and `balance_tools`.
 
 ## Review fixes, drawing tool and stray pixels (0.20.0, 2026-12-19)
 

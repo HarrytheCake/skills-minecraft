@@ -19,8 +19,8 @@ Give your coding agent a way to check a Minecraft project before it changes it. 
 
 | Profile | Plugins in this checkout | Skills | Of which beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.22.0](.claude-plugin/plugin.json) | 28 | 12 |
-| **Full** | [`mc-modding` 0.22.0](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 36 | 20 |
+| **Lite** | [`mc-modding` 0.22.1](.claude-plugin/plugin.json) | 28 | 12 |
+| **Full** | [`mc-modding` 0.22.1](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 36 | 20 |
 
 <!-- AUTO:profiles:end -->
 

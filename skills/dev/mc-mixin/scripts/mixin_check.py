@@ -37,6 +37,7 @@ ANN = {
 EXTRAS = "Lcom/llamalad7/mixinextras/"
 LIMIT = 5
 counts = {"ERR": 0, "WARN": 0, "INFO": 0}
+checked = []  # every mixin config that was read
 
 
 def say(level, text):
@@ -215,6 +216,7 @@ def lenient(raw):
 
 
 def check_config(mod, name, raw, has_class, env):
+    checked.append(name)
     try:
         cfg = json.loads(raw, strict=False)
     except ValueError as e:
@@ -224,6 +226,9 @@ def check_config(mod, name, raw, has_class, env):
         except ValueError:
             mod.note("ERR", "config", f"{name}: not valid JSON ({e})")
             return {}
+    if not isinstance(cfg, dict):
+        mod.note("ERR", "config", f"{name}: must be one JSON object")
+        return {}
     if not cfg.get("required"):
         mod.note("INFO", "required", f"{name}: \"required\" isn't true, so a failed config is skipped with only a log line")
     if "compatibilityLevel" not in cfg:
@@ -329,24 +334,60 @@ def check_zip(mod, z, configs=None, env=None):
 
 
 SRC_ANN = re.compile(r"@(Overwrite|Redirect|ModifyArgs|WrapOperation|WrapWithCondition|ModifyExpressionValue|"
-                     r"ModifyReturnValue|WrapMethod|Inject|ModifyVariable|ModifyArg|Accessor|Invoker)\b(\([^@]*?\))?",
-                     re.S)
+                     r"ModifyReturnValue|WrapMethod|Inject|ModifyVariable|ModifyArg|Accessor|Invoker)\b")
+SRC_TOKEN = re.compile(r'"(?:\\.|[^"\\\n])*"|//[^\n]*|/\*.*?\*/|[()]', re.S)
+
+
+def strip_comments(text):
+    return SRC_TOKEN.sub(lambda m: " " if m.group().startswith("/") else m.group(), text)
+
+
+def arguments(text, pos):
+    """The annotation's "(...)" that starts at pos, with nested annotations and strings; "" if there is none."""
+    start = re.compile(r"\s*\(").match(text, pos)
+    if not start:
+        return ""
+    depth = 0
+    for m in SRC_TOKEN.finditer(text, start.end() - 1):
+        depth += (m.group() == "(") - (m.group() == ")")
+        if not depth:
+            return text[start.end():m.start()]
+    return ""
+
+
+def client_target(text):
+    """The first net.minecraft.client class a source file's @Mixin names, directly or through an import, or None."""
+    imports = {name.rsplit(".", 1)[-1]: name for name in re.findall(r"(?m)^\s*import\s+([\w.]+)\s*;", text)}
+    for m in re.finditer(r"@Mixin\b", text):
+        args = arguments(text, m.end())
+        names = re.findall(r"([\w.]+)\.class\b", args)
+        names += [s.replace("/", ".").removeprefix("L") for s in re.findall(r'"([^"]+)"', args)]
+        for name in names:
+            first = name.split(".")[0]
+            full = imports.get(first, first) + name[len(first):]
+            if full.startswith("net.minecraft.client."):
+                return full
+    return None
+
+
+def own_files(folder, pattern):
+    """Matching files, without build output. Folders above the project may have any name."""
+    return [p for p in folder.rglob(pattern) if not {"build", "bin"} & set(p.relative_to(folder).parts)]
 
 
 def check_source(folder):
     mod = Mod(folder.name)
-    files = [p for p in folder.rglob("*.mixins.json") if "build" not in p.parts and "bin" not in p.parts]
+    files = own_files(folder, "*.mixins.json")
     if not files:
         return
     lists = {}
     env = "*"
-    fmj = [p for p in folder.rglob("fabric.mod.json") if "build" not in p.parts and "bin" not in p.parts]
+    fmj = own_files(folder, "fabric.mod.json")
     if fmj and json.loads(fmj[0].read_text(encoding="utf-8"), strict=False).get("environment") == "client":
         env = "client"
     by_tail = {}
-    for p in folder.rglob("*.java"):
-        if "build" not in p.parts and "bin" not in p.parts:
-            by_tail.setdefault(p.as_posix().split("/java/", 1)[-1][:-5], p)
+    for p in own_files(folder, "*.java"):
+        by_tail.setdefault(("/" + p.relative_to(folder).as_posix()).split("/java/", 1)[-1][:-5].lstrip("/"), p)
     for f in files:
         info = check_config(mod, f.name, f.read_bytes(), lambda p: p in by_tail, env)
         lists.update(info.get("lists", {}))
@@ -354,13 +395,14 @@ def check_source(folder):
         p = by_tail.get(path_)
         if not p:
             continue
-        text = p.read_text(encoding="utf-8", errors="replace")
+        text = strip_comments(p.read_text(encoding="utf-8", errors="replace"))
         short = path_.rsplit("/", 1)[-1]
         pseudo = "@Pseudo" in text
-        if side == "mixins" and env != "client" and re.search(r"@Mixin\([^)]*net\.minecraft\.client\.", text):
-            mod.note("WARN", "side", f"{short} targets a client class but sits in the common \"mixins\" list")
+        client = client_target(text) if side == "mixins" and env != "client" else None
+        if client:
+            mod.note("WARN", "side", f"{short} targets a client class ({client}) but sits in the common \"mixins\" list")
         for m in SRC_ANN.finditer(text):
-            n, args = m.group(1), m.group(2) or ""
+            n, args = m.group(1), arguments(text, m.end())
             mod.stats["@" + n] = mod.stats.get("@" + n, 0) + 1
             if n == "Overwrite":
                 mod.note("WARN", "Overwrite", f"{short}: @Overwrite replaces the whole method; inject or wrap instead")
@@ -398,6 +440,8 @@ def main(argv):
             check_source(p)
         else:
             say("ERR", f"{a}: not a jar or folder")
+    if not checked and not counts["ERR"]:
+        say("INFO", "no mixin config found, so nothing was checked")
     print(f"{counts['ERR']} error(s), {counts['WARN']} warning(s)")
     return 1 if counts["ERR"] else 0
 

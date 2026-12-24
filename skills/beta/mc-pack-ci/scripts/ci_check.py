@@ -40,13 +40,14 @@ def say(level, msg):
 
 def git(root, *args):
     try:
-        return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, timeout=60).stdout
+        return subprocess.run(["git", "-C", str(root), *args], capture_output=True, encoding="utf-8",
+                              errors="replace", timeout=60).stdout
     except (OSError, subprocess.TimeoutExpired):
         return ""
 
 
 def check_repo(root):
-    tracked = [t for t in git(root, "ls-files").splitlines() if t]
+    tracked = [t for t in git(root, "ls-files", "-z").split("\0") if t]
     if not tracked:
         if (root / ".git").exists():
             say("WARN", "git listed no files here: if git says 'dubious ownership', the drive doesn't record owners "
@@ -84,7 +85,7 @@ def check_workflows(root):
         name = f.relative_to(root).as_posix()
         text = f.read_text(encoding="utf-8")
         lines = text.splitlines()
-        on_block = re.search(r"^on:\s*(.*?)(?=^\S)", text + "\nx", re.M | re.S)
+        on_block = re.search(r"^[\"']?on[\"']?:\s*(.*?)(?=^\S)", text + "\nx", re.M | re.S)
         triggers = on_block.group(0) if on_block else ""
         if "pull_request_target" in triggers:
             say("WARN", f"{name}: pull_request_target runs fork code with your secrets: use pull_request")
@@ -139,7 +140,7 @@ def file_hash(path, fmt):
 
 
 def check_packwiz(root):
-    tracked = [t for t in git(root, "ls-files").splitlines() if t.split("/")[-1] == "pack.toml"]
+    tracked = [t for t in git(root, "ls-files", "-z").split("\0") if t.split("/")[-1] == "pack.toml"]
     if tracked:  # only the packs git tracks: work folders and copies are git-ignored
         packs = [root / t for t in tracked]
     else:
@@ -214,6 +215,9 @@ def main():
         print(__doc__)
         return
     root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
+    if not root.is_dir():
+        print(f"ERR  {root}: not a folder, so nothing was checked")
+        sys.exit(1)
     check_repo(root)
     check_workflows(root)
     check_gradle(root)

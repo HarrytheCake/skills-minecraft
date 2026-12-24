@@ -365,7 +365,10 @@ def main():
                 s = line.strip()
                 if s.startswith("/"):
                     say("ERR", f"{n}:{i}: commands in functions start without '/'")
-                for m in re.finditer(r"\bfunction (#?)([a-z0-9_.-]+:[a-z0-9_./-]+)", s):
+                if s.startswith("#"):
+                    continue  # a comment
+                # an ID that goes on with a macro's $(...) is only known in game
+                for m in re.finditer(r"\bfunction (#?)([a-z0-9_.-]+:[a-z0-9_./-]+)(?![a-z0-9_./-]|\$\()", s):
                     ns = m.group(2).split(":")[0]
                     pool = tag_ids if m.group(1) else fn_ids
                     if ns in namespaces and m.group(2) not in pool:
