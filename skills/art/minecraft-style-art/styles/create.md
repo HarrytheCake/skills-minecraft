@@ -2,6 +2,8 @@
 
 Overrides for the vanilla rules in [`../SKILL.md`](../SKILL.md) when new art must sit next to Create (mechanical contraptions, brass and andesite machinery, building palettes). Measured on Create 6.0.8 for Minecraft 1.20.1 (1,083 block and item textures from the mod's jar) against vanilla 1.20.1 (1,510 textures). Numbers are medians per texture folder. Create has few multiblocks; what is said about them comes from its connected textures.
 
+**Your own pixels:** this file describes a look so that new art can stand beside it. Draw from an empty grid; don't trace, recolour or paste the mod's textures. Create's assets are All Rights Reserved (its LICENSE.md); only its code is MIT. Checked 2026-12-24; read the current terms before any use of the files themselves.
+
 ## What changes from vanilla
 
 | Vanilla rule | Create |

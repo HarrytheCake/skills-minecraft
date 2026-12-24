@@ -2,6 +2,8 @@
 
 Overrides for the vanilla rules in [`../SKILL.md`](../SKILL.md) when new art must sit next to GregTech CEu (Modern) content. Measured on GregTech CEu 7.5.3 for Minecraft 1.20.1 (3,483 block and item textures from the mod's own jar) against vanilla 1.20.1 (1,510 textures). Numbers are medians per texture folder; "framed" and "dark outline" shares count only the textures each measure applies to. Multiblock numbers come from 190 pack-made machines built to GregTech's conventions in two packs; GregTech's own multiblocks are defined in code and weren't read.
 
+**Your own pixels:** this file describes a look so that new art can stand beside it. Draw from an empty grid; don't trace, recolour or paste the mod's textures. GregTech CEu Modern is LGPL-3.0 (its LICENSE). Checked 2026-12-24; read the current terms before any use of the files themselves.
+
 ## What changes from vanilla
 
 | Vanilla rule | GregTech |

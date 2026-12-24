@@ -37,6 +37,12 @@ Write each sprite as a palette and one text row per pixel row, then let [`script
 - **Ramps** (optional): each string lists the codes of one colour ramp from dark to light. In the example, the fruit body and stem are separate ramps, and the leaf `G` is in neither ramp, so it forms its own. The script notes a ramp that isn't dark to light.
 - **Several sprites:** a top-level `palette` and `ramps` apply to every sprite. A sprite's own `palette` adds or overrides codes; its own `ramps` replaces the shared list. Sprite names become file names: use lowercase letters, digits, `_`, `.` and `-`.
 
+## Mirror
+
+`"mirror"` in a sprite fills its clear pixels from the other half, so you draw a matching shape once: `"vertical"` (left and right halves), `"rising"` (across the lower-left to upper-right diagonal, the way tools lie) or `"falling"` (the other diagonal). A pixel you drew on both halves keeps its own colour, so shade the second half by writing over it. A hole has to be clear on both halves.
+
+## Problems
+
 The script lists every problem with its position (row length, unknown code, bad colour, not square, ramp code missing). If there is any problem, it writes nothing.
 
 ## Run
@@ -46,7 +52,7 @@ python scripts/draw_grid.py sprites.json --out <textures folder>    # previews g
 python scripts/check_texture.py <textures folder> --kind item
 ```
 
-Open `slots.png` in the preview folder first: every sprite at 64 px inventory size on slot grey, the first view from [Item direction](ITEM-DIRECTION.md). Then use `<name>.x8.png` to find pixels by coordinate.
+Open `slots.png` in the preview folder first: every sprite at 64 px inventory size on slot grey, the first view from [Item direction](ITEM-DIRECTION.md). `silhouettes.png` is the same sheet in one flat colour: can you still tell what each sprite is? Then use `<name>.x8.png` to find pixels by coordinate.
 
 Output for the example after two pixels were added by mistake, a leaf-green `G` in the fruit body and an `R` floating below it:
 
@@ -57,8 +63,9 @@ sprite red_fruit 16x16 -> out/red_fruit.png
      strays    2 (exact, from ramps): (9,8) 'G' #5f9e3a off-ramp, (2,14) 'R' #c8402c detached
 ```
 
-- **Symmetry:** this line reports the vertical mirror axis that maps the most occupied pixels (alpha ≥ 128) onto other occupied pixels. Pixels on the axis count, and reflections past the canvas edge miss. *Silhouette* is the share of occupied pixels whose mirror is also occupied. *Exact colour* is the share whose mirror also has the same RGB. An axis of `x = 7.5` lies between columns 7 and 8; `x = 8` runs through column 8. Use the line to check a design that is meant to be symmetrical, such as a front-facing cell or potion. A low exact-colour share is normal, because light from the top-left breaks colour symmetry. Diagonal tools and side views are asymmetric on purpose. Ignore the line for them.
-- **Strays:** these are listed as (x, y) from the top-left, with the code, colour and reason. See [Stray pixel](SKILL.md#common-mistakes-to-look-for-and-fix) for the rule. With `ramps`, "same ramp" is exact. Without them, it is estimated from hue, which is all `check_texture.py` can do with a PNG. The estimate flags steps of a strongly hue-shifted ramp (more than 45° apart). If `check_texture.py` lists a stray that `draw_grid.py` doesn't when ramps are named, trust `draw_grid.py`.
+- **Symmetry:** this line reports the vertical mirror axis that maps the most occupied pixels (alpha ≥ 128) onto other occupied pixels. Pixels on the axis count, and reflections past the canvas edge miss. *Silhouette* is the share of occupied pixels whose mirror is also occupied. *Exact colour* is the share whose mirror also has the same RGB. An axis of `x = 7.5` lies between columns 7 and 8; `x = 8` runs through column 8. Use the line to check a design that is meant to be symmetrical, such as a front-facing cell or potion. A low exact-colour share is normal, because light from the top-left breaks colour symmetry. Side views are asymmetric on purpose; ignore the line for them. When a diagonal axis fits the silhouette better than the vertical one, a second line gives both diagonals, for example `symmetry  diagonal axes: rising 91.2%, falling 64.0%`. For a tool that lies from lower left to upper right, *rising* compares its two long sides.
+- **Slot:** this line appears when outermost pixels are close to the slot grey `#8b8b8b`, and lists them. The shape fades into the slot there. 94% of vanilla 1.21.1 items have no such pixel.
+- **Strays:** these are listed as (x, y) from the top-left, with the code, colour and reason. See *Stray pixel* under [Diagnose](SKILL.md#3-diagnose) for the rule. With `ramps`, "same ramp" is exact. Without them, it is estimated from hue, which is all `check_texture.py` can do with a PNG. The estimate flags steps of a strongly hue-shifted ramp (more than 45° apart). If `check_texture.py` lists a stray that `draw_grid.py` doesn't when ramps are named, trust `draw_grid.py`.
 
 ## Stray rule as the scripts apply it
 

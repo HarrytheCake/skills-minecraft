@@ -2,6 +2,8 @@
 
 Overrides for the vanilla rules in [`../SKILL.md`](../SKILL.md) for new magic content (altars, ritual blocks, spell items, arcane materials) that should fit next to common magic mods without copying any one of them. Measured for Minecraft 1.20.1 on Botania, Ars Nouveau, Blood Magic, Nature's Aura, Eidolon: Repraised, Forbidden & Arcanus and Iron's Spells 'n Spellbooks (about 3,400 block and item textures from their jars) against vanilla 1.20.1 (1,510 textures). Multiblock numbers come from 24 altar and ritual structures written as Patchouli book pages (ElementalCraft 20, Botania 2, Ars Nouveau 1, Iron's Spells 1); the big code-defined ones (Blood Magic's altar tiers and rituals, Botania's and Nature's Aura's structures) weren't read. A rule here holds for most of the seven; where one differs, it is named.
 
+**Your own pixels:** this file describes a look so that new art can stand beside it. Draw from an empty grid; don't trace, recolour or paste the mod's textures. These mods' terms differ: Ars Nouveau, Iron's Spells, Eidolon: Repraised and Forbidden & Arcanus reserve their art. Checked 2026-12-24; read the current terms before any use of the files themselves.
+
 ## What changes from vanilla
 
 | Vanilla rule | Magic |

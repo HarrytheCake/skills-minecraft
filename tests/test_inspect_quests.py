@@ -17,7 +17,7 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 INSPECT = ROOT / "skills" / "beta" / "mc-inspect" / "scripts"
-QUESTS = ROOT / "skills" / "beta" / "mc-quests" / "scripts"
+QUESTS = ROOT / "skills" / "dev" / "mc-quests" / "scripts"
 sys.path.insert(0, str(QUESTS))
 import snbt  # noqa: E402
 

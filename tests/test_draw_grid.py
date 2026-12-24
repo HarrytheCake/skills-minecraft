@@ -193,5 +193,50 @@ class StraysInPng(unittest.TestCase):
         self.assertEqual(self.check(rows, "item")[0][0], "WARN")
 
 
+class MirrorAndSlot(unittest.TestCase):
+    def grid_of(self, grid, how):
+        data = sprite(grid)
+        data["sprites"]["test"]["mirror"] = how
+        return draw_grid.load(data)[0][3]
+
+    def test_mirror_fills_the_other_half_and_keeps_drawn_pixels(self):
+        self.assertEqual(self.grid_of(["M...", "D..L", "....", "...."], "vertical"), ["M..M", "D..L", "....", "...."])
+        self.assertEqual(self.grid_of(["....", "L...", "....", "...."], "falling"), [".L..", "L...", "....", "...."])
+        # rising: (x, y) <-> (n-1-y, n-1-x), so the axis runs from the lower left to the upper right
+        self.assertEqual(self.grid_of(["M...", "....", "D...", "...."], "rising"), ["M...", "....", "D...", ".D.M"][:2]
+                         + ["D...", ".D.M"])
+
+    def test_unknown_mirror_is_refused(self):
+        for bad in ("sideways", ["rising"]):
+            data = sprite(["M"])
+            data["sprites"]["test"]["mirror"] = bad
+            self.assertIn('"mirror" must be one of vertical, rising, falling', errors(data))
+
+    def test_diagonal_axis_reported_only_when_it_fits_better(self):
+        def report(grid):
+            _, rows, ramps, codes, colours = draw_grid.load(sprite(grid))[0]
+            return "\n".join(draw_grid.report(rows, ramps, codes, colours))
+        arrow = ["..MMM", "...MM", "..M.M", ".M...", "M...."]  # its head breaks the falling axis, not the rising one
+        self.assertIn("diagonal axes: rising 100.0%, falling ", report(arrow))
+        self.assertNotIn("falling 100.0%", report(arrow))
+        self.assertIn("falling 100.0%", report([row[::-1] for row in arrow]))
+        self.assertNotIn("diagonal", report([".MM.", "MMMM", ".MM.", ".MM."]))
+
+    def test_slot_grey_counts_only_the_rim(self):
+        pal = {"G": "#82848b", "D": "#202020"}
+        _, rows, *_ = draw_grid.load(sprite(["GDD", "DGD", "DDD"], palette=pal))[0]
+        self.assertEqual(draw_grid.near_slot_grey(rows), [(0, 0)])
+
+    def test_silhouette_sheet_is_flat(self):
+        with tempfile.TemporaryDirectory() as d:
+            src = pathlib.Path(d) / "s.json"
+            src.write_text(json.dumps(sprite(["ML", ".D"])), encoding="utf-8")
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(draw_grid.main([str(src), "--out", str(pathlib.Path(d) / "out")]), 0)
+            _, _, rows = check_texture.read_png(pathlib.Path(d) / "out-preview" / "silhouettes.png")
+            self.assertEqual({p for row in rows for p in row},
+                             {draw_grid.SHAPE, draw_grid.SLOT_BG, draw_grid.PANEL_BG})
+
+
 if __name__ == "__main__":
     unittest.main()

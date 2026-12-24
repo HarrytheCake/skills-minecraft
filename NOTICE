@@ -5,9 +5,10 @@ Written with the help of AI (Claude by Anthropic).
 
 Credits for material used:
 
-- skills/art/minecraft-style-art: rules summarised from the Blockbench Wiki "Minecraft Style Guide"
-  by MasterianoX (https://www.blockbench.net/wiki/guides/minecraft-style-guide), using the Chinese
-  translation on Bilibili by 爱喝咖啡的当麻.
+- skills/art/minecraft-style-art: written from this project's own measurements of Minecraft's client jars (1.20.1, 1.21.1;
+  numbers only) and its own drawing sessions. Versions up to 0.21.0 summarised the Blockbench Wiki "Minecraft Style
+  Guide" by MasterianoX (https://www.blockbench.net/wiki/guides/minecraft-style-guide), read with the Chinese translation
+  on Bilibili by 爱喝咖啡的当麻. No licence was found for that guide, so its text was replaced in 0.22.0. Thanks to both.
 - docs/PLAN.md: Pixagram's Smart Downscaler (MIT, https://github.com/pixagram-blockchain/smart-downscaler)
   provided a comparison method for the inventory item evaluation. No code or binary is included.
 - skills/beta/game-balancing: formulas and rules cite their sources in the skill (references/research-findings.md, with DOIs).
@@ -24,7 +25,7 @@ Credits for material used:
 - skills/dev/mc-resource-pack, mc-datapack, skills/beta/mc-gui-design: layouts, formats and measurements were read from
   Minecraft's client jars (version.json, file listings, image sizes, .mcmeta files, bytecode constants); no Mojang file
   is included.
-- skills/beta/mc-mod-ci, mc-pack-ci: workflows and scripts generalised from the author's own Monumenta Cakedition
+- skills/dev/mc-mod-ci, skills/beta/mc-pack-ci: workflows and scripts generalised from the author's own Monumenta Cakedition
   release tooling (same author, Apache-2.0). Publishing tools are named and linked, not copied: Kira-NT/mc-publish (MIT),
   modmuss50/mod-publish-plugin (MIT), modrinth/minotaur (LGPL-2.1), Darkhax/CurseForgeGradle (LGPL-2.1), packwiz (MIT).
   The .mrpack host allow-list is from Modrinth's format documentation.
@@ -42,7 +43,11 @@ Credits for material used:
   Forbidden & Arcanus and Iron's Spells 'n Spellbooks, from numbers measured on their published Minecraft 1.20.1 jars
   and on Minecraft's own textures (mc-inspect's inspect_textures.py and inspect_multiblock.py). Drafted by an outside
   AI agent from those numbers and contact sheets, then reviewed. No texture, model or text from any mod is included;
-  mod names belong to their authors.
+  mod names belong to their authors. Multiblock sizes were also measured on Immersive Petroleum, Immersive Technology,
+  ElementalCraft and two modpacks with GregTech-style machines; the packs are not named because they are other
+  developers' work used only for measuring. This repository's Apache-2.0 licence covers the descriptions, not the mods'
+  art: Create, Thermal, Ars Nouveau, Iron's Spells, Eidolon: Repraised, Forbidden & Arcanus and Immersive Petroleum
+  reserve their assets, and AE2's textures and models are CC BY-NC-SA 3.0 (checked 2026-12-24).
 - skills/beta/mc-inspect, mc-scaffold, skills/dev/mc-dev-client-test and the add-on evaluation:
   Creators of Create contributors, Create
   (https://github.com/Creators-of-Create/Create), and Fabricators of Create contributors, Create Fabric

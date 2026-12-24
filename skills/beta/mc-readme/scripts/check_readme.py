@@ -9,7 +9,8 @@ import re
 import sys
 from urllib.parse import unquote, urlsplit
 
-from update_readme import prose, sections
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # also works under python -I
+from update_readme import prose, sections  # noqa: E402
 
 LINK = re.compile(r'\]\((?:<([^>]+)>|((?:[^\s()]|\([^()]*\))+))(?:\s+"[^"]*")?\)')
 

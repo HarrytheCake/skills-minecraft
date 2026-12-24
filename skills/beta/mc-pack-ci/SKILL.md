@@ -15,6 +15,7 @@ Files:
 - [`templates/pack-release.yml`](templates/pack-release.yml): check, export `.mrpack`, GitHub release, Modrinth upload or dry run.
 - [`scripts/ci_check.py`](scripts/ci_check.py): index freshness, hashes, download hosts, `.gitattributes`, workflow hygiene. The same script ships with `mc-mod-ci`.
 - [`scripts/modrinth_upload.py`](scripts/modrinth_upload.py): uploads once per version, with a dry run that tests the token without creating anything.
+- [`scripts/pack_drift.py`](scripts/pack_drift.py): lists files that differ between an export and the instance it came from.
 
 ## Steps
 
@@ -34,7 +35,8 @@ Files:
    - `packwiz serve` locally, or the branch URL after the push;
    - run `packwiz-installer-bootstrap.jar -g -s client <url>/pack.toml`;
    - confirm every file in the index arrived with its hash.
-6. **Release:** ask the user, bump `version` in `pack.toml`, `refresh`, commit, push to the channel branch. Done when, once it's out:
+6. **Compare with the instance** when quests, scripts or configs are edited in a live instance: close the game, then run `python scripts/pack_drift.py <pack.mrpack> <game folder>` on the finished export, with a `--watch <path>` for every other folder people edit. An export that copies a fixed list of files silently ships the old copy of anything edited since. Done = exit 0, or every listed file explained to the user.
+7. **Release:** ask the user, bump `version` in `pack.toml`, `refresh`, commit, push to the channel branch. Done when, once it's out:
    - the branch's raw `pack.toml` is the new one;
    - the GitHub release, its `.mrpack` and the Modrinth version have the same file hash;
    - an install from the published URL matches the index.

@@ -2,6 +2,8 @@
 
 Overrides for the vanilla rules in [`../SKILL.md`](../SKILL.md) when new art must sit next to AE2 (ME networks, storage, crafting). Measured on Applied Energistics 2 15.4.12 for Minecraft 1.20.1 (354 block and item textures from the mod's jar) against vanilla 1.20.1 (1,510 textures). Numbers are medians per texture folder. AE2's multiblocks (crafting CPU, spatial array) are assembled in code; only their textures were read.
 
+**Your own pixels:** this file describes a look so that new art can stand beside it. Draw from an empty grid; don't trace, recolour or paste the mod's textures. AE2's textures and models are CC BY-NC-SA 3.0 (its README), separate from its LGPL code. Checked 2026-12-24; read the current terms before any use of the files themselves.
+
 ## What changes from vanilla
 
 | Vanilla rule | AE2 |
@@ -53,7 +55,7 @@ Overrides for the vanilla rules in [`../SKILL.md`](../SKILL.md) when new art mus
 - **Upgrade cards:** upright metal rectangles with a dark bottom contact strip, a symbol in the middle and connector prongs on the right.
 - **Processors:** top-down square chips about 10 pixels wide with pins on all four edges. Presses are flat grey plates with grooves, seen from above.
 - **Tools:** vanilla's diagonal and outline. Dusts are low mounds in the lower half.
-- Reuse these templates for new storage, cards and chips instead of new silhouettes.
+- Keep the family readable: a new cell should still say "cell" by its size, view and status light. Design its body, stripe and symbol yourself.
 
 ## Multiblock look
 
@@ -69,7 +71,7 @@ Overrides for the vanilla rules in [`../SKILL.md`](../SKILL.md) when new art mus
 - Don't use vanilla's warm, saturated block palette or its top-left block lighting.
 - Don't leave machine blocks without the dark rim and recessed bay.
 - Don't use semi-transparent pixels for glass or glow; use clear pixels and a separate lit layer.
-- Don't invent a new silhouette for a storage cell, card or chip; use the cassette, card or chip template.
+- Don't change the view or size class of a cell, card or chip, or players won't know which slot it belongs in. The outline details and symbol should be your own.
 
 ## Not measured yet
 

@@ -6,15 +6,20 @@ JSON (format and examples: DRAW-GRID.md next to SKILL.md):
     {"palette": {"K": "#2a1d14", "W": "#f2e7c9"},      shared by every sprite (optional)
      "ramps": ["KDB"],                                  codes of one colour ramp, dark to light (optional)
      "sprites": {"key": {"palette": {...}, "ramps": [...],          per sprite: added to / replace the shared ones
+                         "mirror": "rising",                       fill clear pixels from the other half (optional)
                          "grid": ["....KK....", ...]}}}             one character per pixel, "." = transparent
 Colours are #rrggbb or #rrggbbaa. Grids are square, N rows of N characters. Names are lowercase resource names.
 
 Writes OUT_DIR/<name>.png (the textures only, so check_texture.py can read the folder) and, in PREVIEW_DIR
-(default OUT_DIR-preview), <name>.x<scale>.png (zoomed, nearest neighbour) and slots.png (every sprite at 64 px
-inventory size on slot grey: the first view). Prints per sprite:
+(default OUT_DIR-preview), <name>.x<scale>.png (zoomed, nearest neighbour), slots.png (every sprite at 64 px
+inventory size on slot grey: the first view) and silhouettes.png (the same sheet in one flat colour: the shape
+alone). Prints per sprite:
   - symmetry: the vertical axis that maps most occupied pixels (alpha >= 128) onto occupied pixels, as
     x = b/2, with that share of the silhouette and the share that also keeps the exact RGB. Information only:
-    diagonal tools and side views are asymmetric on purpose.
+    diagonal tools and side views are asymmetric on purpose. When a diagonal axis maps more of the silhouette
+    than the vertical one, a second line gives both (rising: lower left to upper right; falling: the other way).
+  - slot: outermost pixels whose colour is close to the slot grey #8b8b8b, where the shape fades into the slot.
+    94% of vanilla 1.21.1 items have none. Information only.
   - strays: lone pixels (differ from every 4-neighbour) whose colour shares no ramp with any of the 8 pixels
     around them, and pixels touching nothing even at a corner (detached). With "ramps" the ramp test is exact;
     without, it is estimated from hue as in check_texture.py.
@@ -32,6 +37,11 @@ from check_texture import describe_strays, find_strays, same_ramp_by_hue, scale_
 
 COLOUR = re.compile(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})")
 NAME = re.compile(r"[a-z0-9_.-]+")
+MIRRORS = {"vertical": lambda x, y, n: (n - 1 - x, y),        # left half <-> right half
+           "rising": lambda x, y, n: (n - 1 - y, n - 1 - x),  # across the lower-left to upper-right diagonal
+           "falling": lambda x, y, n: (y, x)}                 # across the upper-left to lower-right diagonal
+SLOT_NEAR = 24  # RGB distance to slot grey; vanilla 1.21.1: 94% of items have no rim pixel this close
+SHAPE = (24, 24, 24, 255)
 SLOT, SLOT_BG, PANEL_BG = 64, (139, 139, 139, 255), (198, 198, 198, 255)  # vanilla slot and inventory greys
 
 
@@ -78,6 +88,8 @@ def check_sprite(name, spec, shared_pal, shared_ramps):
         errs.append('"palette" must be an object of code: "#rrggbb"')
     if not isinstance(shared_pal, dict):
         errs.append('the shared "palette" must be an object of code: "#rrggbb"')
+    if "mirror" in spec and (not isinstance(spec["mirror"], str) or spec["mirror"] not in MIRRORS):
+        errs.append(f'"mirror" must be one of {", ".join(MIRRORS)}')
     pal, ramps = merged(spec, shared_pal, shared_ramps)
     for code, colour in pal.items():
         if len(code) != 1 or code == "." or code.isspace():
@@ -117,8 +129,18 @@ def check_sprite(name, spec, shared_pal, shared_ramps):
 def build(name, spec, shared_pal, shared_ramps):
     pal, ramps = merged(spec, shared_pal, shared_ramps)
     colours = {c: parse_colour(v) for c, v in pal.items()}
-    rows = [[colours[ch] if ch != "." else (0, 0, 0, 0) for ch in row] for row in spec["grid"]]
-    return name, rows, ramps, spec["grid"], colours
+    grid = mirrored(spec["grid"], spec["mirror"]) if "mirror" in spec else spec["grid"]
+    rows = [[colours[ch] if ch != "." else (0, 0, 0, 0) for ch in row] for row in grid]
+    return name, rows, ramps, grid, colours
+
+
+def mirrored(grid, how):
+    """Fill each clear pixel with its mirror pixel. A pixel drawn on both halves keeps its own colour."""
+    n, at = len(grid), MIRRORS[how]
+    def code(x, y):
+        mx, my = at(x, y, n)
+        return grid[y][x] if grid[y][x] != "." else grid[my][mx]
+    return ["".join(code(x, y) for x in range(n)) for y in range(n)]
 
 
 def symmetry(rows):
@@ -135,6 +157,33 @@ def symmetry(rows):
     b, hit = best
     same = sum(1 for x, y in occ if (b - x, y) in occ and rows[y][b - x][:3] == rows[y][x][:3])
     return b, hit / len(occ), same / len(occ), len(occ)
+
+
+def diagonal_symmetry(rows):
+    """Silhouette share of the best rising and the best falling axis, including axes off the canvas diagonal."""
+    n = len(rows)
+    occ = {(x, y) for y, row in enumerate(rows) for x, p in enumerate(row) if p[3] >= 128}
+    if not occ:
+        return None
+    best = {"rising": 0, "falling": 0}
+    for name, sign in (("rising", -1), ("falling", 1)):
+        for b in range(2 * n - 1) if sign < 0 else range(1 - n, n):
+            hit = sum(1 for x, y in occ if (sign * y + b, sign * (x - b)) in occ)
+            best[name] = max(best[name], hit)
+    return {name: hit / len(occ) for name, hit in best.items()}
+
+
+def near_slot_grey(rows):
+    """[(x, y)] of outermost pixels (a clear or missing 4-neighbour) close to the slot background."""
+    n, out = len(rows), []
+    for y in range(n):
+        for x in range(n):
+            if rows[y][x][3] < 128 or sum((a - b) ** 2 for a, b in zip(rows[y][x][:3], SLOT_BG[:3])) >= SLOT_NEAR ** 2:
+                continue
+            if any(not (0 <= x + dx < n and 0 <= y + dy < n) or rows[y + dy][x + dx][3] < 128
+                   for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                out.append((x, y))
+    return out
 
 
 def ramp_test(ramps, colours):
@@ -192,8 +241,15 @@ def report(rows, ramps, grid, colours):
         axis = f"{b // 2}" if b % 2 == 0 else f"{b / 2:.1f}"
         lines.append(f"symmetry  vertical axis x = {axis}: silhouette {sil:.1%}, exact colour {rgb:.1%} "
                      f"(of {count} occupied pixels)")
+        diagonal = diagonal_symmetry(rows)
+        if max(diagonal.values()) > sil:
+            lines.append("symmetry  diagonal axes: " + ", ".join(f"{k} {v:.1%}" for k, v in diagonal.items()))
     else:
         lines.append("symmetry  (empty sprite)")
+    faint = near_slot_grey(rows)
+    if faint:
+        lines.append(f"slot      {len(faint)} rim pixel(s) close to slot grey #8b8b8b: "
+                     + ", ".join(f"({x},{y})" for x, y in faint[:12]) + (" ..." if len(faint) > 12 else ""))
     if ramps:
         strays = find_strays(rows, ramp_test(ramps, colours))
         how = "exact, from ramps"
@@ -240,7 +296,10 @@ def main(argv=None):
         for line in report(rows, ramps, grid, colours):
             print(f"     {line}")
     write_png(prev / "slots.png", slot_sheet(sprites))
-    print(f"\n{len(sprites)} sprite(s); first view at inventory size: {prev / 'slots.png'}; zoomed: {prev}\n"
+    write_png(prev / "silhouettes.png", slot_sheet(
+        [(name, [[SHAPE if p[3] >= 128 else (0, 0, 0, 0) for p in row] for row in rows]) for name, rows, *_ in sprites]))
+    print(f"\n{len(sprites)} sprite(s); first view at inventory size: {prev / 'slots.png'}; shape alone: "
+          f"{prev / 'silhouettes.png'}; zoomed: {prev}\n"
           f"next: python scripts/check_texture.py {out} --kind item   (or block)")
     return 0
 
