@@ -1,6 +1,6 @@
 ---
 name: mc-porting
-description: Port a Minecraft mod to another Minecraft version or loader (Fabric, NeoForge, Forge), including Yarn-to-Mojang mappings and multiloader layouts. Use when porting, adding a version or loader target, or when code breaks across Minecraft versions.
+description: "Port a Minecraft mod to another Minecraft version or loader (Fabric, NeoForge, Forge), including Yarn-to-Mojang mappings and multiloader layouts, or fix code that breaks across versions."
 ---
 
 # Porting a mod across versions and loaders

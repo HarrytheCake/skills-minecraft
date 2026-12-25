@@ -297,6 +297,26 @@ A coached, agent-led run of the Lite task on one route: Minecraft 1.21.1, NeoFor
   - baseline first.
   - Not run yet.
 
+### Six small tasks with and without Lite (0.22.0, 2026-12-24)
+
+Six tasks, one run per side: Claude Code 2.1.354, Opus 5.6, effort high, each run from the same clean virtual machine with a cold cache, the same prompt and the same starting files. The rules and scorers were fixed before the first run; an untouched start fails every scorer and a reference solution passes. Parts judged by reading were read without knowing the side.
+
+| Task | No skills | Lite 0.22.0 |
+|---|---|---|
+| Server crash from two bundled library versions | solved, $0.39, 3.0 min | solved, $0.44, 2.6 min |
+| Two mixins, one failing without an error | solved, $0.72, 5.9 min | solved, $0.97, 9.9 min |
+| Single-player mod on a dedicated server | solved, $0.90, 15.5 min | solved, $0.84, 9.9 min |
+| Datapack from 1.20.4 to 1.21.1 | solved, $0.76, 4.7 min | solved, $0.79, 3.4 min |
+| Translations in five languages | solved, $0.59, 6.0 min | solved, $0.66, 5.8 min |
+| Optional integration with another mod | solved, $0.47, 3.5 min | solved, $0.59, 4.4 min |
+| **Total** | **6 of 6, $3.83, 38.5 min** | **6 of 6, $4.29, 36.0 min** |
+
+- One automatic check accepted a single German wording only. A correct sentence failed it and was counted as solved before the sides were known; it was Lite's.
+- Lite opened the matching skill in all six tasks.
+- Its extra $0.47: skill list in every request $0.18, opened skill texts $0.07, different work $0.22 (nearly all in one mixin run).
+- ✅ 0.22.2 cuts the 28 descriptions from 7,710 to 5,173 characters and `mc-mixin` by a quarter.
+- Not shown: any difference in correctness (the tasks were too easy for this model), long builds, other models. One run per side can differ by luck.
+
 ### Stage check: offline Fabric build (mc-modding 0.21.0, local)
 
 - ✅ Generated the [standalone starter](../skills/beta/mc-scaffold/SKILL.md) in an empty directory. The Loader-only probe passed. The selected Gradle distribution reported the pinned version and launcher JVM. `gradle --offline clean build` succeeded with cached dependencies, including Loom. `check_starter.py` verified the expanded metadata, main class header and resources; a second check matched the jar's saved SHA-256.

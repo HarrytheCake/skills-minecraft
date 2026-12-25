@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `mc-modding` 0.22.2: the skill descriptions, which every request carries, are a third shorter, and `mc-mixin` is a quarter shorter. No trigger case was dropped.
+- The READMEs show [six small tasks with and without Lite](docs/PLAN.md#six-small-tasks-with-and-without-lite-0220-2026-12-24): both sides solved all six, and Lite cost 12% more. This replaces the claim that Lite saves tokens, which rested on one short question.
 - `mc-modding` 0.22.1: `mixin_check.py`, `side_check.py`, `lang_check.py`, `pack_check.py` and `ci_check.py` have [tests](tests/test_checkers.py), and no longer report success for something they didn't read: a wrong or empty folder, a jar that can't be opened, a mistyped option, or a project below a folder called `build`.
 - `mc-modding` 0.22.1: `mixin_check.py` finds imported client targets and `require = 0` in source, and ignores comments. `lang_check.py` finds a lone `%` beside a placeholder, which makes the game show the raw line. `pack_check.py` skips comments and macro IDs in functions. `ci_check.py` reads a quoted `"on":` and files with non-English names.
 - The GitHub check also runs on Windows.

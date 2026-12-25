@@ -1,6 +1,6 @@
 ---
 name: mc-mod-ci
-description: "Set up or fix automated build and release for a Minecraft mod: GitHub Actions builds, GitHub releases, publishing to Modrinth and CurseForge, secrets, version bumps. Use when adding CI or auto-publishing to a mod, or when a release workflow fails or publishes the wrong thing."
+description: "Set up or fix automated build and release for a Minecraft mod: GitHub Actions, GitHub releases, Modrinth and CurseForge publishing, secrets, version bumps."
 ---
 
 # Mod CI and auto-publishing

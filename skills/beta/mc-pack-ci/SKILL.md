@@ -1,6 +1,6 @@
 ---
 name: mc-pack-ci
-description: "Set up or fix release automation for a Minecraft modpack: packwiz (refresh, hashes, packwiz-installer update channel), .mrpack and CurseForge exports, GitHub releases, Modrinth uploads, checking a release after it's out. Use when automating a modpack's releases or when a pack update, export or upload fails."
+description: "Set up or fix release automation for a Minecraft modpack: packwiz, .mrpack and CurseForge exports, update channels, GitHub and Modrinth uploads. Use when a pack update, export or upload fails."
 metadata:
   status: beta
 ---

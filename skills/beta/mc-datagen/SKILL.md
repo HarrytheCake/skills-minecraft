@@ -1,6 +1,6 @@
 ---
 name: mc-datagen
-description: "Generate a Minecraft mod's JSON (models, blockstates, item definitions, loot tables, recipes, tags, advancements, en_us lang, worldgen) from code with Fabric's or NeoForge/Forge's data generators, and keep the output in step with the code. Use when a mod has many similar data files, when adding datagen to a mod, or when generated files are stale or clash with hand-written ones."
+description: "Generate a Minecraft mod's JSON (models, recipes, loot tables, tags, lang, worldgen) from code with Fabric or NeoForge/Forge data generators. Use when files are many, stale or clash with hand-written ones."
 metadata:
   status: beta
 ---

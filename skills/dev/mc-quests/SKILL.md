@@ -1,6 +1,6 @@
 ---
 name: mc-quests
-description: "Write or change FTB Quests chapters and quests (1.20.1 and 1.21.1 lines) through a JSON working copy that never overwrites hand or in-game edits: add quests, tasks, rewards, dependencies, lang text, automatic layout, checks for broken dependencies and unknown items. Use when making or editing a modpack's quest book, or designing a quest line from the pack's progression."
+description: "Write or change FTB Quests chapters (1.20.1, 1.21.1) through a JSON working copy that never overwrites in-game edits: quests, tasks, rewards, dependencies, lang, layout, checks. Use for quest books and quest lines."
 ---
 
 # FTB Quests books

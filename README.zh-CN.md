@@ -19,8 +19,8 @@
 
 | 版本 | 当前代码中的插件 | 技能总数 | 其中 Beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.22.1](.claude-plugin/plugin.json) | 28 | 12 |
-| **Full** | [`mc-modding` 0.22.1](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 36 | 20 |
+| **Lite** | [`mc-modding` 0.22.2](.claude-plugin/plugin.json) | 28 | 12 |
+| **Full** | [`mc-modding` 0.22.2](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 36 | 20 |
 
 <!-- AUTO:profiles:end -->
 
@@ -147,20 +147,21 @@ Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpococ
 
 详细范围见[验证记录](docs/PLAN.md)。在 [Issues](https://github.com/HarrytheCake/skills-minecraft/issues) 反馈问题时，请注明智能体、安装方式、游戏版本和加载器，并删除日志中的个人信息。
 
-### 节省的 Token 与时间
+### 装与不装技能的费用和结果
 
-目前只测了一组。两个全新的 Claude Code 会话（Opus 5.5）收到同一个问题：这台电脑上有哪些 Minecraft 模组开发工具、还缺什么、哪些事要由用户决定。一个项目装了 Lite，另一个没装任何技能，两个会话互相看不到对方的文件。
+**对于小任务，Lite 不会让强模型更省钱，也不会让它做对更多。** 六个小型模组任务，各做两次：一次装 Lite 0.22.0，一次不装技能。使用 Claude Code 和 Opus 5.6（high effort），每次都从全新的虚拟机开始（2026-12-24）：
 
-| | 装了 Lite | 没有技能 | Lite 节省 |
-|---|---:|---:|---:|
-| Token（输入 + 输出） | 416,043 | 459,228 | 9% |
-| 输出 Token | 5,077 | 8,572 | 41% |
-| 按标价计算的费用 | $0.42 | $0.51 | 19% |
-| 用时 | 48 秒 | 75 秒 | 36% |
-| 对话轮数 | 23 | 51 | 55% |
-| 工具调用 | 21 | 50 | 58% |
+| | 装了 Lite | 没有技能 |
+|---|---:|---:|
+| 完成的任务 | 6 / 6 | 6 / 6 |
+| 按标价计算的费用 | $4.29 | $3.83 |
+| 用时 | 36 分钟 | 38.5 分钟 |
+| 输出 Token | 81,526 | 78,373 |
+| 全部 Token（含缓存） | 280 万 | 217 万 |
 
-两边的回答质量相当。读取技能约占 Lite 这次运行的 9%（技能列表每次调用约每个技能 110 个 Token，加上实际用到的那一个技能），技能省下的搜索更多。这只是一个简短的环境问题，不是构建任务；更长的试验已经准备好。详见[验证记录](docs/PLAN.md#fresh-install-check-and-trial-staging-mc-modding-0190-2026-12-15)。
+任务包括：两个内置库版本冲突导致的服务器崩溃、Mixin 不生效的模组、让专用服务器崩溃的单人模组、从 1.20.4 移植到 1.21.1 的数据包、五种语言的翻译错误，以及可选的模组联动。评分规则在第一次运行前就已定好，结果在真实服务器上检查；翻译任务则由脚本检查并人工阅读。多出的费用约有 40% 来自每次请求都会带上的技能列表，0.22.2 把它缩短了三分之一。
+
+更早的一组测试（Opus 5.5，只问这台电脑上有哪些模组开发工具）结果相反：装 Lite 为 $0.42、48 秒，不装为 $0.51、75 秒。每边只跑一次，差距可能只是运气，而且这些都不是长时间的构建任务。详见[测试记录](docs/PLAN.md#six-small-tasks-with-and-without-lite-0220-2026-12-24)。
 
 ## 技能列表
 

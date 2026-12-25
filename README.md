@@ -19,8 +19,8 @@ Give your coding agent a way to check a Minecraft project before it changes it. 
 
 | Profile | Plugins in this checkout | Skills | Of which beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.22.1](.claude-plugin/plugin.json) | 28 | 12 |
-| **Full** | [`mc-modding` 0.22.1](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 36 | 20 |
+| **Lite** | [`mc-modding` 0.22.2](.claude-plugin/plugin.json) | 28 | 12 |
+| **Full** | [`mc-modding` 0.22.2](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 36 | 20 |
 
 <!-- AUTO:profiles:end -->
 
@@ -147,20 +147,21 @@ Neither Lite nor Full bundles these skills. Run `npx skills@latest add mattpococ
 
 See the [test notes](docs/PLAN.md). To [report an issue](https://github.com/HarrytheCake/skills-minecraft/issues), include the agent, install route, game version and loader. Remove personal details from logs first.
 
-### Tokens and time saved
+### Cost and results with and without the skills
 
-One measured pair so far. Two fresh Claude Code sessions (Opus 5.5) got the same question, what the machine has for Minecraft modding, what is missing and what the user must decide; one project had Lite installed, the other no skills. Neither session could see the other's files.
+**On small tasks, Lite doesn't make a strong model cheaper or more often right.** Six small modding tasks, each done once with Lite 0.22.0 and once without, by Claude Code with Opus 5.6 at high effort, in a fresh virtual machine every time (2026-12-24):
 
-| | With Lite | No skills | Lite saves |
-|---|---:|---:|---:|
-| Tokens (input + output) | 416,043 | 459,228 | 9% |
-| Output tokens | 5,077 | 8,572 | 41% |
-| Cost at list prices | $0.42 | $0.51 | 19% |
-| Time | 48 s | 75 s | 36% |
-| Turns | 23 | 51 | 55% |
-| Tool calls | 21 | 50 | 58% |
+| | With Lite | No skills |
+|---|---:|---:|
+| Tasks solved | 6 of 6 | 6 of 6 |
+| Cost at list prices | $4.29 | $3.83 |
+| Time | 36 min | 38.5 min |
+| Output tokens | 81,526 | 78,373 |
+| All tokens, cache included | 2.80 M | 2.17 M |
 
-Both answers were about as good. Reading the skills cost about 9% of the Lite run (the skill list, about 110 tokens per skill on every call, plus the one skill it used); the search that the skill saved was worth more. This is one short setup question, not a build: a longer trial is staged. Details in the [test notes](docs/PLAN.md#fresh-install-check-and-trial-staging-mc-modding-0190-2026-12-15).
+The tasks: a server crash caused by two bundled library versions, a mod whose mixins don't work, a single-player mod that crashes a dedicated server, a datapack port from 1.20.4 to 1.21.1, broken translations in five languages, and an optional integration. The rules were fixed before the first run and real servers checked the results, except for the translations, which were checked by script and by reading. About 40% of the extra cost was the skill list that every request carries; 0.22.2 shortens it by a third.
+
+An earlier pair (Opus 5.5, one question about what the machine has for modding) went the other way: $0.42 and 48 s with Lite, $0.51 and 75 s without. One run per side can differ by luck, and none of these is a long build. Details in the [test notes](docs/PLAN.md#six-small-tasks-with-and-without-lite-0220-2026-12-24).
 
 ## Skills
 

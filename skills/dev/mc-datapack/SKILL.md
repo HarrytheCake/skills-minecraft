@@ -1,6 +1,6 @@
 ---
 name: mc-datapack
-description: "Make, port or fix a Minecraft datapack or a mod's data/: functions, tags, recipes, loot tables, advancements, predicates, worldgen, pack formats. Use when writing or porting data files, or when a datapack or recipe doesn't load, a function doesn't run, or a pack shows as incompatible."
+description: "Make, port or fix a Minecraft datapack or a mod's data/: functions, tags, recipes, loot tables, advancements, worldgen, pack formats. Use when a pack, recipe or function doesn't load or run."
 ---
 
 # Datapacks and mod data

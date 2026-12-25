@@ -1,6 +1,6 @@
 ---
 name: mc-crash-diagnosis
-description: Find the cause of a Minecraft crash, mixin failure, mod that won't load, or mod conflict from logs and crash reports, and narrow it down. Use when the game crashes, a mod is missing in game, or a log shows errors.
+description: "Find the cause of a Minecraft crash, mixin failure, mod conflict or mod that won't load, from logs and crash reports."
 ---
 
 # Diagnosing a crash or load failure

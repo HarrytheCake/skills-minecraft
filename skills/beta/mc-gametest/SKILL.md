@@ -1,6 +1,6 @@
 ---
 name: mc-gametest
-description: "Write automated tests for a Minecraft mod: JUnit for pure logic, GameTests that run in a headless server world (Fabric, NeoForge, Forge), Fabric client game tests, and running them in CI. Use when adding tests to a mod, when a bug needs a regression test in a real world, or when setting up tests in CI."
+description: "Write automated tests for a Minecraft mod: JUnit for pure logic, GameTests in a headless server world, Fabric client game tests, and running them in CI."
 metadata:
   status: beta
 ---

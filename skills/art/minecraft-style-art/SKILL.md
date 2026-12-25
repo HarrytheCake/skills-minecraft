@@ -1,6 +1,6 @@
 ---
 name: "minecraft-style-art"
-description: "Use when creating, critiquing or fixing Minecraft-style models and pixel textures (items, blocks, entities, Blockbench models and UVs), in the vanilla look or in a mod's look: GregTech, Mekanism, AE2, Create, generic tech or magic, including multiblock design."
+description: "Create, critique or fix Minecraft-style pixel textures and models (items, blocks, entities, multiblocks, Blockbench UVs), in the vanilla look or that of GregTech, Mekanism, AE2 or Create."
 ---
 
 # Minecraft-style art

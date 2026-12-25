@@ -1,6 +1,6 @@
 ---
 name: mc-licence-check
-description: Check licences and permissions before shipping, bundling, porting or borrowing someone else's mod, code, art, text or data in a mod or modpack. Use when adding a third-party mod to a pack, reusing code, porting another mod, or bundling art, translations or wiki content.
+description: "Check licences and permissions before shipping, bundling, porting or borrowing someone else's mod, code, art, text or data in a Minecraft mod or modpack."
 ---
 
 # Licences and permissions

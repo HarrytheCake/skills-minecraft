@@ -8,7 +8,7 @@
     {
       "name": "mc-modding",
       "source": "./",
-      "version": "0.22.1",
+      "version": "0.22.2",
       "description": "Lite: build, test, document and publish Minecraft mods and modpacks. Includes in-game art, quests, balancing, GitHub READMEs and release automation. Also the development tools for Full.",
       "category": "development",
       "keywords": [
