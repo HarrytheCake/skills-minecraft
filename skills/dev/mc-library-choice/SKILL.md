@@ -1,6 +1,6 @@
 ---
 name: mc-library-choice
-description: "Choose library mods and APIs for a Minecraft mod or modpack by scope: loader API + mixins for simple content, or libraries for config, UI, transfer, multiblocks, rendering (Flywheel, Veil), animation, Create/AE2/GregTech addons, and pack tools (KubeJS, ProbeJS, packwiz). Use when starting a mod, adding a system, or asking which library to use."
+description: "Choose libraries and APIs for a Minecraft mod or modpack: loader API and mixins, or libraries for config, UI, multiblocks, rendering, animation, Create/AE2/GregTech add-ons, and pack tools (KubeJS, packwiz)."
 ---
 
 # Choosing libraries for a mod or pack

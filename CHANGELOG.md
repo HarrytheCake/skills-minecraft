@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- The READMEs show a [Create add-on built with and without Lite](docs/PLAN.md#create-add-on-with-and-without-lite-0222-2026-12-25): Lite passed 6 of 7 checks and cost $6.01, the run without skills passed 7 of 7 for $4.46. The six small tasks were also repeated at medium effort.
+- `mc-modding` 0.22.2: the skill descriptions, which every request carries, are a third shorter, and `mc-mixin` is a quarter shorter. No trigger case was dropped.
+- The READMEs show [six small tasks with and without Lite](docs/PLAN.md#six-small-tasks-with-and-without-lite-0220-2026-12-24): both sides solved all six, and Lite cost 12% more. This replaces the claim that Lite saves tokens, which rested on one short question.
+- `mc-modding` 0.22.1: `mixin_check.py`, `side_check.py`, `lang_check.py`, `pack_check.py` and `ci_check.py` have [tests](tests/test_checkers.py), and no longer report success for something they didn't read: a wrong or empty folder, a jar that can't be opened, a mistyped option, or a project below a folder called `build`.
+- `mc-modding` 0.22.1: `mixin_check.py` finds imported client targets and `require = 0` in source, and ignores comments. `lang_check.py` finds a lone `%` beside a placeholder, which makes the game show the raw line. `pack_check.py` skips comments and macro IDs in functions. `ci_check.py` reads a quoted `"on":` and files with non-English names.
+- The GitHub check also runs on Windows.
 - `mc-modding` 0.22.0: `minecraft-style-art` is rewritten from our own measurements of vanilla and our own drawing sessions. It no longer builds on the Blockbench Wiki guide, for which no licence was found ([NOTICE](NOTICE)). New: [held items](skills/art/minecraft-style-art/HELD-ITEMS.md) covers slanted tools, narrow blades and bow stages, including the model files each version needs.
 - `mc-modding` 0.22.0: `draw_grid.py` adds a silhouette sheet, a [mirror option](skills/art/minecraft-style-art/DRAW-GRID.md#mirror) with two diagonals, diagonal symmetry and a list of rim pixels that fade into the slot grey.
 - `mc-modding` 0.22.0: art rights come first. Every style file says to draw your own pixels and names the mods' art terms; `mc-inspect` checks the art licence before opening sheets, and `agent_job.py brief` refuses images without an `--image-rights` note. `NOTICE` credits four measured sources it had left out.

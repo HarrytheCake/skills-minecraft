@@ -1,6 +1,6 @@
 ---
 name: mc-inspect
-description: Inspect a mod jar for host dependencies and Java API signatures before building an add-on. Find item references in local jars or zips. Query pack IDs, recipes, tags, broken quests, textures or multiblocks. Study pixel art style or concept art for a redraw, or prepare a scrubbed inspection brief.
+description: "Inspect a mod jar for host dependencies and Java API signatures, find item references, query pack IDs, recipes, tags, quests, textures or multiblocks, study pixel art for a redraw, or prepare a scrubbed brief."
 metadata:
   status: beta
 ---

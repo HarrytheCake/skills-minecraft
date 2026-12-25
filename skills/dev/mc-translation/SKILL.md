@@ -1,6 +1,6 @@
 ---
 name: mc-translation
-description: "Make a Minecraft mod or resource pack translatable and keep its translations working: lang keys and their naming, Component.translatable arguments, fallback to en_us, layouts that fit long and CJK text, translators and their credit, checking every language file. Use when adding player-visible text, adding or updating a language, or when text shows as a raw key, shows %s, or is missing in one language."
+description: "Make a Minecraft mod or resource pack translatable and keep translations working: lang keys, arguments, fallback, long and CJK text, credits. Use when adding text or a language, or when raw keys or %s show."
 ---
 
 # Translations

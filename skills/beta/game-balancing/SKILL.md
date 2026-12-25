@@ -1,6 +1,6 @@
 ---
 name: game-balancing
-description: "Balance a game's numbers, difficulty, economy or matchups with research-backed rules and a Python toolkit: win rates, Elo, teams, DDA, pacing, fair randomness, economies, idle math, Monte Carlo sims with reaction/chance/pause, exploit search, sensitivity, calibration, learning curves, playtests, charts."
+description: "Balance a game's numbers, difficulty, economy or matchups with researched rules and a Python toolkit: win rates, Elo, pacing, fair randomness, idle math, Monte Carlo sims, playtests."
 metadata:
   status: beta
 ---

@@ -1,6 +1,6 @@
 ---
 name: mc-instance
-description: Inspect or change a known Minecraft Java instance safely. Match Prism, MultiMC or official launcher settings to the right game folder, then read logs or configs, swap a mod jar for a test, or gather configs across instances.
+description: "Inspect or safely change a Minecraft instance (Prism, MultiMC, official launcher): find its game folder, read logs or configs, swap a mod jar for a test, compare instances."
 ---
 
 # Work in one Minecraft Java instance

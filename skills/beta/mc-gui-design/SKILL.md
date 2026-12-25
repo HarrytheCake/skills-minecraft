@@ -1,6 +1,6 @@
 ---
 name: mc-gui-design
-description: "Design Minecraft mod screens, menus and HUD overlays that read well at every GUI scale and language: layout on the scaled grid, vanilla-consistent panels and sprites, container slots, text that fits translations, HUD placement. Use when designing, reviewing or fixing a mod's screen, config menu or HUD."
+description: "Design, review or fix a Minecraft mod's screens, config menus and HUD so they read well at every GUI scale and language: layout, vanilla-like panels, slots, text that fits."
 metadata:
   status: beta
 ---

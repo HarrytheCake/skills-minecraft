@@ -1,6 +1,6 @@
 ---
 name: mc-performance
-description: "Find and fix lag in a Minecraft mod or modpack, client FPS and stutter or server TPS/MSPT: a repeatable scene, baseline runs, profiling with spark or JFR, common fixes in render and tick code, and a before/after comparison that accounts for noise. Use when something is slow, stutters, drops FPS or TPS, or when a change needs proof that it's faster."
+description: "Find, fix and prove lag in a Minecraft mod or modpack (FPS, stutter, TPS/MSPT): repeatable baseline runs, spark or JFR profiling, render and tick fixes, before/after comparison."
 ---
 
 # Performance

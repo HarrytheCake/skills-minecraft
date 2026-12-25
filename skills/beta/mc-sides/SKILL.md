@@ -1,6 +1,6 @@
 ---
 name: mc-sides
-description: "Keep a Minecraft mod or modpack right about client and server sides: client code on dedicated servers, declaring a mod's side (Fabric environment, NeoForge dist/displayTest), networking when one side lacks the mod, pack side flags (packwiz side, .mrpack env, Modrinth client_side/server_side), server packs. Use when a mod or pack must run on a server, is client-only, or a server crashes with 'invalid dist' or 'Cannot load class'."
+description: "Keep a Minecraft mod or pack right about client and server: dedicated-server crashes ('invalid dist', 'Cannot load class'), side declarations, networking when one side lacks the mod, pack side flags, server packs."
 metadata:
   status: beta
 ---

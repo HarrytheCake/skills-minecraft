@@ -1,6 +1,6 @@
 ---
 name: mc-environment
-description: Check Minecraft build prerequisites (installed JDKs, cached Gradle), estimate toolchain downloads and disk space, or search unknown locations for launcher instance folders.
+description: "Check Minecraft build prerequisites (JDKs, cached Gradle), estimate toolchain downloads, or search unknown locations for launcher instances."
 metadata:
   status: beta
 ---

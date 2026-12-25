@@ -7,7 +7,7 @@
                                  join someone else's server, so server-side flags don't matter
 
 What is read:
-  jars      Fabric/Quilt `environment` (client, server, *); NeoForge/Forge `displayTest` and dependency `side`;
+  jars      Fabric/Quilt `environment` (client, server, *); NeoForge/Forge `displayTest`;
             a code hint where class names are readable (NeoForge, Forge with Mojang names in dev builds,
             Fabric 26.1+): a common entrypoint (@Mod class / Fabric "main") that names net/minecraft/client/
             classes, which crashes a dedicated server when that code runs ("invalid dist" / "Cannot load class")
@@ -101,6 +101,9 @@ def jar_info(path):
 def report_jars(paths):
     for p in paths:
         i = jar_info(p)
+        if i["loader"] == "unreadable":
+            say("ERR", f"{p}: can't be read as a jar, so its side is unknown")
+            continue
         side = ("client only" if i["server"] == "unsupported" else "server only" if i["client"] == "unsupported"
                 else "both / not declared")
         extra = f", displayTest {i['displayTest']}" if "displayTest" in i else ""
@@ -157,6 +160,9 @@ def check_pack(folder, mods, online):
     except ImportError:
         sys.exit("--pack needs Python 3.11+ (tomllib); this is " + sys.version.split()[0])
     folder = pathlib.Path(folder)
+    if mods and not pathlib.Path(mods).is_dir():
+        say("ERR", f"--mods {mods}: not a folder, so no jar was compared")
+        mods = None
     jars = {p.name: p for p in pathlib.Path(mods).glob("*.jar")} if mods else {}
     rows = []
     for pw in sorted(folder.rglob("*.pw.toml")):
@@ -168,6 +174,9 @@ def check_pack(folder, mods, online):
             continue
         fname = meta.get("filename", "")
         meta["_jar"] = jar_info(jars[fname]) if fname.endswith(".jar") and fname in jars else None
+        if meta["_jar"] and meta["_jar"]["loader"] == "unreadable":
+            say("ERR", f"{fname}: can't be read as a jar, so its side is unknown")
+            meta["_jar"] = None
         if meta["_jar"]:
             i = meta["_jar"]
             if side in ("both", "server") and i["server"] == "unsupported" and "server" in SIDES:
@@ -177,6 +186,11 @@ def check_pack(folder, mods, online):
                 say("INFO", f"{pw.name}: side = client; the jar declares no side: right if it only changes the client")
             if i["hint"] and side != "client":
                 say("WARN", f"{pw.name}: {i['hint']}: boot a server with it")
+    if not rows:
+        say("ERR", f"{folder}: no *.pw.toml files, so nothing was checked")
+    if mods and rows:
+        matched = sum(1 for r in rows if r[1].get("_jar"))
+        say("INFO" if matched else "WARN", f"{matched} of {len(rows)} metafiles matched to a jar in {mods}")
     counts = {s: sum(1 for r in rows if r[2] == s) for s in SIDE_ENV}
     say("INFO", f"{len(rows)} metafiles: " + ", ".join(f"{s} {n}" for s, n in counts.items()))
     if online:
@@ -232,6 +246,9 @@ def main():
     global SIDES
     if "--sides" in args:
         k = args.index("--sides")
+        if args[k + 1:k + 2] not in (["client"], ["server"], ["both"]):
+            print("--sides takes client, server or both")
+            sys.exit(2)
         SIDES = ("client", "server") if args[k + 1] == "both" else (args[k + 1],)
         say("INFO", f"only the {' and '.join(SIDES)} side checked (--sides)")
         del args[k:k + 2]
@@ -244,7 +261,10 @@ def main():
         paths = []
         for a in args:
             p = pathlib.Path(a)
-            paths += sorted(p.glob("*.jar")) if p.is_dir() else [p]
+            found = sorted(p.glob("*.jar")) if p.is_dir() else [p]
+            if not found:
+                say("ERR", f"{a}: no .jar files here, so nothing was checked")
+            paths += found
         report_jars(paths)
     for level in ("ERR", "WARN", "INFO"):
         for msg in out[level]:

@@ -30,6 +30,7 @@ SRC_KEY = re.compile(r"(?:translatable|TranslatableText|I18n\.get|I18n\.translat
 LIMIT = 5
 counts = {"ERR": 0, "WARN": 0, "INFO": 0}
 shown = {}
+checked = []  # every language file that was read
 
 
 def say(level, scope, kind, text):
@@ -56,6 +57,9 @@ def placeholders(value):
         else:
             seq += 1
             used.add(seq)
+    # The game gives up on the whole line when a % is left over between or after the conversions it knows.
+    if FORMAT.search(value) and "%" in FORMAT.sub("", value):
+        odd.add("a lone %")
     return used, odd
 
 
@@ -92,6 +96,7 @@ def load(scope, name, raw):
 
 def check_namespace(scope, files, ref, used_keys):
     """files: {file name: raw bytes} for one assets/<ns>/lang/ folder."""
+    checked.extend(files)
     for name in files:
         if name != name.lower():
             say("ERR", scope, "case", f"{name}: capitals in the file name; inside a jar the game only finds lowercase names")
@@ -153,8 +158,9 @@ def group(names_bytes):
 
 def scan_source(folder):
     keys = set()
-    for p in pathlib.Path(folder).rglob("*"):
-        if p.suffix in (".java", ".kt") and "build" not in p.parts:
+    folder = pathlib.Path(folder)
+    for p in folder.rglob("*"):
+        if p.suffix in (".java", ".kt") and "build" not in p.relative_to(folder).parts:
             keys.update(SRC_KEY.findall(p.read_text(encoding="utf-8", errors="replace")))
     return keys
 
@@ -162,12 +168,16 @@ def scan_source(folder):
 def check(target, ref, used):
     p = pathlib.Path(target)
     if p.is_file() and p.suffix in (".jar", ".zip"):
-        with zipfile.ZipFile(p) as z:
-            spaces = group((n, (lambda n=n: z.read(n))) for n in z.namelist())
+        try:
+            with zipfile.ZipFile(p) as z:
+                spaces = group((n, (lambda n=n: z.read(n))) for n in z.namelist())
+        except zipfile.BadZipFile:
+            say("ERR", p.name, "zip", "not a zip, so nothing in it was checked")
+            return
         label = p.name
     elif p.is_dir():
-        files = [f for f in p.rglob("*.json") if "/lang/" in f.as_posix() and "build" not in f.parts
-                 and "bin" not in f.parts]
+        files = [f for f in p.rglob("*.json") if "/lang/" in f.as_posix()
+                 and not {"build", "bin"} & set(f.relative_to(p).parts)]
         spaces = {}
         for f in files:
             m = re.search(r"assets/([^/]+)/lang/([^/]+\.json)$", f.as_posix(), re.I)
@@ -199,6 +209,10 @@ def main(argv):
     if not targets:
         print(__doc__)
         return 2
+    if src and not pathlib.Path(src).is_dir():
+        print(f"ERR  --src {src}: not a folder, so no code was checked")
+        counts["ERR"] += 1
+        src = None
     used = scan_source(src) if src else None
     for t in targets:
         p = pathlib.Path(t)
@@ -207,6 +221,8 @@ def main(argv):
                 check(j, ref, used)
         else:
             check(t, ref, used)
+    if not checked and not counts["ERR"]:
+        print("INFO no language files found, so nothing was checked")
     print(f"{counts['ERR']} error(s), {counts['WARN']} warning(s)")
     return 1 if counts["ERR"] else 0
 

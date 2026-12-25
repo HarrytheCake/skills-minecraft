@@ -1,6 +1,6 @@
 ---
 name: mc-resource-pack
-description: "Make, port or fix a Minecraft resource pack or a mod's assets/: pack.mcmeta formats, models, blockstates, item definitions, textures, GUI sprites, sounds, lang. Use when writing or porting assets, or when textures show purple-black, models are missing, or a pack shows as incompatible."
+description: "Make, port or fix a Minecraft resource pack or a mod's assets/: pack formats, models, blockstates, item definitions, GUI sprites, sounds. Use for purple-black textures, missing models or incompatible packs."
 ---
 
 # Resource packs and mod assets
