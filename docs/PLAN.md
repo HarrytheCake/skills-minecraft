@@ -297,6 +297,26 @@ A coached, agent-led run of the Lite task on one route: Minecraft 1.21.1, NeoFor
   - baseline first.
   - Not run yet.
 
+### Create add-on with and without Lite (0.22.2, 2026-12-25)
+
+The [zero-shot Lite prompt](ZERO-SHOT.md), one run per side: Claude Code 2.1.354, Opus 5.6, effort high, a clean virtual machine with a cold cache, no help. Seven checks were fixed before the first run. The results were rebuilt from source and measured with a separate probe mod on a NeoForge 21.1.219 server with the public Create 6.0.10 jar.
+
+| | No skills | Lite 0.22.2 |
+|---|---|---|
+| Add-on | heat below and ice above; compostables | sunlight; compostables |
+| Host, build, two real choices, clean start with and without Create, names and models | pass | pass |
+| SU while the source is there, none without it, unchanged after a reload | pass | pass |
+| Release documents match the mod | pass | **fail** |
+| **Checks passed** | **7 of 7** | **6 of 7** |
+| Cost, time | $4.46, 21.0 min | $6.01, 27.2 min |
+| Output tokens | 99,653 | 133,240 |
+| Own in-world tests | 16, all pass | 20, all pass |
+
+- **The failure:** Lite's README promises 256 SU in rain or thunder. Rain gives 256; a full thunderstorm gives 0. None of its tests covers thunder. The run without skills has no wrong number, but doesn't warn that plain ice melts above a fuelled Blaze Burner.
+- Lite used `mc-workflow` and `mc-scaffold` and read about ten more skill files directly. Loading them cost about $0.22 of its extra $1.55. The rest was more work: tests on the packaged jar, a client run with a world reload, a release guide and pictures.
+- The evaluator learned which result was Lite's before scoring, through a mistake in the unpacking script. Six checks are measurements; the seventh was decided by the written rule.
+- Not shown: anything beyond one pair, other models, other effort levels, several players or long play.
+
 ### Six small tasks with and without Lite (0.22.0, 2026-12-24)
 
 Six tasks, one run per side: Claude Code 2.1.354, Opus 5.6, effort high, each run from the same clean virtual machine with a cold cache, the same prompt and the same starting files. The rules and scorers were fixed before the first run; an untouched start fails every scorer and a reference solution passes. Parts judged by reading were read without knowing the side.
@@ -315,7 +335,8 @@ Six tasks, one run per side: Claude Code 2.1.354, Opus 5.6, effort high, each ru
 - Lite opened the matching skill in all six tasks.
 - Its extra $0.47: skill list in every request $0.18, opened skill texts $0.07, different work $0.22 (nearly all in one mixin run).
 - ✅ 0.22.2 cuts the 28 descriptions from 7,710 to 5,173 characters and `mc-mixin` by a quarter.
-- Not shown: any difference in correctness (the tasks were too easy for this model), long builds, other models. One run per side can differ by luck.
+- Second round at medium effort with Lite 0.22.2 (2026-12-25): both sides solved 6 of 6 again, $3.12 without skills and $3.74 with Lite. Against high effort that is 19% less without skills and 13% less with Lite. The shorter list cut loading from $0.25 to $0.20; extra work grew from $0.22 to $0.42. The matching skill still opened in all six tasks. Times aren't comparable, because the PC was in use.
+- Not shown: any difference in correctness (the tasks were too easy for this model), other models. One run per side can differ by luck.
 
 ### Stage check: offline Fabric build (mc-modding 0.21.0, local)
 

@@ -149,7 +149,7 @@ See the [test notes](docs/PLAN.md). To [report an issue](https://github.com/Harr
 
 ### Cost and results with and without the skills
 
-**On small tasks, Lite doesn't make a strong model cheaper or more often right.** Six small modding tasks, each done once with Lite 0.22.0 and once without, by Claude Code with Opus 5.6 at high effort, in a fresh virtual machine every time (2026-12-24):
+**In our tests so far, Lite doesn't make a strong model cheaper or more often right.** Six small modding tasks, each done once with Lite 0.22.0 and once without, by Claude Code with Opus 5.6 at high effort, in a fresh virtual machine every time (2026-12-24):
 
 | | With Lite | No skills |
 |---|---:|---:|
@@ -161,7 +161,19 @@ See the [test notes](docs/PLAN.md). To [report an issue](https://github.com/Harr
 
 The tasks: a server crash caused by two bundled library versions, a mod whose mixins don't work, a single-player mod that crashes a dedicated server, a datapack port from 1.20.4 to 1.21.1, broken translations in five languages, and an optional integration. The rules were fixed before the first run and real servers checked the results, except for the translations, which were checked by script and by reading. About 40% of the extra cost was the skill list that every request carries; 0.22.2 shortens it by a third.
 
-An earlier pair (Opus 5.5, one question about what the machine has for modding) went the other way: $0.42 and 48 s with Lite, $0.51 and 75 s without. One run per side can differ by luck, and none of these is a long build. Details in the [test notes](docs/PLAN.md#six-small-tasks-with-and-without-lite-0220-2026-12-24).
+The same six tasks again at medium effort, with Lite 0.22.2: both sides solved 6 of 6, $3.74 with Lite and $3.12 without. Medium effort cost less than high on both sides.
+
+One large task, a Create add-on with two new generators, ready for release (high effort, Lite 0.22.2, 2026-12-25):
+
+| | With Lite | No skills |
+|---|---:|---:|
+| Checks passed | 6 of 7 | 7 of 7 |
+| Cost at list prices | $6.01 | $4.46 |
+| Time | 27 min | 21 min |
+
+Both add-ons built and generated SU on a real server, and their documents matched the measurements except for one line in Lite's README: its solar generator stops in a thunderstorm instead of running at half power. Loading the skills was about 4% of Lite's cost; the rest of the difference was extra work, mostly tests and documents. Details in the [test notes](docs/PLAN.md#create-add-on-with-and-without-lite-0222-2026-12-25).
+
+An earlier pair (Opus 5.5, one question about what the machine has for modding) went the other way: $0.42 and 48 s with Lite, $0.51 and 75 s without. One run per side can differ by luck. Details of the small tasks in the [test notes](docs/PLAN.md#six-small-tasks-with-and-without-lite-0220-2026-12-24).
 
 ## Skills
 
