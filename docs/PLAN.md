@@ -123,6 +123,30 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - [Pixelization algorithms and reuse](PIXELIZATION.md): compare plain resizing with fixed-palette downscaling for illustrations. Test grid recovery separately on enlarged pixel art. The research snapshot covers sources and licences only; the later paired ballot is separate.
 - **If resumed:** only reveal and plot an author ranking if one is supplied. Test reference-assisted drawing separately from the original A/B/C comparison. Keep the proposed noise and GUI checks and guide-derived techniques (Derek Yu, Slynyrd, saint11, Lospec; credit any sources used in `NOTICE`) separate so their effects can be distinguished.
 
+## Blocks from scratch (unreleased, 2026-12-26)
+
+The author found generated machine blocks poor (a gear press got 1–2 out of 10) and asked for the block guidance to be rebuilt, using only art and guides that everyone may use.
+
+- ✅ [Block guide](../skills/art/minecraft-style-art/BLOCKS.md) written from open-licensed art, with example sheets, `preview_block.py`, `machine_block.py` and three editable furnaces. The old advice framed every machine face; good open machines have two body materials, one leading face and quiet sides.
+- ✅ Checks tried on 42 finished blocks: they caught the rejected press and pointed at 5 of the other 41. A check for near-black edges was dropped because it pointed at good machines.
+- Author's verdicts, one person and not blind:
+
+  | Block | Drawn by | Verdict |
+  |---|---|---|
+  | Basalt with lichen, mosaic floor | fresh agent | good |
+  | Coffee roaster as a cube | fresh agent | failed: only its beans named it |
+  | Coffee roaster as a model, from photos | session agent | "absolutely great" |
+  | Electric furnace, first round | both | sides good; visible coil, open top and dotted light rejected |
+  | Electric furnace, mouth, hood and larger door | session agent | good |
+  | Crusher | fresh agent with `machine_block.py` | 6 out of 10: "finally not … random" |
+
+- All drawings came from one strong model (Opus 5.6). Whether the builder helps a weaker model is untested; the author asked to hold that run.
+- ⬜ Crusher front: thicker rollers, fewer and even teeth, goods in another colour. Then ship it as an example of a mechanism, since all three examples are furnaces.
+- ⬜ `machine_block.py` comparison picture: larger cubes, flat fronts, busy values, no empty row without a working state.
+- ⬜ A preview for block models. The roaster needed one, and the shipped preview shows cubes only.
+- ⬜ Style files redone from looking at open art, one mod at a time, starting with Mekanism, once the block guide holds up. `tech.md` still says not to colour a casing, which the guide allows.
+- ⬜ Before release: version bump in the manifests, `readme_status.py --write`, and one block looked at in game.
+
 ## Original inventory items (separate from A/B/C)
 
 Prioritize [drawing on the native grid](../skills/art/minecraft-style-art/ITEM-DIRECTION.md) after studying permitted item peers. Keep concepts for exploring shapes and automatic reductions for comparison. These are working choices, not proven advantages: one returning reviewer, small batches, different designs and effort, no in-game or fresh-install test. Below, accepted includes favorites. The sprites were 16×16, shown in equal 64 px slots before zoom.
