@@ -1,6 +1,6 @@
 # Blocks
 
-How to draw a cube block that looks good in a world: machines, natural ground, and building blocks. Learned by looking at open-licensed block art ([credits](examples/CREDITS.md)) as whole cubes and walls. Where a style file disagrees about layout, follow this page; take the palette, light and state overlays from the style file.
+How to draw a cube block that looks good in a world: machines, natural ground, and building blocks. Learned by looking at open-licensed block art ([credits](examples/CREDITS.md)) as whole cubes and walls. Where a style file disagrees about layout, follow this page; take the palette, light and state overlays from the style file. Without a mod to match, use no style file.
 
 **Look first.** Open [`examples/machines.png`](examples/machines.png) for a machine or [`examples/materials.png`](examples/materials.png) for anything else, and say in one sentence each what the two blocks nearest to yours do. They show the level to reach. Draw your own pixels from an empty grid.
 
@@ -8,19 +8,27 @@ How to draw a cube block that looks good in a world: machines, natural ground, a
 
 **Cube or model?** If those parts stick out, are round, or are open inside, build a [model](SKILL.md#block-and-item-models) with them as its biggest shapes. Check it first as plain coloured boxes: it should be recognisable before it has a texture. Draw a cube when the thing really is a box (a terminal, an oven, a crate) or a mass of material. Shading can paint a shallow recess, not a basin you look into from the side.
 
-**The cover test.** Hide what the block holds or makes: the beans, the ore, the fire. If the rest could be any furnace, the design isn't there yet. Go back to the parts, not to the contents.
+**The cover test.** Hide what the block holds or makes: the beans, the ore, the fire. Built-in parts, such as heating coils, stay. If the rest could be any furnace, the design isn't there yet. Go back to the parts, not to the contents.
 
 ## Machines and devices
 
 For a machine drawn as a cube: a good one is a **plain, well-made box with one interesting face**. Work in this order; the plain box comes first because it covers most of what players see.
 
-1. **Choose two body materials and one opening.** Write: "a [material] body on a [material] base, and the [opening] shows [one part of this machine]". Show the part that tells it from other machines (rollers, a blade, a perforated drum), at the size of the opening; fire or a heap of goods alone could be anyone's. A second telling part can shape the top. Leave the rest of the real machine out.
-2. **Draw the plain side.** Give each material a large area: half and half, or a cap of 3–4 rows over a body. They meet at a seam on a fixed row. The outermost pixel is one step darker or lighter than its own material, so the body colour reaches every edge of the cube. Near-black there turns the block into a cage.
-3. **Judge the empty box.** Use the plain side for all four sides, add the top and underside, and preview it. If this block wouldn't look good in a wall, change the materials or the surface now; a mechanism won't rescue it.
-4. **Open the front.** One dark shape, 9–14 pixels wide and 7–14 tall with its rim, so a quarter to three quarters of the face. Its rim is a lit line or a frame of the base material. What's inside is cut off by that rim, as if the machine went on behind the wall, and in the idle state is darker than the body. Small parts (buttons, a vent, a lamp) sit in one group.
-5. **Keep the other sides quiet.** Copy the plain side. At most, add a vent, a hatch, or the same opening on the back. The seam meets itself at all four corners; it may step up or down in the middle of a side.
-6. **Top and underside.** The top is seen most, from above: the cap material with a slightly raised border, plus one hole or grid only if something goes in there. The underside is a dark plate.
-7. **Working state.** Copy the finished front and change only the opening, its rim where the light falls, and one group of lamps. The idle face still has to look finished without it.
+1. **Choose two body materials and one opening.** Write: "a [material] body on a [material] base, and the [opening] shows [one part of this machine]". Show the part that tells it from other machines (rollers, a blade, heating coils), at the size of the opening; fire or a heap of goods alone could be anyone's. Leave the rest of the real machine out.
+2. **Build the empty box** with [`scripts/machine_block.py`](scripts/machine_block.py): one small file gives the materials and layout, and the script draws six matching faces with seam, edges and surface done.
+
+   ```json
+   {"body": {"layout": "split", "upper": "pale steel", "lower": "iron", "seam": 11},
+    "palette": {"K": "#121317", "G": "#8b9096", "O": "#e0661c", "Y": "#ffc04a"},
+    "patches": {"front":    {"at": [3, 3], "grid": ["KKKKKKKKKK", "KGGGGGGGGK", "KKKKKKKKGK"]},
+                "front_on": {"at": [3, 3], "grid": ["KKKKKKKKKK", "KYYYYYYYYK", "KKKKKKKKYK"]}}}
+   ```
+
+   `--list` shows the materials and layouts, and the script's own text explains the rest. Write three or four files with different materials, put them in one picture (`machine_block.py a.json b.json c.json --out compare.png`) and pick the best. For a mod of your own, keep one body and change only the openings.
+3. **Judge the empty box.** If it wouldn't look good in a wall, change the materials now; a mechanism won't rescue it. Drawing the body by hand is fine too: give each material a large area, let them meet at a seam on the same row all the way round, and make the outer pixel one step from its own material.
+4. **Open the front**, as the `front` patch. One dark shape, 9–14 pixels wide and 7–14 tall with its rim, so a quarter to three quarters of the face. What's inside is cut off by the rim, as if the machine went on behind the wall, and in the idle state is darker than the body. Make the surround uneven, with a heavy lintel or a wide sill: a dark rectangle in an even border with lamps below is a television. A bent line such as a coil can turn into a letter, so read it aloud. Small parts (buttons, a vent, a lamp) sit in one group, usually on the base.
+5. **Keep the other sides quiet.** At most a vent, a hatch or a socket, in the body's own colours. The top may carry one hole, grid or lid, clearly calmer than the front.
+6. **Working state**, as the `front_on` patch: change only the opening, its rim where the light falls, and one group of lamps. The top's hole may glow too. The idle face still has to look finished without it.
 
 ## Surface
 
@@ -68,7 +76,7 @@ A set (plain, bricks, carved, pillar) shares one palette and one edge treatment.
 
 ## Look at the whole block
 
-Write the faces as text rows for [`draw_grid.py`](DRAW-GRID.md), all sides from the same body rows, then preview the folder it writes. Name the files after the faces, and a working face `front_on.png`.
+`machine_block.py` makes the sheet by itself. For other blocks, write the faces as text rows for [`draw_grid.py`](DRAW-GRID.md) and preview the folder it writes. Name the files after the faces, and a working face `front_on.png`.
 
 ```
 python scripts/preview_block.py side=side.png front=front.png top=top.png bottom=bottom.png --on front=front_on.png --out sheet.png
@@ -86,7 +94,7 @@ The sheet shows the cube from the front and the back, the working state, slot si
 | Bricks, tiles, planks | 3–8 | 12 |
 | Ore, metal and gem blocks | 7–13 | 17 |
 
-These numbers find a side that shouts; they can't tell you a block looks good. A quiet block can still be dull.
+A line starting with LOOK names something measurable to check again: sides as busy as the front, corners that don't meet, a front with little on it, a spot that will repeat. Fix it or say why it's right. Neither the numbers nor a sheet without LOOK lines can tell you a block looks good; a quiet block can still be dull.
 
 | You see on the sheet | Change |
 |---|---|

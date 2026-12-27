@@ -203,7 +203,7 @@ Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpococ
 
 | 技能 | 什么时候用 |
 |---|---|
-| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 制作原版或指定模组风格的模型和像素贴图。参考获准使用的同类物品设计原创物品图标，绘制[斜向工具、窄刃武器和弓的拉弓阶段](skills/art/minecraft-style-art/HELD-ITEMS.md)，绘制[机器、自然方块和建筑方块](skills/art/minecraft-style-art/BLOCKS.md)并预览整个方块，用调色板和字符行逐像素绘制，并通过自动生成的预览图检查轮廓、配色、光照、杂点和平铺效果 |
+| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 制作原版或指定模组风格的模型和像素贴图。参考获准使用的同类物品设计原创物品图标，绘制[斜向工具、窄刃武器和弓的拉弓阶段](skills/art/minecraft-style-art/HELD-ITEMS.md)，绘制[机器、自然方块和建筑方块](skills/art/minecraft-style-art/BLOCKS.md)并预览整个方块，[选定两种材质、画好正面开口](skills/art/minecraft-style-art/BLOCKS.md#machines-and-devices)即可生成机器的六个面，用调色板和字符行逐像素绘制，并通过自动生成的预览图检查轮廓、配色、光照、杂点和平铺效果 |
 
 ### beta（测试中）
 

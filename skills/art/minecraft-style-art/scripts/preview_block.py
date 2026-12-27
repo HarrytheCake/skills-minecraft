@@ -19,11 +19,13 @@ Cubes use the game's own dimming (top 1.0, north and south 0.8, east and west 0.
 little differently, and ambient occlusion and torchlight are left out.
 
 It also prints how busy each face is: the mean step in tone (0 to 100) between neighbouring pixels. BLOCKS.md says what
-is usual; compare a machine's front with its other sides. Standard library only.
+is usual; compare a machine's front with its other sides. LOOK lines name things worth a second look: sides as busy as the
+front, corners that don't meet, a front with little on it, a repeating spot. No LOOK line doesn't mean it looks good. Standard library only.
 """
 import pathlib
 import sys
 
+sys.dont_write_bytecode = True  # leave no __pycache__ in the skill folder
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from check_texture import PngError, read_png, value, write_png  # noqa: E402
 
@@ -123,6 +125,57 @@ def busy(rows):
     return sum(abs(value(a) - value(b)) for a, b in pairs) / max(1, len(pairs))
 
 
+def apart(p, q):
+    """How different two colours are: the largest difference in red, green or blue, 0 to 255."""
+    return max(abs(a - b) for a, b in zip(p[:3], q[:3]))
+
+
+def standout(rows, size=5):
+    """The 5 x 5 spot whose colour is farthest from the tile's own average, as (0 to 100, x, y of its middle)."""
+    n = len(rows)
+    mean = [sum(p[c] for row in rows for p in row) / n / n for c in range(3)]
+    best = (0, 0, 0)
+    for y in range(n):
+        for x in range(n):
+            spot = [rows[(y + j) % n][(x + i) % n] for j in range(size) for i in range(size)]
+            far = max(abs(sum(p[c] for p in spot) / len(spot) - mean[c]) for c in range(3)) / 2.55
+            best = max(best, (far, (x + size // 2) % n, (y + size // 2) % n))
+    return best
+
+
+def look(faces, on=None):
+    """Things worth a second look, as sentences. The limits are set so that finished open-licensed blocks rarely trip them."""
+    if any(len(faces[f]) != 16 for f in FACES):
+        return []
+    notes, round_ = [], ("north", "west", "south", "east")
+    others = round_[1:]
+    machine = faces["north"] not in [faces[f] for f in others]
+    if machine:
+        for a, b in zip(round_, round_[1:] + round_[:1]):
+            rows = [y for y in range(16) if apart(faces[a][y][-1], faces[b][y][0]) > 40]
+            if len(rows) > 10:
+                notes.append(f"{a} and {b} don't meet at their corner: {len(rows)} of 16 rows differ. Wrap the body round it")
+        front = busy(faces["north"])
+        loud = [f for f in others if busy(faces[f]) > max(9.5, .75 * front)]
+        if len(loud) > 1:
+            notes.append(f"{', '.join(loud)} are about as busy as the front, so no face leads. Make them the plain side")
+        plain = faces[min(others, key=lambda f: busy(faces[f]))]
+        own = {(x, y) for y in range(16) for x in range(16) if apart(faces["north"][y][x], plain[y][x]) > 16}
+        if len(own) < 38:
+            notes.append(f"only {len(own) * 100 // 256}% of the front differs from the plain side. Make the opening bigger")
+        if on and len(on["north"]) == 16:
+            moved = sum((x, y) not in own and apart(faces["north"][y][x], on["north"][y][x]) > 24
+                        for y in range(16) for x in range(16))
+            if moved > 16:
+                notes.append(f"the working front changes {moved} pixels of the plain body. Fine for glow; otherwise keep the body")
+    elif all(faces[f] == faces["north"] for f in others):
+        far, x, y = standout(faces["north"])
+        if far > 12:
+            notes.append(f"the spot around ({x}, {y}) stands out and will repeat in a wall. Fine for an ore or a chosen "
+                         "pattern; otherwise calm it or spread it")
+    return notes
+
+
 def wall(rows, size):
     return [row * 3 for row in fit(rows, size // 3) * 3]
 
@@ -198,12 +251,15 @@ def main(argv=None):
             active = active or from_folder(named[0], "_on")
             named = from_folder(named[0])
         faces = load(named)
-        picture = sheet(faces, load(active, faces) if active else None)
+        working = load(active, faces) if active else None
+        picture = sheet(faces, working)
     except BlockError as e:
         print(f"ERR  {e}", file=sys.stderr)
         return 2
     write_png(out, picture)
     print(f"{out}: cube front and back{', working' if active else ''}, slot | unfolded N W S E, walls")
+    for note in look(faces, working):
+        print(f"LOOK {note}")
     print("busy: " + ", ".join(f"{f} {busy(faces[f]):.1f}" for f in ("north", "west", "south", "east", "up", "down")))
     return 0
 
