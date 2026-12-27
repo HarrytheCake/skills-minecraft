@@ -115,6 +115,14 @@ class Patches(unittest.TestCase):
         faces = machine_block.build(json.loads(text.split("```json")[1].split("```")[0]))
         self.assertIn("north_on", faces)
 
+    def test_the_example_machines_build_without_notes(self):
+        files = sorted((SCRIPTS.parent / "examples").glob("*.json"))
+        self.assertEqual(len(files), 3)
+        for f in files:
+            faces, on = machine_block.split_states(machine_block.build(json.loads(f.read_text(encoding="utf-8"))))
+            self.assertIsNotNone(on)
+            self.assertEqual(preview_block.look(faces, on), [], f.name)
+
     def test_mistakes_are_named(self):
         cases = {
             "adamantium": with_(body={**BODY, "upper": "adamantium"}),
