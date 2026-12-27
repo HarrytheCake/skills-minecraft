@@ -220,7 +220,9 @@ def check(path, kind, max_colours, preview, scale):
     res = []  # (level, message)
     try:
         w, h, rows = read_png(path)
-    except (PngError, zlib.error, struct.error, IndexError, ValueError) as e:
+    except FileNotFoundError:
+        return [("ERR", "can't read: no such file or folder")], None
+    except (OSError, PngError, zlib.error, struct.error, IndexError, ValueError) as e:
         return [("ERR", f"can't read: {e}")], None
     meta_path = path.with_name(path.name + ".mcmeta")
     meta = None

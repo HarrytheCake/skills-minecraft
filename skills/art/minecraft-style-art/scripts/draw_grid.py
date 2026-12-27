@@ -32,6 +32,7 @@ import pathlib
 import re
 import sys
 
+sys.dont_write_bytecode = True  # leave no __pycache__ in the skill folder
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from check_texture import describe_strays, find_strays, same_ramp_by_hue, scale_up, write_png  # noqa: E402
 
