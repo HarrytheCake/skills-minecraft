@@ -8,6 +8,7 @@ import copy
 import io
 import json
 import pathlib
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -429,6 +430,21 @@ class Command(unittest.TestCase):
         names = {p.stem for p in (self.dir / "out").glob("*.png")}
         self.assertEqual(names, {*preview_block.FACES, "north_on", "sheet"})
         self.assertEqual(check_texture.read_png(self.dir / "out" / "north.png")[:2], (16, 16))
+        done = subprocess.run([sys.executable, str(SCRIPTS / "check_texture.py"), "--kind", "block", str(self.dir / "out")],
+                              capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stdout)
+        self.assertIn("7 texture(s)", done.stdout)
+
+    def test_the_top_meets_the_front_as_the_guide_says(self):
+        # The game's own mapping: the top's row 0 is north, and the north face is seen from outside, so it is mirrored.
+        red = (200, 0, 0, 255)
+        faces = machine_block.build({"body": BODY, "palette": {"R": "#c80000"}, "layers": {
+            "front": [{"fill": "R", "at": [3, 0], "size": [1, 16]}], "top": [{"fill": "R", "at": [12, 0], "size": [1, 16]}]}})
+        joined = preview_block.cube(faces, 64)
+        columns = [{x for x, p in enumerate(row) if p and p[0] > 90 and p[1] < 5} for row in joined]
+        rows = [c for c in columns if c]
+        self.assertTrue(rows and all(min(b) <= max(a) + 1 and min(a) <= max(b) + 1 for a, b in zip(rows, rows[1:])))
+        self.assertEqual(faces["north"][0][3], red)
 
     def test_compares_several_versions(self):
         code, text = self.run_main(self.file, self.file, self.file, "--out", self.dir / "c.png")

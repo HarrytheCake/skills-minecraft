@@ -346,7 +346,8 @@ def main():
             return
         else:
             p = pathlib.Path(a)
-            paths += sorted(p.rglob("*.png")) if p.is_dir() else [p]
+            # machine_block.py puts its preview, sheet.png, beside the faces it writes
+            paths += sorted(f for f in p.rglob("*.png") if f.name != "sheet.png" or not (f.parent / "north.png").exists()) if p.is_dir() else [p]
     if not paths:
         print(__doc__)
         sys.exit(2)

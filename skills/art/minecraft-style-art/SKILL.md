@@ -22,7 +22,7 @@ How to draw textures and models that sit comfortably beside vanilla's or a mod's
 | Mekanism | [`styles/mekanism.md`](styles/mekanism.md) | Mekanism machines, factories, tiers, transmitters, modules |
 | AE2 | [`styles/ae2.md`](styles/ae2.md) | Applied Energistics 2 blocks, storage cells, cards, crafting CPU, pylons |
 | Create | [`styles/create.md`](styles/create.md) | Create machinery, building palettes, copper, belts, connected blocks |
-| Generic tech | [`styles/tech.md`](styles/tech.md) | Machines and components that fit Thermal, Immersive Engineering, Industrial Foregoing, Powah, PneumaticCraft, Ender IO |
+| Generic tech | [`styles/tech.md`](styles/tech.md) | Machines and components that fit Thermal, Immersive Engineering, Industrial Foregoing, Powah, PneumaticCraft, Ender IO. Not for a mod with its own look |
 | Generic magic | [`styles/magic.md`](styles/magic.md) | Altars, rituals, spell items that fit Botania, Ars Nouveau, Blood Magic, Nature's Aura, Eidolon, Forbidden Arcanus, Iron's Spells |
 
 No file for the look you need (Thaumcraft, a realistic or modern pack, another mod)? Compare permitted examples directly, or measure them with `mc-inspect` if available, and say which vanilla habits you set aside. The automatic check compares with vanilla, so its WARN lines about colours, noise or light are expected where a style file says so.
