@@ -12,6 +12,7 @@ How to draw textures and models that sit comfortably beside vanilla's or a mod's
 ## Pick the guidance
 
 - **Inventory items:** follow [Item direction](ITEM-DIRECTION.md) for the brief, permitted peers, redraws and blind review.
+- **Blocks** (machines, natural ground, building blocks): follow [Blocks](BLOCKS.md).
 - **Tools, weapons, bows and anything held at a slant or drawn in stages:** also read [Held items](HELD-ITEMS.md).
 - **Art that must sit next to a mod:** read that look's file. It says which vanilla habits it replaces. For gaps marked "Not measured yet", look at permitted local references or ask for an in-game screenshot.
 
@@ -59,10 +60,7 @@ Write the sprite as a palette and one text row per pixel row; [DRAW-GRID.md](DRA
 
 ### Block textures
 
-- **Three tones first.** Tile a rough version 3×3 (the checker's `<name>.3x3.png`) before adding detail, and again after each round.
-- **Hunt the landmark.** The pixel group your eye returns to in every copy is what gives the repeat away. Quieten it, or move part of it across the edge.
-- **Check the four edges:** a line that stops at the border draws a grid over the whole wall.
-- **Leave the sides to the game.** It already dims block faces by direction: the top at full brightness, two sides at 0.8, two at 0.6, the underside at 0.5. Paint material and depth inside a face, not a second darkening of the whole side.
+Follow [Blocks](BLOCKS.md): it has example sheets, the order to draw in, and [`scripts/preview_block.py`](scripts/preview_block.py), which shows the whole block, front and back, as a cube and as a wall.
 
 ### Block and item models
 
@@ -120,7 +118,7 @@ Done = all of these hold on the final draft, each checked by looking at it:
 - [ ] The features from section 1 still show at real size, beside neighbours it will be seen with.
 - [ ] Every ramp step is visible, and every pixel belongs to a form or is a deliberate detail.
 - [ ] Items: the silhouette reads on its own and the rim stands clear of the slot.
-- [ ] Blocks: a 3×3 wall shows no grid and no landmark.
+- [ ] Blocks: the list at the end of [Blocks](BLOCKS.md#done) holds.
 - [ ] Models: no box that leaves the outline unchanged, and one texel size throughout.
 - [ ] Entities: checked from four sides with the limbs moved.
 - [ ] Nothing was traced, recoloured or pasted from someone else's art.
