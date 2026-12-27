@@ -1,7 +1,10 @@
 """Show a whole Minecraft block on one sheet: as a cube from the front and the back, unfolded, and as a wall.
 
     python scripts/preview_block.py <face=file.png ...> --out sheet.png [--on <face=file.png ...>]
-    python scripts/preview_block.py <folder with north.png, south.png, west.png, east.png, up.png, down.png> --out sheet.png
+    python scripts/preview_block.py <folder> --out sheet.png
+
+A folder's files are named after faces (north.png, side.png, all.png); a name ending in _on, such as north_on.png, is
+that face's working state.
 
 Faces: north (= front), south (= back), west, east, up (= top), down (= bottom); side = all four sides, end = top and
 bottom, all = every face. A more exact name wins, so `side=a.png front=b.png end=c.png` is a machine with one special face.
@@ -46,10 +49,14 @@ def read_face(path):
     return rows[:w]
 
 
+def from_folder(folder, suffix=""):
+    """The face=file arguments for a folder's face files, or for its <face>_on.png files with suffix "_on"."""
+    names = (*GROUPS, *ALIASES, *FACES)
+    return [f"{n}={p}" for n in names if (p := pathlib.Path(folder) / f"{n}{suffix}.png").exists()]
+
+
 def load(args, base=None):
-    """Turn face=file arguments (or one folder) into {face: rows}. With base, unnamed faces come from it."""
-    if len(args) == 1 and "=" not in args[0]:
-        args = [f"{f}={p}" for f in FACES if (p := pathlib.Path(args[0]) / f"{f}.png").exists()]
+    """Turn face=file arguments into {face: rows}. With base, unnamed faces come from it."""
     exact, groups = {}, {}
     for a in args:
         name, sep, path = a.partition("=")
@@ -187,6 +194,9 @@ def main(argv=None):
     try:
         if not out:
             raise BlockError("give the sheet a file name with --out")
+        if len(named) == 1 and pathlib.Path(named[0]).is_dir():
+            active = active or from_folder(named[0], "_on")
+            named = from_folder(named[0])
         faces = load(named)
         picture = sheet(faces, load(active, faces) if active else None)
     except BlockError as e:

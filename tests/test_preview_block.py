@@ -59,7 +59,7 @@ class Faces(Files):
     def test_folder_with_face_files(self):
         for f, c in zip(preview_block.FACES, (RED, GREEN, BLUE, WHITE, YELLOW, PINK)):
             self.png(f"{f}.png", flat(c))
-        faces = preview_block.load([str(self.dir)])
+        faces = preview_block.load(preview_block.from_folder(self.dir))
         self.assertEqual(len({faces[f][0][0] for f in preview_block.FACES}), 6)
 
     def test_animation_strip_shows_its_first_frame(self):
@@ -182,6 +182,15 @@ class Command(Files):
         seen = {p for row in check_texture.read_png(out)[2] for p in row}
         self.assertIn(dimmed(GREEN, .8), seen)
         self.assertIn(dimmed(RED, .6), seen)
+
+    def test_folder_shows_its_working_state(self):
+        for name, colour in (("side", RED), ("end", BLUE), ("front_on", GREEN)):
+            self.png(f"{name}.png", flat(colour))
+        out = self.dir / "sheet" / "s.png"
+        out.parent.mkdir()
+        code, text = self.run_main(str(self.dir), "--out", str(out))
+        self.assertEqual(code, 0, text)
+        self.assertIn(dimmed(GREEN, .8), {p for row in check_texture.read_png(out)[2] for p in row})
 
     def test_a_mistake_is_reported_without_a_traceback(self):
         code, text = self.run_main("all=missing.png", "--out", str(self.dir / "x.png"))

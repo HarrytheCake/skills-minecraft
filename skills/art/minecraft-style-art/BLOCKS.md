@@ -13,16 +13,16 @@ A good machine is a **plain, well-made box with one interesting face**. Work in 
 1. **Choose two body materials and one opening.** Write: "a [material] body on a [material] base, and through the [opening] you see [one thing]". The one thing is what the machine works with (fire, a screen, rollers, a blade), at the size of the opening. Leave the other parts of the real machine out.
 2. **Draw the plain side.** Give each material a large area: half and half, or a cap of 3–4 rows over a body. They meet at a seam on a fixed row. The outermost pixel is one step darker or lighter than its own material, so the body colour reaches every edge of the cube. Near-black there turns the block into a cage.
 3. **Judge the empty box.** Use the plain side for all four sides, add the top and underside, and preview it. If this block wouldn't look good in a wall, change the materials or the surface now; a mechanism won't rescue it.
-4. **Open the front.** One dark shape, 8–14 pixels wide and 6–14 tall, taking a third to two thirds of the face. Its rim is a lit line or a frame of the base material. What's inside is cut off by that rim, as if the machine went on behind the wall, and stays darker than the body. Small parts (buttons, a vent, a lamp) sit in one group.
+4. **Open the front.** One dark shape, 9–14 pixels wide and 7–14 tall with its rim, so a quarter to three quarters of the face. Its rim is a lit line or a frame of the base material. What's inside is cut off by that rim, as if the machine went on behind the wall, and in the idle state is darker than the body. Small parts (buttons, a vent, a lamp) sit in one group.
 5. **Keep the other sides quiet.** Copy the plain side. At most, add a vent, a hatch, or the same opening on the back. The seam meets itself at all four corners; it may step up or down in the middle of a side.
 6. **Top and underside.** The top is seen most, from above: the cap material with a slightly raised border, plus one hole or grid only if something goes in there. The underside is a dark plate.
-7. **Working state.** Copy the finished front and change only the pixels inside the opening, plus one group of lamps. Light touches the inner rim. The idle face still has to look finished without it.
+7. **Working state.** Copy the finished front and change only the opening, its rim where the light falls, and one group of lamps. The idle face still has to look finished without it.
 
 ## Surface
 
 A flat fill looks like plastic, and random speckle looks like noise. Between them:
 
-- Lay the middle tone, then patches of 2–6 pixels one close step lighter or darker, about 3–6 brightness points apart. The patches follow the material: level for stone, along the grain for wood, diagonal and faint for polished metal.
+- Lay the middle tone, then patches of 2–6 pixels one close step lighter or darker, about 3–6 points apart in HSV value (0–100, as the checker prints it). The patches follow the material: level for stone, along the grain for wood, diagonal and faint for polished metal.
 - Keep strong steps for something real: a seam, an edge, a gap, a crack.
 - One light for the whole block: upper-left edges lighter, lower-right edges darker, on every side. The game dims the sides by itself.
 
@@ -59,8 +59,11 @@ A set (plain, bricks, carved, pillar) shares one palette and one edge treatment.
 
 ## Look at the whole block
 
+Write the faces as text rows for [`draw_grid.py`](DRAW-GRID.md), all sides from the same body rows, then preview the folder it writes. Name the files after the faces, and a working face `front_on.png`.
+
 ```
 python scripts/preview_block.py side=side.png front=front.png top=top.png bottom=bottom.png --on front=front_on.png --out sheet.png
+python scripts/preview_block.py <folder with side.png, front.png, front_on.png, top.png ...> --out sheet.png
 python scripts/preview_block.py all=stone.png --out sheet.png
 ```
 
@@ -91,8 +94,9 @@ These numbers find a side that shouts; they can't tell you a block looks good. A
 
 Keep each round's sheet, compare the new one with the last at the same size, and carry on from the better one. Finished when, looking at the final sheet:
 
-- [ ] Someone who doesn't know the name could say what it is or what it's made of, at slot size.
+- [ ] Someone who doesn't know the name could say what it is or what it's made of, from the small slot picture alone.
 - [ ] Beside the nearest example block it looks equally solid and equally calm. If it doesn't, name the difference and fix that.
 - [ ] Machines: the empty box looks good on its own, exactly one face leads, and the seam meets at all four corners.
 - [ ] Natural blocks: the small wall shows neither a grid nor a repeating spot. Ores are the exception.
+- [ ] Building blocks: the pattern the wall makes where blocks meet is one you chose.
 - [ ] `check_texture.py --kind block` has no ERR, and each WARN is fixed or explained.
