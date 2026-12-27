@@ -13,6 +13,12 @@
 
 Give your coding agent a way to check a Minecraft project before it changes it. Port a Fabric mod, trace a NeoForge crash, check a Forge release, or turn a working build into a player guide and a short showcase.
 
+![Frost sabre, salmon nigiri, watermelon and wrench drawn as 16×16 Minecraft items, each in an inventory slot](docs/images/example-items.png)
+
+![Battery box, crusher and electric furnace drawn as Minecraft blocks, each idle and working](docs/images/example-machines.png)
+
+*Agents made these while we built the [art skill](#art): items drawn pixel by pixel, and machines shown idle and working.*
+
 ## Choose a profile
 
 <!-- AUTO:profiles:start -->
@@ -206,9 +212,7 @@ Each folder is a standalone **Agent Skill**. Describe the task in plain language
 |---|---|
 | [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | Creating models and pixel textures in vanilla or mod-specific styles. Design original inventory items from permitted peers, draw [slanted tools, narrow blades and bow stages](skills/art/minecraft-style-art/HELD-ITEMS.md), draw [machines, natural ground and building blocks](skills/art/minecraft-style-art/BLOCKS.md) and preview the whole block, build [a machine from two materials and one opening](skills/art/minecraft-style-art/BLOCKS.md#machines-and-devices), build sprites pixel by pixel from palette rows, and check silhouette, palette, lighting, stray pixels and tiling with generated previews. |
 
-![Battery box, crusher and electric furnace drawn as Minecraft blocks, each idle and working](docs/images/example-machines.png)
-
-Three of the [example machines](skills/art/minecraft-style-art/examples), idle and working. Agents drew them with this skill's scripts; each is one small JSON file you can edit.
+The machines at the top of this page are three of the [example machines](skills/art/minecraft-style-art/examples). Agents drew them with this skill's scripts; each is one small JSON file you can edit.
 
 - **Build a machine from one file.** Pick two body materials and draw the opening. [`machine_block.py`](skills/art/minecraft-style-art/scripts/machine_block.py) makes six matching faces and the working state, with [layers and masks](skills/art/minecraft-style-art/BLOCKS.md#layers-and-masks) for finer control.
 - **Recolour a finished block.** [`block_styles.py`](skills/art/minecraft-style-art/scripts/block_styles.py) turns stone, dirt, marble and other included open-licensed blocks, or a block from your own game, into a new colour.
