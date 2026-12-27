@@ -123,9 +123,9 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - [Pixelization algorithms and reuse](PIXELIZATION.md): compare plain resizing with fixed-palette downscaling for illustrations. Test grid recovery separately on enlarged pixel art. The research snapshot covers sources and licences only; the later paired ballot is separate.
 - **If resumed:** only reveal and plot an author ranking if one is supplied. Test reference-assisted drawing separately from the original A/B/C comparison. Keep the proposed noise and GUI checks and guide-derived techniques (Derek Yu, Slynyrd, saint11, Lospec; credit any sources used in `NOTICE`) separate so their effects can be distinguished.
 
-## Blocks from scratch (unreleased, 2026-12-26)
+## Blocks from scratch (2026-12-26)
 
-The author found generated machine blocks poor (a gear press got 1–2 out of 10) and asked for the block guidance to be rebuilt, using only art and guides that everyone may use.
+Not released yet. The author found generated machine blocks poor (a gear press got 1–2 out of 10) and asked for the block guidance to be rebuilt, using only art and guides that everyone may use.
 
 - ✅ [Block guide](../skills/art/minecraft-style-art/BLOCKS.md) written from open-licensed art, with example sheets, `preview_block.py`, `machine_block.py` and three editable furnaces. The old advice framed every machine face; good open machines have two body materials, one leading face and quiet sides.
 - ✅ Checks tried on 42 finished blocks: they caught the rejected press and pointed at 5 of the other 41. A check for near-black edges was dropped because it pointed at good machines.

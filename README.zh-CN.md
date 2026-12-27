@@ -139,6 +139,7 @@ Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpococ
 | Fabric 模板与发布 | 使用缓存依赖离线运行 Gradle `clean build`、校验 jar、用样例检查 Wrapper 版本和校验值、比对 GitHub 和 Modrinth 离线发布记录 | 生成 Wrapper、无缓存环境搭建、实机玩法与线上发布 |
 | 开发客户端与移植工具 | 模拟前台进程、Java 自测程序、模拟 Windows 调用和虚构映射 | Minecraft 客户端 tick 回调、实机[窗口截图](skills/dev/mc-dev-client-test/WINSHOT.md)和移植后 Mixin 的实际注入效果 |
 | 附属模组发布 | 用真实的 Create 6.0.10 jar 核对 NeoForge 附属模组元数据；Forge 与 NeoForge 测试样例 | 线上发布 |
+| 方块贴图 | 生成和检查脚本的测试；作者根据渲染图打分 | 方块在游戏中的实际效果 |
 | 录制 | 在 Windows 上用 [OBS 窗口采集（Window Capture）](creator/skills/beta/mc-recording/OBS.md) 实录 Minecraft 画面和游戏音频 | OBS 游戏采集（Game Capture）、ImmersiveCinematics 实机预览与游戏内原生镜头导出 |
 | 短片制作 | 模拟录制、剪辑、字幕时间轴及黑屏、画面冻结和静音检测 | 编辑器预览与人工内容审核 |
 | 封面 | 在模拟画面上排版中英文标题，生成 JPEG 大图和小样 | 图像生成服务与模型 |
@@ -204,6 +205,14 @@ Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpococ
 | 技能 | 什么时候用 |
 |---|---|
 | [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 制作原版或指定模组风格的模型和像素贴图。参考获准使用的同类物品设计原创物品图标，绘制[斜向工具、窄刃武器和弓的拉弓阶段](skills/art/minecraft-style-art/HELD-ITEMS.md)，绘制[机器、自然方块和建筑方块](skills/art/minecraft-style-art/BLOCKS.md)并预览整个方块，[选定两种材质、画好正面开口](skills/art/minecraft-style-art/BLOCKS.md#machines-and-devices)即可生成机器的六个面，用调色板和字符行逐像素绘制，并通过自动生成的预览图检查轮廓、配色、光照、杂点和平铺效果 |
+
+![按 Minecraft 方块绘制的电池箱、粉碎机和电炉，分别为待机和工作状态](docs/images/example-machines.png)
+
+三台[示例机器](skills/art/minecraft-style-art/examples)的待机和工作状态。它们由智能体使用本技能的脚本绘制，每台机器都是一个可以编辑的小型 JSON 文件。
+
+- **一个文件生成一台机器。** 选好两种机身材质，画出开口，[`machine_block.py`](skills/art/minecraft-style-art/scripts/machine_block.py) 就会生成六个互相衔接的面和工作状态。需要更细的控制时，可以使用[图层和蒙版](skills/art/minecraft-style-art/BLOCKS.md#layers-and-masks)。
+- **给现成的方块换色。** [`block_styles.py`](skills/art/minecraft-style-art/scripts/block_styles.py) 可以把附带的石头、泥土、大理石等开放许可方块，或你自己游戏里的方块，改成新的颜色。
+- **不限于某一个模型。** 三个模型按同一份指南绘制了同一个电池箱。作者给 Claude Opus 5.6 打 8 分（满分 10 分），DeepSeek Flash 6.5 分，Claude Sonnet 5.6 5 分。每个模型只跑了一次，由一个人评分，而且评分时知道是哪个模型画的，所以仅供参考。详见[测试记录](docs/PLAN.md#blocks-from-scratch-2026-12-26)。
 
 ### beta（测试中）
 
