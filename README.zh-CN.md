@@ -203,7 +203,7 @@ Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpococ
 
 | 技能 | 什么时候用 |
 |---|---|
-| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 制作原版或指定模组风格的模型和像素贴图。参考获准使用的同类物品设计原创物品图标，绘制[斜向工具、窄刃武器和弓的拉弓阶段](skills/art/minecraft-style-art/HELD-ITEMS.md)，用调色板和字符行逐像素绘制，并通过自动生成的预览图检查轮廓、配色、光照、杂点和平铺效果 |
+| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 制作原版或指定模组风格的模型和像素贴图。参考获准使用的同类物品设计原创物品图标，绘制[斜向工具、窄刃武器和弓的拉弓阶段](skills/art/minecraft-style-art/HELD-ITEMS.md)，绘制[机器、自然方块和建筑方块](skills/art/minecraft-style-art/BLOCKS.md)并预览整个方块，用调色板和字符行逐像素绘制，并通过自动生成的预览图检查轮廓、配色、光照、杂点和平铺效果 |
 
 ### beta（测试中）
 
@@ -271,5 +271,7 @@ python -m unittest discover -s tests
 插件布局参考了 [mattpocock/skills](https://github.com/mattpocock/skills)。项目初始问题和版本分组的思路来自 [sikadi233-hub/minecraft-dev](https://github.com/sikadi233-hub/minecraft-dev) 和 [mc-dev](https://github.com/sikadi233-hub/mc-dev)。投稿与正式发布的状态区分参考了 [biliup/biliup](https://github.com/biliup/biliup)，本仓库未打包该工具。
 
 物品栏图标研究测试了 [Pixagram 的 Smart Downscaler](https://github.com/pixagram-blockchain/smart-downscaler)，并与普通缩放的效果作了比较。技能不依赖该工具，也未打包该工具。
+
+[方块美术示例图](skills/art/minecraft-style-art/examples/CREDITS.md)采用 [malcolmriley/unused-textures](https://github.com/malcolmriley/unused-textures)（CC BY 4.0）和 [TechReborn](https://github.com/TechReborn/TechReborn)（MIT）的贴图。编写方块指南时还研究了 [Tinkers' Construct](https://github.com/SlimeKnights/TinkersConstruct)、[Mekanism](https://github.com/mekanism/Mekanism) 和 [Minetest Game](https://github.com/luanti-org/minetest_game) 的贴图，仓库不含这些贴图。
 
 Apache-2.0（见 [`LICENSE`](LICENSE)）。外部素材的致谢写在 [`NOTICE`](NOTICE) 里。Minecraft 是 Mojang Synergies AB 的商标；本项目与 Mojang 和 Microsoft 没有关联。

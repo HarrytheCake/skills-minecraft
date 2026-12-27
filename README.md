@@ -203,7 +203,7 @@ Each folder is a standalone **Agent Skill**. Describe the task in plain language
 
 | Skill | Use it when |
 |---|---|
-| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | Creating models and pixel textures in vanilla or mod-specific styles. Design original inventory items from permitted peers, draw [slanted tools, narrow blades and bow stages](skills/art/minecraft-style-art/HELD-ITEMS.md), build sprites pixel by pixel from palette rows, and check silhouette, palette, lighting, stray pixels and tiling with generated previews. |
+| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | Creating models and pixel textures in vanilla or mod-specific styles. Design original inventory items from permitted peers, draw [slanted tools, narrow blades and bow stages](skills/art/minecraft-style-art/HELD-ITEMS.md), draw [machines, natural ground and building blocks](skills/art/minecraft-style-art/BLOCKS.md) and preview the whole block, build sprites pixel by pixel from palette rows, and check silhouette, palette, lighting, stray pixels and tiling with generated previews. |
 
 ### beta
 
@@ -271,5 +271,7 @@ Status badges use [GitHub Actions](https://docs.github.com/en/actions/how-tos/mo
 The plugin layout follows [mattpocock/skills](https://github.com/mattpocock/skills). [sikadi233-hub/minecraft-dev](https://github.com/sikadi233-hub/minecraft-dev) and [mc-dev](https://github.com/sikadi233-hub/mc-dev) inspired the intake questions and version groupings. [biliup/biliup](https://github.com/biliup/biliup) informed the distinction between submission and publication; it is not a bundled provider.
 
 The inventory item study tested [Pixagram’s Smart Downscaler](https://github.com/pixagram-blockchain/smart-downscaler) against ordinary resizing. The skills don't require or bundle it.
+
+The [block art examples](skills/art/minecraft-style-art/examples/CREDITS.md) show textures from [malcolmriley/unused-textures](https://github.com/malcolmriley/unused-textures) (CC BY 4.0) and [TechReborn](https://github.com/TechReborn/TechReborn) (MIT). The block guide was also written from studying [Tinkers' Construct](https://github.com/SlimeKnights/TinkersConstruct), [Mekanism](https://github.com/mekanism/Mekanism) and [Minetest Game](https://github.com/luanti-org/minetest_game), whose art isn't included.
 
 Apache-2.0 ([`LICENSE`](LICENSE)). Credits for outside material are in [`NOTICE`](NOTICE). Minecraft is a trademark of Mojang Synergies AB; this project is not affiliated with Mojang or Microsoft.

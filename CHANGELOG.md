@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `minecraft-style-art` has a new [block guide](skills/art/minecraft-style-art/BLOCKS.md) for machines, natural ground and building blocks, with [example sheets](skills/art/minecraft-style-art/examples/CREDITS.md) of open-licensed art. `preview_block.py` shows a block from the front and back, unfolded, in a slot and as a wall, and prints how busy each face is.
 - The READMEs show a [Create add-on built with and without Lite](docs/PLAN.md#create-add-on-with-and-without-lite-0222-2026-12-25): Lite passed 6 of 7 checks and cost $6.01, the run without skills passed 7 of 7 for $4.46. The six small tasks were also repeated at medium effort.
 - `mc-modding` 0.22.2: the skill descriptions, which every request carries, are a third shorter, and `mc-mixin` is a quarter shorter. No trigger case was dropped.
 - The READMEs show [six small tasks with and without Lite](docs/PLAN.md#six-small-tasks-with-and-without-lite-0220-2026-12-24): both sides solved all six, and Lite cost 12% more. This replaces the claim that Lite saves tokens, which rested on one short question.
