@@ -11,14 +11,17 @@ import pathlib
 import sys
 import tempfile
 import unittest
+import zipfile
 import zlib
 from contextlib import redirect_stderr, redirect_stdout
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "skills" / "art" / "minecraft-style-art" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import check_texture  # noqa: E402
 import block_styles  # noqa: E402
+import face_layers  # noqa: E402
 import machine_block  # noqa: E402
 import preview_block  # noqa: E402
 
@@ -150,9 +153,7 @@ def layered(*layers, face="front", **more):
 
 HOLE = {"name": "hole", "fill": "K", "at": [4, 4], "size": [4, 4]}
 WHOLE = {"fill": "K"}
-PINNED = {"stone": 619908743, "deepslate": 2229557151, "dirt": 72049914, "sand": 2509769001,
-          "gravel": 507872366, "cobblestone": 402271092, "stone bricks": 1697275401, "bricks": 1323113396,
-          "planks": 216329847, "netherrack": 1250959630}
+PINNED = {"stone bricks": 1697275401, "bricks": 1323113396, "planks": 216329847}
 
 
 class Layers(unittest.TestCase):
@@ -216,47 +217,94 @@ class Layers(unittest.TestCase):
         swapped = layered(HOLE, {"recolor": {"K": "R"}})["north"]
         self.assertEqual((swapped[5][5], swapped[0][0]), ((200, 0, 0, 255), plain[0][0]))
 
-    def test_style_repeats_with_its_seed_and_changes_with_another(self):
+    def test_drawn_style_repeats_with_its_seed_and_changes_with_another(self):
         for kind in block_styles.STYLES:
             with self.subTest(kind):
-                block_styles.tones.cache_clear()
                 first = block_styles.tones(kind, 7)
                 block_styles.tones.cache_clear()
                 self.assertEqual(first, block_styles.tones(kind, 7))
                 self.assertEqual(len({block_styles.tones(kind, s) for s in range(12)}), 12)
-                flat = block_styles.tile(kind, (128, 128, 128), 7, strength=0)
-                self.assertEqual({p for r in flat for p in r}, {(128, 128, 128, 255)})
 
-    def test_style_pixels_never_change_between_versions(self):
+    def test_drawn_pixels_never_change_between_versions(self):
         # A shipped texture must come out the same later. If this fails, the generator changed: put it back.
         self.assertEqual({k: zlib.crc32(repr(block_styles.tones(k, 7)).encode()) for k in block_styles.STYLES}, PINNED)
 
-    def test_styles_are_as_busy_as_the_guide_allows(self):
-        most = {"stone": 5, "dirt": 7, "sand": 5, "planks": 12, "stone bricks": 12, "bricks": 14}
-        for kind in block_styles.STYLES:
-            for seed in range(12):
-                busy = preview_block.busy(block_styles.tile(kind, seed=seed))
-                self.assertTrue(2 < busy < most.get(kind, 17), (kind, seed, busy))
+    def test_every_included_picture_is_credited(self):
+        names = {p.stem.replace("_", " ") for p in block_styles.BASES.glob("*.png")}
+        self.assertEqual(names, set(block_styles.PICTURES))
+        credits = (block_styles.BASES / "CREDITS.md").read_text(encoding="utf-8")
+        for name in names:
+            self.assertIn(f"`{name.replace(' ', '_')}.png`", credits)
+
+    def test_every_surface_works_on_any_colour(self):
+        for kind in [*block_styles.STYLES, *block_styles.PICTURES]:
+            for colour in ((122, 79, 168), (240, 236, 220), (20, 20, 24), (128, 128, 128)):
+                with self.subTest(kind=kind, colour=colour):
+                    pixels = [p for r in block_styles.tile(kind, colour) for p in r]
+                    self.assertGreater(len(set(pixels)), 3)
+                    if kind in block_styles.PICTURES:       # the drawn ones keep their approved pixels, also on near-white
+                        self.assertLess(pixels.count((255, 255, 255, 255)), 8)
+                        for k in range(3):
+                            self.assertAlmostEqual(sum(p[k] for p in pixels) / 256, colour[k], delta=20)
+                    flat = block_styles.tile(kind, colour, strength=0)
+                    self.assertEqual({p for r in flat for p in r}, {(*colour, 255)})
+
+    def test_a_picture_without_a_colour_stays_itself(self):
+        rows = check_texture.read_png(block_styles.BASES / "dirt.png")[2]
+        self.assertEqual(block_styles.tile("dirt"), rows)
+        self.assertEqual(layered({"fill": "dirt"})["north"], rows)
 
     def test_style_as_a_layer(self):
         faces = layered({"style": "dirt", "mask": {"at": [4, 4], "size": [6, 6]}})
         self.assertLessEqual(self.moved(faces), self.box(4, 4, 6, 6))
-        usual = layered({"fill": "netherrack"})["north"]
-        self.assertEqual(usual, block_styles.tile("netherrack"))
-        self.assertEqual(layered({"fill": "netherrack", "style": {"kind": "netherrack", "seed": 5}})["north"],
-                         block_styles.tile("netherrack", seed=5))
+        self.assertEqual(layered({"fill": "#7a4fa8", "style": "dirt"})["north"], block_styles.tile("dirt", (122, 79, 168)))
+        self.assertEqual(layered({"fill": "K", "style": {"kind": "bricks", "seed": 5}})["north"],
+                         block_styles.tile("bricks", (16, 16, 16), 5))
         brass = layered({"fill": "K", "recolor": "brass", "style": "stone bricks"})["north"]
         self.assertEqual(brass, block_styles.tile("stone bricks", machine_block.colour("#b38736")))
 
-    def test_style_command(self):
-        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()) as out, redirect_stderr(out):
-            to = pathlib.Path(tmp) / "t.png"
-            self.assertEqual(block_styles.main(["stone bricks", "--color", "#7a4fa8", "--seed", "3", "--out", str(to)]), 0)
-            self.assertEqual(check_texture.read_png(to)[:2], (16, 16))
-            self.assertEqual(block_styles.main(["lava", "--out", str(to)]), 2)
-            self.assertEqual(block_styles.main(["dirt", "--color", "brown", "--out", str(to)]), 2)
-            self.assertEqual(block_styles.main(["--list"]), 0)
-        self.assertIn("unknown style 'lava'", out.getvalue())
+    def test_blocks_from_a_jar_and_from_a_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp, blue = pathlib.Path(tmp), [[(0, 0, 200 + (x + y) % 9, 255) for x in range(16)] for y in range(16)]
+            check_texture.write_png(tmp / "a.png", blue * 2)                    # two frames, so an animated block
+            check_texture.write_png(tmp / "glass.png", [[(0, 0, 0, 0)] * 16] * 16)
+            check_texture.write_png(tmp / "big.png", [[(0, 0, 0, 255)] * 32] * 32)
+            with zipfile.ZipFile(tmp / "mod.jar", "w") as z:
+                z.write(tmp / "a.png", "assets/mymod/textures/block/ore/blue.png")
+            out = io.StringIO()
+            with redirect_stdout(out), redirect_stderr(out):
+                run = lambda *a: block_styles.main([*a, "--out", str(tmp / "t.png")])  # noqa: E731
+                self.assertEqual(run("mymod:ore/blue", "--jar", str(tmp / "mod.jar")), 0)
+                self.assertEqual(check_texture.read_png(tmp / "t.png")[2], blue)
+                self.assertEqual(run(str(tmp / "a.png"), "--color", "#7a4fa8"), 0)
+                self.assertEqual(run("mymod:gone", "--jar", str(tmp / "mod.jar")), 2)
+                self.assertEqual(run("mymod:x", "--jar", str(tmp / "none.jar")), 2)
+                self.assertEqual(run(str(tmp / "glass.png")), 2)
+                self.assertEqual(run(str(tmp / "big.png")), 2)
+                self.assertEqual(run(str(tmp / "none.png")), 2)
+                self.assertEqual(run("lava"), 2)
+                self.assertEqual(run("dirt", "--seed", "3"), 2)
+                self.assertEqual(run("dirt", "--color", "brown"), 2)
+                self.assertEqual(run("bricks", "--seed", "3"), 0)
+                self.assertEqual(block_styles.main(["--list"]), 0)
+            for words in ("private use only", "mymod:block/ore/blue", "no block picture", "can't read the jar", "see-through",
+                          "is 32x32", "unknown style 'lava'", "has no seed", "isn't #rrggbb"):
+                self.assertIn(words, out.getvalue())
+
+    def test_the_game_is_looked_for_in_one_place_when_told(self):
+        with mock.patch.dict("os.environ", {"MINECRAFT_JAR": "/nowhere/client.jar"}):
+            self.assertEqual(block_styles.find_jar(), pathlib.Path("/nowhere/client.jar"))
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict("os.environ", {"APPDATA": tmp}, clear=False), \
+                mock.patch.object(pathlib.Path, "home", return_value=pathlib.Path(tmp)):
+            block_styles.os.environ.pop("MINECRAFT_JAR", None)
+            with self.assertRaises(block_styles.StyleError):
+                block_styles.find_jar()
+
+    def test_a_machine_names_the_credit_it_needs(self):
+        used = {"layers": {"front": [{"fill": "dirt"}, {"style": {"kind": "minecraft:stone"}}, {"fill": "#112233", "style": "bricks"}]}}
+        self.assertEqual(face_layers.surfaces(used), ["bricks", "dirt", "minecraft:stone"])
+        self.assertIn("CC BY 4.0", block_styles.credit("dirt"))
+        self.assertIsNone(block_styles.credit("bricks"))
 
     def test_recolor_keeps_a_material_s_tones_in_place(self):
         data = {"body": BODY, "layers": {"front": [{"grid": ["bcd"], "recolor": "brass"}]}}
@@ -316,7 +364,7 @@ class Layers(unittest.TestCase):
             "two numbers or two colours": [{"gradient": {"from": 1, "to": "K"}}],
             "steps": [{"gradient": {"from": 1, "to": 2, "steps": 1}}],
             "unknown style 'lava'": [{"style": "lava"}],
-            "seed has to be": [{"style": {"kind": "dirt", "seed": -1}}],
+            "seed has to be": [{"style": {"kind": "bricks", "seed": -1}}],
             "row 1 has 3 characters": [{"grid": ["KKKK", "KKK"]}],
             "only there when idle": [{**HOLE, "when": "idle"}, {"fill": "K", "mask": {"layer": "hole"}}],
             "unknown material": [{"recolor": "adamantium"}],

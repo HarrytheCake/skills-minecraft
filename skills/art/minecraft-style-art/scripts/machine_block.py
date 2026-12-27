@@ -32,7 +32,8 @@ import sys
 sys.dont_write_bytecode = True  # leave no __pycache__ in the skill folder
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from check_texture import write_png  # noqa: E402
-from face_layers import LayerError, Stack  # noqa: E402
+from block_styles import credit  # noqa: E402
+from face_layers import LayerError, Stack, surfaces  # noqa: E402
 from preview_block import BACKGROUND, FACES, GAP, busy, cube, look, paste, sheet, slot  # noqa: E402
 
 # Five steps, dark to light, and the surface each is drawn with. The middle step fills most of the area.
@@ -422,13 +423,17 @@ def main(argv=None):
         return 0 if args[:1] in (["-h"], ["--help"]) else 2
     at = args.index("--out")
     out, files = pathlib.Path(args[at + 1]), args[:at] + args[at + 2:]
-    machines = []
+    machines, notes = [], []
     for name in files:
         try:
-            machines.append(build(json.loads(pathlib.Path(name).read_text(encoding="utf-8"))))
+            data = json.loads(pathlib.Path(name).read_text(encoding="utf-8"))
+            machines.append(build(data))
+            notes += [credit(k) for k in surfaces(data) if credit(k) and credit(k) not in notes]
         except (OSError, ValueError, LayerError) as e:
             print(f"ERR  {name}: {e}", file=sys.stderr)
             return 2
+    for note in notes:
+        print(f"NOTE {note}")
     if len(machines) > 1:
         write_png(out, compare([split_states(m) for m in machines]))
         print(f"{out}: left to right {', '.join(files)}; idle, working, slots")

@@ -272,6 +272,6 @@ python -m unittest discover -s tests
 
 物品栏图标研究测试了 [Pixagram 的 Smart Downscaler](https://github.com/pixagram-blockchain/smart-downscaler)，并与普通缩放的效果作了比较。技能不依赖该工具，也未打包该工具。
 
-[方块美术示例图](skills/art/minecraft-style-art/examples/CREDITS.md)采用 [malcolmriley/unused-textures](https://github.com/malcolmriley/unused-textures)（CC BY 4.0）和 [TechReborn](https://github.com/TechReborn/TechReborn)（MIT）的贴图。编写方块指南时还研究了 [Tinkers' Construct](https://github.com/SlimeKnights/TinkersConstruct)、[Mekanism](https://github.com/mekanism/Mekanism) 和 [Minetest Game](https://github.com/luanti-org/minetest_game) 的贴图，仓库不含这些贴图。
+[方块美术示例图](skills/art/minecraft-style-art/examples/CREDITS.md)采用 [malcolmriley/unused-textures](https://github.com/malcolmriley/unused-textures)（CC BY 4.0）和 [TechReborn](https://github.com/TechReborn/TechReborn)（MIT）的贴图。[九个可换色的基础方块](skills/art/minecraft-style-art/bases/CREDITS.md)来自 malcolmriley/unused-textures 和 [Tinkers' Construct](https://github.com/SlimeKnights/TinkersConstruct)（MIT）。编写方块指南时还研究了 [Mekanism](https://github.com/mekanism/Mekanism) 和 [Minetest Game](https://github.com/luanti-org/minetest_game) 的贴图，仓库不含这些贴图。
 
 Apache-2.0（见 [`LICENSE`](LICENSE)）。外部素材的致谢写在 [`NOTICE`](NOTICE) 里。Minecraft 是 Mojang Synergies AB 的商标；本项目与 Mojang 和 Microsoft 没有关联。

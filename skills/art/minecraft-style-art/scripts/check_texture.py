@@ -38,8 +38,8 @@ class PngError(Exception):
 
 
 def read_png(path):
-    """Return (width, height, rows of (r, g, b, a) tuples)."""
-    data = pathlib.Path(path).read_bytes()
+    """Return (width, height, rows of (r, g, b, a) tuples). Takes a path, or the bytes of a PNG."""
+    data = path if isinstance(path, bytes) else pathlib.Path(path).read_bytes()
     if not data.startswith(PNG_SIG):
         raise PngError("not a PNG file")
     pos, idat, palette, trns = 8, [], None, None

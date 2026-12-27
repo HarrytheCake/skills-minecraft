@@ -77,13 +77,21 @@ A flat fill looks like plastic, and random speckle looks like noise. Between the
 
 The wall matters more than the tile. Start with the material's own mark, spread it unevenly, and let some marks run off one edge and return on the opposite one.
 
-For a first version, turn one plain colour into a surface with [`scripts/block_styles.py`](scripts/block_styles.py): stone, deepslate, dirt, sand, gravel, cobblestone, stone bricks, bricks, planks or netherrack, on any colour.
+**Start from a finished block and recolour it.** Stone, dirt and gravel drawn from rules or noise were turned down again and again; a good picture with a new colour was accepted at once. [`scripts/block_styles.py`](scripts/block_styles.py) lays any 16×16 block picture over one colour, and keeps its light, dark and small differences in hue.
 
 ```
-python scripts/block_styles.py "stone bricks" --color "#7a4fa8" --seed 3 --out tile.png
+python scripts/block_styles.py --list
+python scripts/block_styles.py dirt --color "#7a4fa8" --out tile.png
+python scripts/block_styles.py minecraft:netherrack --color "#7a4fa8" --out tile.png
 ```
 
-The same seed always gives the same pixels. Try three or four, look at each in a wall, keep the best and correct it by hand; two good seeds also make the random variants. In a machine file it is a layer: `{"fill": "#7a4fa8", "style": "stone bricks"}`, or `{"fill": "netherrack"}` for the usual colour. The styles are a start, not a finished block: a block of your own still needs its own mark from the table.
+| You make | Start from |
+|---|---|
+| Something to publish | An included block (`--list`), with its credit from [`bases/CREDITS.md`](bases/CREDITS.md), or a picture whose licence allows changes |
+| A tinted vanilla block in a mod | No new picture: a block model on `minecraft:block/stone` with a `tintindex`, and the colour in code. Tinting only darkens, so pick a pale grey block |
+| A private pack, or a trial | `minecraft:<block>`, read from your own game. A recoloured copy is still Mojang's art, so keep it private |
+
+Bricks and planks have a clear grid, so the script draws those itself, with a `--seed`. In a machine file all of these are a layer: `{"fill": "#7a4fa8", "style": "dirt"}`. Where a pattern shouts, lower `--strength`; on near-white the drawn bricks and planks lose their lit edges. Then make it yours by hand, using the table.
 
 | Block | Its mark |
 |---|---|

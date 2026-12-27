@@ -13,8 +13,9 @@ and its effects change only its own pixels. A layer that draws nothing is a mask
 under it. Effects, in the order they are applied:
   recolor   a material, or five colours dark to light. A tone of a material keeps its place, so b stays the second darkest;
             other colours are placed by brightness around the layer's middle one. Or {"K": "O"} to swap single colours
-  style     "netherrack", or {"kind": "netherrack", "seed": 7, "strength": 1}: turns plain colour into a block surface.
-            block_styles.py --list names them all. "fill": "netherrack" is its usual colour and surface at once
+  style     "dirt", or {"kind": "bricks", "seed": 7, "strength": 1}: gives plain colour the surface of a block. The kind
+            is a name from block_styles.py --list, minecraft:<block> from your own game, or a 16x16 .png file.
+            "fill": "dirt" is that block in its usual colours
   gradient  {"from": -30, "to": 20, "toward": "down", "steps": 3}. Numbers darken or lighten in percent; two colours paint
   shade     one number, -100 (black) to 100 (white)
   cut       true, on a mask layer only: show the bare body again
@@ -32,7 +33,7 @@ import sys
 
 sys.dont_write_bytecode = True  # leave no __pycache__ in the skill folder
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from block_styles import STYLES, StyleError, tinted, tones  # noqa: E402
+from block_styles import StyleError, is_style, surface  # noqa: E402
 
 SIZE = 16
 DRAW, EFFECTS = ("grid", "fill"), ("recolor", "style", "gradient", "shade", "cut")
@@ -103,10 +104,6 @@ def light(p):
     return 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]
 
 
-def is_style(text):
-    return isinstance(text, str) and text in STYLES
-
-
 class Stack:
     """The layers of one face. pick(text) gives a colour, ramp(spec) a material's five colours, dark to light, and
     steps {colour: 0 to 4} the place of every colour that already belongs to a material."""
@@ -154,8 +151,7 @@ class Stack:
     def draw(self, i):
         layer, title = self.layers[i], self.titles[i]
         if "fill" in layer:
-            fill = layer["fill"]
-            paint = self.colour(STYLES[fill][0] if is_style(fill) else fill, title)
+            paint = (0, 0, 0, 255) if is_style(layer["fill"]) else self.colour(layer["fill"], title)
             return {at: paint for at in rectangle(layer, title)}
         if "grid" in layer:
             return {(x, y): self.colour(c, f"{title}: row {j}, column {k}") for x, y, c, j, k in cells(layer, title)}
@@ -224,11 +220,12 @@ class Stack:
         return [[out[x, y] for x in range(SIZE)] for y in range(SIZE)]
 
     def effects(self, layer, pixels, title):
+        if is_style(layer.get("fill")):
+            pixels = self.style(layer["fill"], dict.fromkeys(pixels), title + " fill")
         if "recolor" in layer:
             pixels = self.recolor(layer["recolor"], pixels, title + " recolor")
-        look = layer.get("style", layer.get("fill") if is_style(layer.get("fill")) else None)
-        if look is not None:
-            pixels = self.style(look, pixels, title + " style")
+        if "style" in layer:
+            pixels = self.style(layer["style"], pixels, title + " style")
         if "gradient" in layer:
             pixels = self.gradient(layer["gradient"], pixels, title + " gradient")
         if "shade" in layer:
@@ -237,14 +234,15 @@ class Stack:
         return pixels
 
     def style(self, spec, pixels, title):
+        """The surface over each pixel's colour; its usual colours where there is none."""
         spec = {"kind": spec} if isinstance(spec, str) else spec
         only(spec, ("kind", "seed", "strength"), title)
         strength = number(spec.get("strength", 1), 0, 3, title + " strength")
         try:
-            marks = tones(spec.get("kind"), spec.get("seed", 1))
-        except (StyleError, TypeError) as e:
+            pixel = surface(spec.get("kind"), spec.get("seed"), strength)
+        except StyleError as e:
             raise LayerError(f"{title}: {e}")
-        return {(x, y): tinted(p, marks[y * SIZE + x], strength) for (x, y), p in pixels.items()}
+        return {(x, y): pixel(p and p[:3], y * SIZE + x) for (x, y), p in pixels.items()}
 
     def recolor(self, spec, pixels, title):
         if isinstance(spec, dict):
@@ -289,3 +287,13 @@ class Stack:
                 part = 1 - part
             out[at] = mix(*ends, part) if paints[0] else shaded(p, ends[0] + (ends[1] - ends[0]) * part)
         return out
+
+
+def surfaces(data):
+    """The names of all block surfaces that a machine file uses."""
+    found = set()
+    for layers in data.get("layers", {}).values():
+        for layer in layers:
+            look = layer.get("style")
+            found |= {k for k in (layer.get("fill"), look.get("kind") if isinstance(look, dict) else look) if is_style(k)}
+    return sorted(found)
