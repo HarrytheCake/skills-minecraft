@@ -9,6 +9,19 @@ Credits for material used:
   numbers only) and its own drawing sessions. Versions up to 0.21.0 summarised the Blockbench Wiki "Minecraft Style
   Guide" by MasterianoX (https://www.blockbench.net/wiki/guides/minecraft-style-guide), read with the Chinese translation
   on Bilibili by 爱喝咖啡的当麻. No licence was found for that guide, so its text was replaced in 0.22.0. Thanks to both.
+- skills/art/minecraft-style-art/BLOCKS.md and examples/: written from looking at open-licensed block textures. The two
+  example sheets show textures from malcolmriley/unused-textures by Malcolm Riley (CC BY 4.0,
+  https://github.com/malcolmriley/unused-textures) and TechReborn (MIT, (c) 2020 TechReborn,
+  https://github.com/TechReborn/TechReborn), enlarged, tiled and drawn as cubes. Sources, changes and TechReborn's
+  licence text are in examples/CREDITS.md; the sheets keep those licences. Also studied, with nothing included:
+  Mekanism (MIT,
+  https://github.com/mekanism/Mekanism) and Minetest Game (media mostly CC BY-SA 3.0,
+  https://github.com/luanti-org/minetest_game).
+- skills/art/minecraft-style-art/bases/: nine block textures, renamed, to be recoloured by scripts/block_styles.py. Seven
+  are from malcolmriley/unused-textures by Malcolm Riley (CC BY 4.0, https://github.com/malcolmriley/unused-textures),
+  two from Tinkers' Construct (MIT, (c) 2022 SlimeKnights, https://github.com/SlimeKnights/TinkersConstruct). File list
+  and licence text are in bases/CREDITS.md; the pictures keep those licences. No Mojang texture is included: the script
+  reads minecraft:<block> from the user's own game.
 - docs/PLAN.md: Pixagram's Smart Downscaler (MIT, https://github.com/pixagram-blockchain/smart-downscaler)
   provided a comparison method for the inventory item evaluation. No code or binary is included.
 - skills/beta/game-balancing: formulas and rules cite their sources in the skill (references/research-findings.md, with DOIs).

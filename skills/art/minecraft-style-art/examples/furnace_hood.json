@@ -1,0 +1,34 @@
+{
+  "body": {"layout": "split", "rivets": true, "upper": "pale steel", "lower": "iron"},
+  "palette": {"K": "#101114", "L": "#191b20", "M": "#24272d", "N": "#34373e", "P": "#4b1510", "R": "#8a2612", "O": "#d9591a", "Y": "#ffa733", "W": "#ffe08a", "S": "#24452f", "T": "#6fe08e", "H": "#e8772a"},
+  "patches": {
+    "front": {"at": [2, 2], "grid": [
+      "eeeeeeeeeeee..",
+      "dddddddddddd..",
+      "cccccccccccc..",
+      "aaaaaaaaaaaa..",
+      ".aKKKKKKKKd...",
+      ".aLLLLLLLLd...",
+      ".aLMMMMMMLd...",
+      ".aMNNNNNNMd...",
+      "..eeeeeeee....",
+      "..............",
+      "..............",
+      ".S..KKKKKKK..."
+    ]},
+    "front_on": {"at": [2, 2], "grid": [
+      "eeeeeeeeeeee..",
+      "dddddddddddd..",
+      "cccccccccccc..",
+      "aaaaaaaaaaaa..",
+      ".aPPRRRRPPd...",
+      ".aRROOOORRd...",
+      ".aOOYYYYOOd...",
+      ".aOYYWWYYOd...",
+      "..eeeeeeee....",
+      "..............",
+      "..............",
+      ".T..HHHHHHH..."
+    ]}
+  }
+}

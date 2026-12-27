@@ -123,6 +123,36 @@ Goal: one place for the Minecraft modding know-how that the author's projects sh
 - [Pixelization algorithms and reuse](PIXELIZATION.md): compare plain resizing with fixed-palette downscaling for illustrations. Test grid recovery separately on enlarged pixel art. The research snapshot covers sources and licences only; the later paired ballot is separate.
 - **If resumed:** only reveal and plot an author ranking if one is supplied. Test reference-assisted drawing separately from the original A/B/C comparison. Keep the proposed noise and GUI checks and guide-derived techniques (Derek Yu, Slynyrd, saint11, Lospec; credit any sources used in `NOTICE`) separate so their effects can be distinguished.
 
+## Blocks from scratch (2026-12-26)
+
+Not released yet. The author found generated machine blocks poor (a gear press got 1–2 out of 10) and asked for the block guidance to be rebuilt, using only art and guides that everyone may use.
+
+- ✅ [Block guide](../skills/art/minecraft-style-art/BLOCKS.md) written from open-licensed art, with example sheets, `preview_block.py`, `machine_block.py` and three editable furnaces. The old advice framed every machine face; good open machines have two body materials, one leading face and quiet sides.
+- ✅ Checks tried on 42 finished blocks: they caught the rejected press and pointed at 5 of the other 41. A check for near-black edges was dropped because it pointed at good machines.
+- Author's verdicts, one person and not blind:
+
+  | Block | Drawn by | Verdict |
+  |---|---|---|
+  | Basalt with lichen, mosaic floor | fresh agent | good |
+  | Coffee roaster as a cube | fresh agent | failed: only its beans named it |
+  | Coffee roaster as a model, from photos | session agent | "absolutely great" |
+  | Electric furnace, first round | both | sides good; visible coil, open top and dotted light rejected |
+  | Electric furnace, mouth, hood and larger door | session agent | good |
+  | Crusher, spiked rollers in front | fresh agent with `machine_block.py` | 6 out of 10: "finally not … random" |
+  | Crusher, rollers on top and a chute in front (2026-12-27) | session agent, after the author's notes | steel frame and hood "nicer"; a funnel over the chute "looks weird" |
+  | Battery box (2026-12-27) | fresh agent with the guide, layers and photos | 8 out of 10: "looks absolutely great" |
+  | Battery box, same task and guide (2026-12-27) | fresh Sonnet 5.6 agent | 5/10 |
+  | Battery box, same task and guide (2026-12-27) | fresh DeepSeek Flash (V4.1) agent in Claude Code | 6.5/10, "the small sealed copper colored ring looks good" |
+
+- The battery box was drawn once by each model from the same guide: Opus 5.6 in 3 rounds and 1.36M tokens with cache reads, Sonnet 5.6 in 5 rounds and 2.13M. At list prices on 2026-12-27 that is about $1.21 and $0.71, so Sonnet's box was 41% cheaper and rated three points lower. DeepSeek Flash took 6 rounds and 13.65M tokens, about $0.13 off-peak, at max effort. One run each, so a hint only. Every other drawing came from Opus 5.6. Haiku waits for the author's word.
+- ✅ Crusher redrawn and shipped as an example of a mechanism. The author's point: a part belongs on the face where the machine's shape would show it.
+- ✅ Layers and masks for `machine_block.py` (`face_layers.py`), the author's idea: masks for one layer, or as a layer over everything under it, with recolour, gradient, shade, cut and opacity. `block_styles.py` recolours finished block pictures, the author's idea after three rounds of generated stone, dirt, gravel, deepslate and netherrack were turned down; only the drawn bricks, stone bricks and planks were liked and stay. Patches still work. ✅ Tried by a fresh agent (Opus 5.6) on 2026-12-27: a battery box in 3 rounds, about 117,000 tokens and 6.5 minutes. It used layers and a mask layer, but no recolouring. Its reported faults in the guide and the checker are fixed.
+- ⬜ From a look at other layered texture tools: shading in steps along a material's own colours, masks for a shape's lit and dark edges, seeded patches for rust and moss, and a reviewer who sees only the picture. Moonlight's licence forbids reimplementing it, so work without its source.
+- ⬜ `machine_block.py` comparison picture: larger cubes, flat fronts, busy values, no empty row without a working state.
+- ⬜ A preview for block models. The roaster needed one, and the shipped preview shows cubes only.
+- ⬜ Style files redone from looking at open art, one mod at a time, starting with Mekanism, once the block guide holds up. `tech.md` still says not to colour a casing, which the guide allows.
+- ⬜ Before release: version bump in the manifests, `readme_status.py --write`, and one block looked at in game.
+
 ## Original inventory items (separate from A/B/C)
 
 Prioritize [drawing on the native grid](../skills/art/minecraft-style-art/ITEM-DIRECTION.md) after studying permitted item peers. Keep concepts for exploring shapes and automatic reductions for comparison. These are working choices, not proven advantages: one returning reviewer, small batches, different designs and effort, no in-game or fresh-install test. Below, accepted includes favorites. The sprites were 16×16, shown in equal 64 px slots before zoom.

@@ -6,7 +6,10 @@ Standard library only. Every sprite here is made up.
 """
 import io
 import json
+import os
 import pathlib
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -236,6 +239,36 @@ class MirrorAndSlot(unittest.TestCase):
             _, _, rows = check_texture.read_png(pathlib.Path(d) / "out-preview" / "silhouettes.png")
             self.assertEqual({p for row in rows for p in row},
                              {draw_grid.SHAPE, draw_grid.SLOT_BG, draw_grid.PANEL_BG})
+
+
+class CommandLine(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = pathlib.Path(tmp.name)
+
+    def run_script(self, script, *args):
+        env = {k: v for k, v in os.environ.items() if k not in ("PYTHONDONTWRITEBYTECODE", "PYTHONPYCACHEPREFIX")}
+        return subprocess.run([sys.executable, str(script), *map(str, args)], capture_output=True, text=True, env=env)
+
+    def test_checker_reports_a_missing_file_and_still_checks_the_rest(self):
+        check_texture.write_png(self.dir / "good.png", [[MID] * 16 for _ in range(16)])
+        r = self.run_script(SCRIPTS / "check_texture.py", self.dir / "gone.png", self.dir / "good.png")
+        self.assertEqual((r.returncode, r.stderr), (1, ""))
+        self.assertRegex(r.stdout, r"ERR  .*gone\.png\n +ERR +can't read: no such file or folder")
+        self.assertIn("good.png", r.stdout)
+        self.assertIn("2 texture(s), 1 with errors", r.stdout)
+
+    def test_drawing_leaves_no_cache_in_the_skill_folder(self):
+        scripts = self.dir / "scripts"
+        scripts.mkdir()
+        for name in ("draw_grid.py", "check_texture.py"):
+            shutil.copy(SCRIPTS / name, scripts)
+        source = self.dir / "sprites.json"
+        source.write_text(json.dumps(sprite(["M" * 16] * 16)), encoding="utf-8")
+        r = self.run_script(scripts / "draw_grid.py", source, "--out", self.dir / "out")
+        self.assertEqual((r.returncode, r.stderr), (0, ""))
+        self.assertEqual(sorted(f.name for f in scripts.iterdir()), ["check_texture.py", "draw_grid.py"])
 
 
 if __name__ == "__main__":

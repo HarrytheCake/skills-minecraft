@@ -12,6 +12,7 @@ How to draw textures and models that sit comfortably beside vanilla's or a mod's
 ## Pick the guidance
 
 - **Inventory items:** follow [Item direction](ITEM-DIRECTION.md) for the brief, permitted peers, redraws and blind review.
+- **Blocks** (machines, natural ground, building blocks): follow [Blocks](BLOCKS.md).
 - **Tools, weapons, bows and anything held at a slant or drawn in stages:** also read [Held items](HELD-ITEMS.md).
 - **Art that must sit next to a mod:** read that look's file. It says which vanilla habits it replaces. For gaps marked "Not measured yet", look at permitted local references or ask for an in-game screenshot.
 
@@ -21,7 +22,7 @@ How to draw textures and models that sit comfortably beside vanilla's or a mod's
 | Mekanism | [`styles/mekanism.md`](styles/mekanism.md) | Mekanism machines, factories, tiers, transmitters, modules |
 | AE2 | [`styles/ae2.md`](styles/ae2.md) | Applied Energistics 2 blocks, storage cells, cards, crafting CPU, pylons |
 | Create | [`styles/create.md`](styles/create.md) | Create machinery, building palettes, copper, belts, connected blocks |
-| Generic tech | [`styles/tech.md`](styles/tech.md) | Machines and components that fit Thermal, Immersive Engineering, Industrial Foregoing, Powah, PneumaticCraft, Ender IO |
+| Generic tech | [`styles/tech.md`](styles/tech.md) | Machines and components that fit Thermal, Immersive Engineering, Industrial Foregoing, Powah, PneumaticCraft, Ender IO. Not for a mod with its own look |
 | Generic magic | [`styles/magic.md`](styles/magic.md) | Altars, rituals, spell items that fit Botania, Ars Nouveau, Blood Magic, Nature's Aura, Eidolon, Forbidden Arcanus, Iron's Spells |
 
 No file for the look you need (Thaumcraft, a realistic or modern pack, another mod)? Compare permitted examples directly, or measure them with `mc-inspect` if available, and say which vanilla habits you set aside. The automatic check compares with vanilla, so its WARN lines about colours, noise or light are expected where a style file says so.
@@ -59,10 +60,7 @@ Write the sprite as a palette and one text row per pixel row; [DRAW-GRID.md](DRA
 
 ### Block textures
 
-- **Three tones first.** Tile a rough version 3×3 (the checker's `<name>.3x3.png`) before adding detail, and again after each round.
-- **Hunt the landmark.** The pixel group your eye returns to in every copy is what gives the repeat away. Quieten it, or move part of it across the edge.
-- **Check the four edges:** a line that stops at the border draws a grid over the whole wall.
-- **Leave the sides to the game.** It already dims block faces by direction: the top at full brightness, two sides at 0.8, two at 0.6, the underside at 0.5. Paint material and depth inside a face, not a second darkening of the whole side.
+Follow [Blocks](BLOCKS.md): it has example sheets, the order to draw in, and [`scripts/preview_block.py`](scripts/preview_block.py), which shows the whole block, front and back, as a cube and as a wall.
 
 ### Block and item models
 
@@ -120,7 +118,7 @@ Done = all of these hold on the final draft, each checked by looking at it:
 - [ ] The features from section 1 still show at real size, beside neighbours it will be seen with.
 - [ ] Every ramp step is visible, and every pixel belongs to a form or is a deliberate detail.
 - [ ] Items: the silhouette reads on its own and the rim stands clear of the slot.
-- [ ] Blocks: a 3×3 wall shows no grid and no landmark.
+- [ ] Blocks: the list at the end of [Blocks](BLOCKS.md#done) holds.
 - [ ] Models: no box that leaves the outline unchanged, and one texel size throughout.
 - [ ] Entities: checked from four sides with the limbs moved.
 - [ ] Nothing was traced, recoloured or pasted from someone else's art.

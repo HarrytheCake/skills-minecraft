@@ -1,46 +1,42 @@
-# Writing skills in this repo
+# Contributing to skills-minecraft
 
-For anyone (person or agent) adding or changing a skill.
+Start with the observed failure: what was requested, what happened and what should have happened. Apply [SCOPE.md](SCOPE.md) before adding a rule or skill. Keep project-specific procedures in the consuming project. Use [GLOSSARY-MAP.md](GLOSSARY-MAP.md) for terminology; update the relevant glossary when a term changes. Record decisions and progress in [the plan](docs/PLAN.md).
 
 ## Layout
 
-- Choose the plugin root by the deliverable: `.` (`mc-modding`, Lite) for the playable mod/pack and its release; `creator/` (`mc-creator`, added in Full) for external guides, video and promotion. Full is the union. Keep publisher credentials, optional editor tools and creator MCP integrations out of Lite.
-- Within that root, one skill = one folder `skills/<bucket>/<name>/` with a `SKILL.md`; long reference goes in a sibling file the `SKILL.md` points at (e.g. `mc-porting/BOUNDARIES.md`), scripts in `scripts/` inside the skill folder.
-- Buckets: `dev` (code, builds, tests, instances), `art` (models, textures, sounds), `beta` (general game-development skills not written for Minecraft, or skills still settling; frontmatter `metadata:` → `status: beta` and a **Beta** note under the title). A skill leaves `beta` by moving to its topic bucket and dropping both marks. A new bucket needs a reason in `SCOPE.md`.
-- List each skill in its own plugin's `.claude-plugin/plugin.json` and matching `.antigravity-plugin/plugin.json` using plugin-relative paths. Link it from the repository's `README.md` and every translation (`README.zh-CN.md`). Bump both copies of the affected plugin version and its entry in the root `.claude-plugin/marketplace.json`; add a `CHANGELOG.md` line for every change that ships.
-- After changing a plugin version or skill list, preview `python scripts/readme_status.py`, then use `--write` to refresh the marked sections in both READMEs. `python scripts/readme_status.py --check` and `python scripts/check_skills.py` must pass before a commit; CI checks both.
+- **Lite** (`mc-modding`, repository root): playable mods, packs and their releases. **Full** adds `mc-creator` under `creator/` for guides, video and promotion. Keep publisher credentials, optional editor tools and creator integrations out of Lite.
+- Each plugin uses `skills/<bucket>/<name>/SKILL.md`. Use `dev` for development, `art` for visual assets and sound, `beta` for general game-development skills or those still settling. Justify new buckets in `SCOPE.md`.
+- Beta skills need `metadata.status: beta` in frontmatter and a **Beta** note below the title. On graduation, move to the topic bucket and remove both marks.
 
-## How a skill is written
+## Writing a skill
 
-Follow the `writing-for-agents` skill (mattpocock-skills). In short:
+Apply `writing-for-agents` from mattpocock/skills:
 
-- **Description = the trigger.** Front-load the leading word; one trigger per distinct case; it's loaded every turn, so every word earns its place.
-- **Steps end on a completion criterion** the agent can check ("exit 0 and the PASS line", not "until it works").
-- **Point at the environment instead of copying it.** Version numbers, Loom/NeoForge/Fabric API versions and pack formats go stale: name the file or page that has them (`gradle.properties`, `version.properties`, the loader's meta API), and keep only what no file says (the gotcha, the reason).
-- **State the target behaviour.** A prohibition only as a hard guardrail, paired with what to do instead.
-- **Facts are checked.** A version boundary or API claim that hasn't been confirmed in a real build is marked *(unchecked)*.
-- **Use the project's words.** Terms are defined in `GLOSSARY-MAP.md` → `docs/glossary/` (library, evaluation, release and evidence, inspection and style). A new term, or a changed meaning, is written there in the same change.
+- Write the description for discovery. Lead with the task and cover each distinct trigger once. Put procedures in the body and long references beside it, with a link saying when to read them.
+- State the desired action and how to verify completion. Reserve prohibitions for hard constraints and give a safe alternative.
+- Point to the authoritative file or API for changing facts. Keep the non-obvious reason or exception. Mark version boundaries and API claims *(unchecked)* until verified in a real build.
 
 ## Works in every agent
 
-The repo serves Claude Code, Codex, Copilot, Gemini CLI, Antigravity, DeepSeek Harness and every agent `npx skills` installs for. They share the Agent Skills format and little else, so:
+- Use a unique lowercase hyphenated `name` matching the folder (≤64 characters) and a single-line `description` (≤1024 characters). Add other keys only as needed. Some readers ignore `disable-model-invocation`; the skill must work when selected automatically.
+- Installers can flatten both plugins to one directory. Each skill must work alone: keep local links, references and `scripts/` inside its folder. Show commands relative to that folder.
+- Use agent-neutral instructions. Give a portable alternative to client-specific tools and slash commands. Support Windows, macOS and Linux with Python 3.9+ standard library or paired POSIX shell and PowerShell scripts.
 
-- **Frontmatter:** `name` (= folder name, lowercase-hyphen, ≤ 64 characters) and `description` (one line, ≤ 1024 characters). Add other keys only when needed; `disable-model-invocation` is read by Claude Code and dsh and ignored elsewhere, so a skill must still make sense when the agent loads it on its own.
-- **Names are unique across buckets.** Installers copy skills flat into one folder (dsh reads only `<root>/<name>/SKILL.md`).
-- **A skill folder stands alone.** Links and scripts point only inside their own folder; installers copy one folder at a time.
-- **Agent-neutral wording.** Say "the agent", "the project's agent file (`AGENTS.md`, `CLAUDE.md`, …)", "ask the user"; never one agent's tool names (`AskUserQuestion`, `Bash`, `Task`) or slash-command syntax as the only way.
-- **Scripts** run on Windows, macOS and Linux with nothing beyond Python 3 standard library or a POSIX shell + PowerShell pair, and are called with their path relative to the skill folder.
+## Sources and privacy
 
-## What stays out
+Check the licence and any AI-use restrictions before using outside material. Verify rights separately for text, code and assets. Without permission to reuse material, write independently from verified facts. Credit is not permission.
 
-- Anything about one project: its remotes, release steps, instance names, players, tokens, private paths. That lives in the project's own agent file or project skills.
-- Personal data of any kind: names, UUIDs, e-mail addresses, Windows user names, server logs with players in them. Examples use made-up names (`Mock_Pl4yer`).
-- Text copied from other people's docs or repos, unless their licence allows it. Ideas are fine; wording is rewritten.
+Credit every outside source in `NOTICE` (author, title, link) and name it near the start of the skill. For upstream repositories, link them and describe their contribution in every README translation, including the English original.
 
-**Every outside source gets a credit** in `NOTICE` (author, title, link), and the skill names its source in its first lines, like `minecraft-style-art` does. When using another repository's work, also link the upstream repository in the GitHub README and every translation, and say what it contributed.
+Use fictional examples. Keep private projects, personal identifiers, machine paths, tokens, raw transcripts, player logs and build output out of the repository.
+
+## Shipping a skill change
+
+1. Keep plugin-relative skill lists and versions identical in the affected plugin's `.claude-plugin/plugin.json` and `.antigravity-plugin/plugin.json`. Bump its version in both and in the root `.claude-plugin/marketplace.json`. Record each shipped change in `CHANGELOG.md`.
+2. Link skills in `README.md` and `README.zh-CN.md`. After version or list changes, preview `python scripts/readme_status.py`, then run it with `--write` and review both files.
 
 ## Checking a change
 
-1. `python scripts/check_skills.py` and `python -m unittest discover -s tests` pass.
-2. Install the local copy in one agent (Claude Code: `claude plugin marketplace add <this folder>` + `claude plugin install mc-modding@skills-minecraft`, plus `claude plugin install mc-creator@skills-minecraft` for Full; folder installs: `python scripts/export_profile.py lite --out <empty folder>` or replace `lite` with `full`). Start a new session in a real Minecraft project and give it a task that should trigger the skill. For profile changes, verify Lite, Full and the return to Lite in fresh sessions.
-3. Done = the skill fired on its own and the session followed its steps. Note the agent used and anything it skipped or got wrong in the commit message.
+1. Before committing, run `python scripts/check_skills.py`, `python scripts/readme_status.py --check` and `python -m unittest discover -s tests`. Report failures and skips.
+2. For skill changes, install the local copy in one agent. For a folder install, run `python scripts/export_profile.py lite --out <empty-folder>` (or `full`). In a fresh session in a real Minecraft project, describe the task without naming the skill. For profile changes, verify Lite → Full → Lite in separate fresh sessions.
+3. Confirm the skill fired on its own and the agent followed its steps. A manual selection tests the instructions, not discovery. Record the agent, missed steps and unverified checks in the commit message; leave incomplete checks open.

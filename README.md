@@ -139,6 +139,7 @@ Neither Lite nor Full bundles these skills. Run `npx skills@latest add mattpococ
 | Fabric starter and release | Offline Gradle clean build with cached dependencies, jar checks, wrapper pin fixtures and saved GitHub and Modrinth listings | Wrapper generation, cold setup, gameplay and live publication |
 | Dev client and porting tools | Synthetic foreground processes, Java test harness, mock Windows calls and invented mappings | Minecraft tick hooks, live [window capture](skills/dev/mc-dev-client-test/WINSHOT.md) and mixin application after a port |
 | Add-on release | NeoForge add-on metadata checked against a real Create 6.0.10 jar; Forge and NeoForge fixtures | Live publication |
+| Block textures | Builder and checker tests; the author's scores from rendered pictures | How the blocks look in a running game |
 | Recording | Live Minecraft [OBS Window Capture](creator/skills/beta/mc-recording/OBS.md) with game audio on Windows | OBS Game Capture, live ImmersiveCinematics preview and in-game native camera export |
 | Video | Synthetic capture, editing, caption timing and black, frozen or silent footage detection | Editor preview and manual content review |
 | Covers | English and Chinese titles on synthetic frames, full JPEG and small proof | Image generation services and models |
@@ -203,7 +204,15 @@ Each folder is a standalone **Agent Skill**. Describe the task in plain language
 
 | Skill | Use it when |
 |---|---|
-| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | Creating models and pixel textures in vanilla or mod-specific styles. Design original inventory items from permitted peers, draw [slanted tools, narrow blades and bow stages](skills/art/minecraft-style-art/HELD-ITEMS.md), build sprites pixel by pixel from palette rows, and check silhouette, palette, lighting, stray pixels and tiling with generated previews. |
+| [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | Creating models and pixel textures in vanilla or mod-specific styles. Design original inventory items from permitted peers, draw [slanted tools, narrow blades and bow stages](skills/art/minecraft-style-art/HELD-ITEMS.md), draw [machines, natural ground and building blocks](skills/art/minecraft-style-art/BLOCKS.md) and preview the whole block, build [a machine from two materials and one opening](skills/art/minecraft-style-art/BLOCKS.md#machines-and-devices), build sprites pixel by pixel from palette rows, and check silhouette, palette, lighting, stray pixels and tiling with generated previews. |
+
+![Battery box, crusher and electric furnace drawn as Minecraft blocks, each idle and working](docs/images/example-machines.png)
+
+Three of the [example machines](skills/art/minecraft-style-art/examples), idle and working. Agents drew them with this skill's scripts; each is one small JSON file you can edit.
+
+- **Build a machine from one file.** Pick two body materials and draw the opening. [`machine_block.py`](skills/art/minecraft-style-art/scripts/machine_block.py) makes six matching faces and the working state, with [layers and masks](skills/art/minecraft-style-art/BLOCKS.md#layers-and-masks) for finer control.
+- **Recolour a finished block.** [`block_styles.py`](skills/art/minecraft-style-art/scripts/block_styles.py) turns stone, dirt, marble and other included open-licensed blocks, or a block from your own game, into a new colour.
+- **It isn't tied to one model.** Three models drew the same battery box from the same guide. The author scored Claude Opus 5.6 8 out of 10, DeepSeek Flash 6.5 and Claude Sonnet 5.6 5. That is one run each, scored by one person who knew which model drew which, so take it as a hint. See the [test notes](docs/PLAN.md#blocks-from-scratch-2026-12-26).
 
 ### beta
 
@@ -271,5 +280,7 @@ Status badges use [GitHub Actions](https://docs.github.com/en/actions/how-tos/mo
 The plugin layout follows [mattpocock/skills](https://github.com/mattpocock/skills). [sikadi233-hub/minecraft-dev](https://github.com/sikadi233-hub/minecraft-dev) and [mc-dev](https://github.com/sikadi233-hub/mc-dev) inspired the intake questions and version groupings. [biliup/biliup](https://github.com/biliup/biliup) informed the distinction between submission and publication; it is not a bundled provider.
 
 The inventory item study tested [Pixagram’s Smart Downscaler](https://github.com/pixagram-blockchain/smart-downscaler) against ordinary resizing. The skills don't require or bundle it.
+
+The [block art examples](skills/art/minecraft-style-art/examples/CREDITS.md) show textures from [malcolmriley/unused-textures](https://github.com/malcolmriley/unused-textures) (CC BY 4.0) and [TechReborn](https://github.com/TechReborn/TechReborn) (MIT). The [nine blocks to recolour](skills/art/minecraft-style-art/bases/CREDITS.md) come from malcolmriley/unused-textures and [Tinkers' Construct](https://github.com/SlimeKnights/TinkersConstruct) (MIT). The block guide was also written from studying [Mekanism](https://github.com/mekanism/Mekanism) and [Minetest Game](https://github.com/luanti-org/minetest_game), whose art isn't included.
 
 Apache-2.0 ([`LICENSE`](LICENSE)). Credits for outside material are in [`NOTICE`](NOTICE). Minecraft is a trademark of Mojang Synergies AB; this project is not affiliated with Mojang or Microsoft.

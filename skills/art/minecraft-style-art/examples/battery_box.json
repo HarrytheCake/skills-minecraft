@@ -1,0 +1,83 @@
+{
+  "body": {"layout": "cap", "upper": "iron", "lower": "pale steel"},
+  "palette": {"K": "#101215", "L": "#22272c",
+              "1": "#33403f", "2": "#4d5f5f", "3": "#6d8381", "4": "#9db3ae",
+              "p": "#2f7d3a", "q": "#56b944", "r": "#96e354", "s": "#e2ff9c",
+              "h": "#6b3a22", "i": "#9c5a34", "j": "#c98250", "k": "#edb583",
+              "l": "#4a5058", "m": "#767e87", "n": "#a5adb2", "o": "#d5dadb"},
+  "layers": {
+    "front": [
+      {"name": "window rim", "at": [1, 4], "grid": [
+        "AAAAAAAAAAAAAA",
+        "A............D",
+        "A............D",
+        "A............D",
+        "A............D",
+        "A............D",
+        "A............D",
+        "A............D",
+        "A............D",
+        "A............D",
+        "DEEEEEEEEEEEED"]},
+      {"name": "cells drained", "when": "idle", "at": [2, 5], "grid": [
+        "KKKKKKKKKKKK",
+        "KjkjiKKnonmK",
+        "KijihKKmnmlK",
+        "K3421KK3421K",
+        "K3421KK3421K",
+        "K3421KK3421K",
+        "K3321KK3321K",
+        "K2321KK2321K",
+        "LL11LLLL11LL"]},
+      {"name": "cells charged", "when": "on", "at": [2, 5], "grid": [
+        "KKKKKKKKKKKK",
+        "KjkjiKKnonmK",
+        "KijihKKmnmlK",
+        "KrsrqKKrsrqK",
+        "KrsrqKKrsrqK",
+        "KrsrqKKrsrqK",
+        "KrrrqKKrrrqK",
+        "KqrqpKKqrqpK",
+        "LqqqpLLqqqpL"]},
+      {"name": "glow on sill", "when": "on", "fill": "r", "opacity": 0.4, "mask": {"at": [3, 14], "grid": ["####..####"]}},
+      {"name": "straps from the lid", "at": [4, 0], "grid": [
+        "kj....on",
+        "ji....nm",
+        "ji....nm",
+        "ih....ml",
+        "ih....ml",
+        "hh....ll"]}
+    ],
+    "sides": [
+      {"name": "clasp", "at": [6, 2], "grid": [
+        "bddb",
+        "cddb",
+        "beeb",
+        "bccb",
+        "abba"]}
+    ],
+    "top": [
+      {"name": "post shadows", "shade": -35, "mask": {"at": [3, 5], "grid": [
+        "....5.....5",
+        "....#.....#",
+        "....#.....#",
+        "....#.....#",
+        ".####.#####"]}},
+      {"name": "straps", "at": [4, 0], "grid": [
+        "on....kj",
+        "nm....ji",
+        "nm....ji",
+        "nm....ji",
+        "nm....ji"]},
+      {"name": "posts", "at": [3, 5], "grid": [
+        "nnnm..jjji",
+        "noom..jkki",
+        "noom..jkki",
+        "mmml..iiih"]},
+      {"name": "painted signs", "at": [3, 11], "grid": [
+        "........n.",
+        "nnn....nnn",
+        "........n."]}
+    ]
+  }
+}

@@ -38,8 +38,8 @@ class PngError(Exception):
 
 
 def read_png(path):
-    """Return (width, height, rows of (r, g, b, a) tuples)."""
-    data = pathlib.Path(path).read_bytes()
+    """Return (width, height, rows of (r, g, b, a) tuples). Takes a path, or the bytes of a PNG."""
+    data = path if isinstance(path, bytes) else pathlib.Path(path).read_bytes()
     if not data.startswith(PNG_SIG):
         raise PngError("not a PNG file")
     pos, idat, palette, trns = 8, [], None, None
@@ -220,7 +220,9 @@ def check(path, kind, max_colours, preview, scale):
     res = []  # (level, message)
     try:
         w, h, rows = read_png(path)
-    except (PngError, zlib.error, struct.error, IndexError, ValueError) as e:
+    except FileNotFoundError:
+        return [("ERR", "can't read: no such file or folder")], None
+    except (OSError, PngError, zlib.error, struct.error, IndexError, ValueError) as e:
         return [("ERR", f"can't read: {e}")], None
     meta_path = path.with_name(path.name + ".mcmeta")
     meta = None
@@ -346,7 +348,8 @@ def main():
             return
         else:
             p = pathlib.Path(a)
-            paths += sorted(p.rglob("*.png")) if p.is_dir() else [p]
+            # machine_block.py puts its preview, sheet.png, beside the faces it writes
+            paths += sorted(f for f in p.rglob("*.png") if f.name != "sheet.png" or not (f.parent / "north.png").exists()) if p.is_dir() else [p]
     if not paths:
         print(__doc__)
         sys.exit(2)

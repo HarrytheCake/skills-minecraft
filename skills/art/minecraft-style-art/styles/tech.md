@@ -23,14 +23,14 @@ Overrides for the vanilla rules in [`../SKILL.md`](../SKILL.md) for new tech con
 
 ## Outline and shading
 
-- Frame every machine face: Thermal machines and Industrial Foregoing blocks are framed nearly always (88–100%), the others by a lighter 1–2 pixel bevel.
+- Edge every machine face with one border: Thermal machines and Industrial Foregoing blocks are framed nearly always (88–100%), the others by a lighter 1–2 pixel bevel.
 - Inside the frame, outline the bay in near-black (Thermal machines: every one) or bevel it (Powah, Ender IO, Industrial Foregoing).
 - Light: block faces near flat (0–3), except Industrial Foregoing blocks and Thermal dynamos (≈ +7 to +10, from the top-left).
 - Items keep a dark outline, a little softer than vanilla in four of the six mods (58–67% of items; Thermal and PneumaticCraft match vanilla's ~82%), with weaker top-left light.
 
 ## Shape language
 
-- A cube machine face = an outer frame + one recessed feature in the middle: a window, vent, hopper opening or core.
+- Lay a machine out as [Blocks](../BLOCKS.md#machines-and-devices) says: one leading face, quiet other sides. In these mods the leading feature is a window, vent, hopper opening or core.
 - Corners carry 1-pixel rivets or 2×2 brackets (Thermal sometimes a 1-pixel corner light).
 - Vents are stacked 1-pixel louvres or vertical grates; ports and cores are pixel-stepped circles or octagons.
 - Cube machines are mostly opaque (8–33% with clear pixels); cut-outs belong to pipes, ducts, connectors, cells and face overlays.
@@ -66,7 +66,7 @@ Overrides for the vanilla rules in [`../SKILL.md`](../SKILL.md) for new tech con
 ## Don'ts
 
 - Don't colour the whole casing; keep saturation for cores, ports and LEDs.
-- Don't leave machine faces unframed.
+- Don't add a frame inside a frame: one border per face, in the body's own colour.
 - Don't move frame pixels between idle and active textures.
 - Don't swap the port colours (blue/cyan in, orange/red out).
 - For Immersive-style multiblocks, don't build glass-walled boxes around a controller block.
