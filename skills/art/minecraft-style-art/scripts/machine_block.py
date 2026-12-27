@@ -428,6 +428,9 @@ def main(argv=None):
         try:
             data = json.loads(pathlib.Path(name).read_text(encoding="utf-8"))
             machines.append(build(data))
+            taken = [c for c in data.get("palette", {}) if c in UPPER + LOWER + "gfGF" + (BAND if data["body"].get("band") else "")]
+            if taken:
+                notes.append(f"{name}: your palette replaces the body's own {', '.join(taken)} in grids; use other letters if you didn't mean to")
             notes += [credit(k) for k in surfaces(data) if credit(k) and credit(k) not in notes]
         except (OSError, ValueError, LayerError) as e:
             print(f"ERR  {name}: {e}", file=sys.stderr)

@@ -456,6 +456,11 @@ class Command(unittest.TestCase):
         self.file.write_text(json.dumps({"body": BODY}), encoding="utf-8")
         self.assertIn("north_on.png is from an earlier run", self.run_main(self.file, "--out", self.dir / "out")[1])
 
+    def test_a_palette_letter_that_hides_a_body_colour_is_named(self):
+        self.assertNotIn("replaces the body's own", self.run_main(self.file, "--out", self.dir / "out")[1])
+        self.file.write_text(json.dumps(with_(palette={**MACHINE["palette"], "d": "#884422"})), encoding="utf-8")
+        self.assertIn("replaces the body's own d in grids", self.run_main(self.file, "--out", self.dir / "out")[1])
+
     def test_mistakes_and_list(self):
         self.file.write_text("{", encoding="utf-8")
         code, text = self.run_main(self.file, "--out", self.dir / "out")
