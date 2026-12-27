@@ -4,13 +4,17 @@ How to draw a cube block that looks good in a world: machines, natural ground, a
 
 **Look first.** Open [`examples/machines.png`](examples/machines.png) for a machine or [`examples/materials.png`](examples/materials.png) for anything else, and say in one sentence each what the two blocks nearest to yours do. They show the level to reach. Draw your own pixels from an empty grid.
 
-**Cube or model?** Draw a cube when the thing is a solid box or a pile of material. Legs, a basin, an arm or an open frame need a real [model](SKILL.md#block-and-item-models): shading can paint a shallow recess, but not a hole you look into from the side.
+**Look at the real thing.** Anything named after a real object (a coffee roaster, a printing press, a loom) starts from pictures of it. Search the web for its parts, and view 5–10 photos whose licence allows reuse; Wikimedia Commons states each one's. Without web access, ask for a picture, or list the parts from memory and say so. Photos give shapes, proportions and materials; never trace or shrink them. Then write down the **two or three parts that every photo shares and a furnace, crate or barrel doesn't have**. A coffee roaster has a funnel on top, a lying drum with a round faceplate, and a wide round tray with a stirring arm in front.
+
+**Cube or model?** If those parts stick out, are round, or are open inside, build a [model](SKILL.md#block-and-item-models) with them as its biggest shapes. Check it first as plain coloured boxes: it should be recognisable before it has a texture. Draw a cube when the thing really is a box (a terminal, an oven, a crate) or a mass of material. Shading can paint a shallow recess, not a basin you look into from the side.
+
+**The cover test.** Hide what the block holds or makes: the beans, the ore, the fire. If the rest could be any furnace, the design isn't there yet. Go back to the parts, not to the contents.
 
 ## Machines and devices
 
-A good machine is a **plain, well-made box with one interesting face**. Work in this order; the plain box comes first because it covers most of what players see.
+For a machine drawn as a cube: a good one is a **plain, well-made box with one interesting face**. Work in this order; the plain box comes first because it covers most of what players see.
 
-1. **Choose two body materials and one opening.** Write: "a [material] body on a [material] base, and through the [opening] you see [one thing]". The one thing is what the machine works with (fire, a screen, rollers, a blade), at the size of the opening. Leave the other parts of the real machine out.
+1. **Choose two body materials and one opening.** Write: "a [material] body on a [material] base, and the [opening] shows [one part of this machine]". Show the part that tells it from other machines (rollers, a blade, a perforated drum), at the size of the opening; fire or a heap of goods alone could be anyone's. A second telling part can shape the top. Leave the rest of the real machine out.
 2. **Draw the plain side.** Give each material a large area: half and half, or a cap of 3–4 rows over a body. They meet at a seam on a fixed row. The outermost pixel is one step darker or lighter than its own material, so the body colour reaches every edge of the cube. Near-black there turns the block into a cage.
 3. **Judge the empty box.** Use the plain side for all four sides, add the top and underside, and preview it. If this block wouldn't look good in a wall, change the materials or the surface now; a mechanism won't rescue it.
 4. **Open the front.** One dark shape, 9–14 pixels wide and 7–14 tall with its rim, so a quarter to three quarters of the face. Its rim is a lit line or a frame of the base material. What's inside is cut off by that rim, as if the machine went on behind the wall, and in the idle state is darker than the body. Small parts (buttons, a vent, a lamp) sit in one group.
@@ -36,12 +40,16 @@ The wall matters more than the tile. Start with the material's own mark, spread 
 | Cobble, rubble | Lumps 3–6 pixels across, each with a lit upper-left edge and a dark lower-right gap; no two the same size |
 | Soil, sand, snow | Almost flat. Small soft clumps, or a few long shallow slopes one step darker; very few light crumbs |
 | Ore | The plain host stone with one uneven cluster, about 10–12 pixels across: 3–6 chunks of clearly different size, each with a lit and a dark side, and a thin shadow on the stone below |
+| Columns (basalt) | Flat upright faces of different width, each with one lit edge and one dark groove, and cross cracks at different heights |
 | Crystal, ice | Straight planes or parallel glints at one angle, with abrupt tone changes |
 | Bark | Upright streaks grouped into 3–4 ridges of different width with dark grooves; the log's end shows rings inside a bark rim |
 | Leaves | Clumps with a lit upper-left and dark or clear gaps between them |
+| Lichen, moss in patches | Flat crusts in 2–3 close, muted tones with ragged edges, over about a fifth of the face; shading them round makes balls |
 | Grass or moss over a block | A ragged lower edge, 2–5 pixels deep, with a shadow line under it on the ground material |
 
 A living or strange block (fungus, coral, a hive) follows the same rule: pick one mark, vary its size, and group it with calm areas between. Even spacing looks like wallpaper.
+
+A patch that contrasts with its ground will always repeat visibly in one 16×16 tile. Keep it muted, and offer 2–4 variants for the blockstate to pick from at random.
 
 ## Building and decorative blocks
 
@@ -50,6 +58,7 @@ Here a visible grid is part of the design, so make it deliberate.
 - **Bricks:** 2–4 courses, each shifted by half a brick, with bricks running across the tile's edge. Each brick gets a lit top or left line and a dark bottom or right one. Vary the brick faces by one step, and leave them quieter than the joints.
 - **Planks:** 4 boards of 4 rows, a dark line under each, and ends that don't line up.
 - **Tiles, pavers, metal blocks:** a 1-pixel lit line along the top and left and a dark one along the bottom and right, with an almost plain face. A metal block may add one soft diagonal sheen.
+- **Patterned tiles, mosaics:** a few large pieces in 3–4 muted hues, some split into a light and a dark half. Joints stay close in tone to the pale pieces; dark lines round tiny stones give a tablecloth. Let the corners form a second, smaller shape where four blocks meet.
 - **Gem blocks:** 4–8 large flat facets, each clearly a different tone.
 - **Carved blocks:** one motif that fills the tile, with cuts 1–2 pixels wide. A cut *into* the surface is dark on its upper-left side and lit on its lower-right; a raised shape is the reverse.
 - **Lamps:** the bright part is large and uneven, brightest away from the rim, inside a thin dark holder. Unlit, the same shapes stay visible in dull tones.
@@ -88,7 +97,8 @@ These numbers find a side that shouts; they can't tell you a block looks good. A
 | Stripes stacked from top to bottom | Merge them into two materials |
 | Clean but like plastic or a diagram | Surface patches in close tones; fewer straight lines |
 | Rows, columns or one spot repeating in the wall | Move marks across the tile's edge, vary their sizes, calm the loudest |
-| You need the name to know what it is | Make the one thing in the opening bigger and plainer |
+| It could be any furnace, or only its contents name it | Go back to the photos: change the outline or the main part, not the contents |
+| Small goods turn into a brown or grey checkerboard | 5–6 pixels per piece, one flat tone, at most two light pixels, a dark gap between pieces |
 
 ## Done
 
@@ -96,6 +106,7 @@ Keep each round's sheet, compare the new one with the last at the same size, and
 
 - [ ] Someone who doesn't know the name could say what it is or what it's made of, from the small slot picture alone.
 - [ ] Beside the nearest example block it looks equally solid and equally calm. If it doesn't, name the difference and fix that.
+- [ ] Named after a real object: its two or three telling parts are the biggest shapes, and it passes the cover test.
 - [ ] Machines: the empty box looks good on its own, exactly one face leads, and the seam meets at all four corners.
 - [ ] Natural blocks: the small wall shows neither a grid nor a repeating spot. Ores are the exception.
 - [ ] Building blocks: the pattern the wall makes where blocks meet is one you chose.
