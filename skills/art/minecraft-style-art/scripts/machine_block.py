@@ -15,6 +15,10 @@ a third material above the seam. A patch is a block of text rows laid on one
 face with its top left pixel at [x, y]; "." leaves the body showing. Patch names: front, back, left, right (as you face
 the front), sides (left and right), top, bottom; add _on for the working state, which starts from the finished idle face.
 
+A face with several parts reads better as "layers" instead of patches: {"layers": {"front": [layer, layer, ...]}}, with the
+same face names. Each layer can have its own mask, opacity, recolour, gradient and shade, and a layer that draws nothing
+applies them to everything under it. face_layers.py describes them all.
+
 Codes in a grid: your own palette, plus the body's colours, so parts can be made of the same stuff. a b c d e are the
 upper material from dark to light (g and f are half a step darker and lighter than its middle, c), A B C D E and G F the
 lower one, and v w x y z the band's. If your palette uses one of these letters, yours wins in the patches. A material can also be a list of
@@ -28,6 +32,7 @@ import sys
 sys.dont_write_bytecode = True  # leave no __pycache__ in the skill folder
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from check_texture import write_png  # noqa: E402
+from face_layers import LayerError, Stack  # noqa: E402
 from preview_block import BACKGROUND, FACES, GAP, busy, cube, look, paste, sheet, slot  # noqa: E402
 
 # Five steps, dark to light, and the surface each is drawn with. The middle step fills most of the area.
@@ -163,7 +168,7 @@ TARGETS = {"front": ("north",), "back": ("south",), "left": ("east",), "right": 
            "top": ("up",), "bottom": ("down",)}
 
 
-class MachineError(Exception):
+class MachineError(LayerError):
     pass
 
 
@@ -339,7 +344,34 @@ def build(data):
         if name + "_on" in patches:
             for f in targets:
                 faces[f + "_on"] = lay(faces[f], patches[name + "_on"], codes, name + "_on")
+    lay_layers(faces, data.get("layers", {}), patches, codes)
     return faces
+
+
+def lay_layers(faces, stacks, patches, codes):
+    """Lay each face's layers over its body, and add <face>_on when a layer belongs to one state only."""
+    for name in stacks:
+        if name not in TARGETS:
+            raise MachineError(f"unknown face {name!r} in layers; one of: {', '.join(TARGETS)}")
+    patched = {f: n for n in patches for f in TARGETS[n[:-3] if n.endswith("_on") else n]}
+
+    def pick(text):
+        if not isinstance(text, str):
+            return None
+        return codes.get(text) or (colour(text) if text.startswith("#") else None)
+
+    working = {}
+    for name, targets in TARGETS.items():
+        if name not in stacks:
+            continue
+        stack = Stack(stacks[name], name, pick, lambda spec: material(spec)[0])
+        for f in targets:
+            if f in patched:
+                raise MachineError(f"{name} has layers, and the patch {patched[f]!r} draws on the same face; make the patch a layer")
+            if stack.has_states or f in working:
+                working[f] = stack.compose(working.get(f, faces[f]), "on")
+            faces[f] = stack.compose(faces[f], "idle")
+    faces.update({f + "_on": rows for f, rows in working.items()})
 
 
 def split_states(built):
@@ -380,7 +412,7 @@ def main(argv=None):
     for name in files:
         try:
             machines.append(build(json.loads(pathlib.Path(name).read_text(encoding="utf-8"))))
-        except (OSError, ValueError, MachineError) as e:
+        except (OSError, ValueError, LayerError) as e:
             print(f"ERR  {name}: {e}", file=sys.stderr)
             return 2
     if len(machines) > 1:

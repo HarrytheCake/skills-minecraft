@@ -1,6 +1,6 @@
 # Example art credits
 
-The `furnace_*.json` files are this project's own drawings, under its Apache-2.0 licence. The two pictures are study sheets made with [`preview_block.py`](../scripts/preview_block.py). They show finished block art to look at, not material to trace. The textures belong to their authors and keep their own licences, not this repository's Apache-2.0.
+The `.json` files are this project's own drawings, under its Apache-2.0 licence. The two pictures are study sheets made with [`preview_block.py`](../scripts/preview_block.py). They show finished block art to look at, not material to trace. The textures belong to their authors and keep their own licences, not this repository's Apache-2.0.
 
 | On the sheet | Source | Licence |
 |---|---|---|

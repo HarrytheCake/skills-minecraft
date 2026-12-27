@@ -117,7 +117,7 @@ class Patches(unittest.TestCase):
 
     def test_the_example_machines_build_without_notes(self):
         files = sorted((SCRIPTS.parent / "examples").glob("*.json"))
-        self.assertEqual(len(files), 3)
+        self.assertEqual(len(files), 4)
         for f in files:
             faces, on = machine_block.split_states(machine_block.build(json.loads(f.read_text(encoding="utf-8"))))
             self.assertIsNotNone(on)
@@ -138,6 +138,128 @@ class Patches(unittest.TestCase):
         for words, data in cases.items():
             with self.subTest(words), self.assertRaises(machine_block.MachineError) as caught:
                 machine_block.build(data)
+            self.assertIn(words, str(caught.exception))
+
+
+def layered(*layers, face="front", **more):
+    return machine_block.build({"body": BODY, "palette": {"K": "#101010", "W": "#f0f0f0", "R": "#c80000"},
+                                "layers": {face: list(layers)}, **more})
+
+
+HOLE = {"name": "hole", "fill": "K", "at": [4, 4], "size": [4, 4]}
+WHOLE = {"fill": "K"}
+
+
+class Layers(unittest.TestCase):
+    def moved(self, faces, face="north", other=None):
+        other = other or machine_block.build({"body": BODY})[face]
+        return {(x, y) for y in range(16) for x in range(16) if faces[face][y][x] != other[y][x]}
+
+    def box(self, x, y, w, h):
+        return {(i, j) for i in range(x, x + w) for j in range(y, y + h)}
+
+    def test_patches_and_the_same_layers_give_the_same_block(self):
+        for f in (SCRIPTS.parent / "examples").glob("furnace_*.json"):
+            data = json.loads(f.read_text(encoding="utf-8"))
+            patches = data.pop("patches")
+            layers = {"front": [patches["front"], {**patches["front_on"], "when": "on"}]}
+            self.assertEqual(machine_block.build({**data, "layers": layers}), machine_block.build({**data, "patches": patches}))
+
+    def test_a_layer_s_mask_limits_that_layer_only(self):
+        faces = layered({**WHOLE, "mask": {"at": [2, 2], "size": [5, 3]}}, {"fill": "W", "at": [12, 12], "size": [1, 1]})
+        self.assertEqual(self.moved(faces), self.box(2, 2, 5, 3) | {(12, 12)})
+
+    def test_mask_forms(self):
+        cases = [({"at": [3, 3], "grid": ["##", ".#"]}, {(3, 3), (4, 3), (4, 4)}),
+                 ({"layer": "hole"}, self.box(4, 4, 4, 4)),
+                 ({"layer": "hole", "shift": [1, 1]}, self.box(5, 5, 4, 4)),
+                 ({"layer": "hole", "invert": True}, self.box(0, 0, 16, 16) - self.box(4, 4, 4, 4)),
+                 ([{"layer": "hole"}, {"at": [0, 0], "size": [6, 16]}], self.box(4, 4, 2, 4))]
+        for mask, expected in cases:
+            with self.subTest(mask):
+                faces = layered(HOLE, {"fill": "R", "mask": mask})
+                red = {(x, y) for y in range(16) for x in range(16) if faces["north"][y][x][:3] == (200, 0, 0)}
+                self.assertEqual(red, expected)
+
+    def test_a_mask_layer_changes_everything_under_it_and_nothing_above(self):
+        faces = layered({**WHOLE, "fill": "W"}, HOLE, {"shade": -50}, {"fill": "W", "at": [0, 0], "size": [1, 1]})["north"]
+        self.assertEqual([faces[0][0][0], faces[0][1][0], faces[5][5][0]], [240, 120, 8])
+
+    def test_an_effect_on_a_drawn_layer_stays_in_that_layer(self):
+        faces = layered({**WHOLE, "fill": "W"}, {**HOLE, "fill": "W", "shade": -50})["north"]
+        self.assertEqual([faces[0][0][0], faces[5][5][0]], [240, 120])
+
+    def test_opacity_and_soft_masks_let_the_layers_under_show(self):
+        half = layered({"fill": "K"}, {"fill": "W", "opacity": 0.5})["north"][0][0]
+        soft = layered({"fill": "K"}, {"fill": "W", "mask": {"grid": ["5"]}})["north"]
+        self.assertEqual((half, soft[0][0], soft[0][1]), ((128, 128, 128, 255), (128, 128, 128, 255), (16, 16, 16, 255)))
+
+    def test_gradient_runs_in_even_steps_each_way(self):
+        for toward, at in {"down": (0, 15), "up": (0, 0), "right": (15, 0), "left": (0, 0)}.items():
+            face = layered({**WHOLE, "gradient": {"from": "K", "to": "W", "toward": toward, "steps": 4}})["north"]
+            self.assertEqual(len({p for r in face for p in r}), 4)
+            self.assertEqual(face[at[1]][at[0]][0], 240, toward)
+        shades = layered({"fill": "W"}, {"gradient": {"from": 0, "to": -50}, "mask": {"at": [0, 4], "size": [16, 6]}})["north"]
+        self.assertEqual([shades[y][3][0] for y in (3, 4, 7, 9, 10)], [240, 240, 180, 120, 240])
+
+    def test_recolor_by_material_or_by_swap(self):
+        plain = machine_block.build({"body": BODY})["south"]
+        brass = {machine_block.colour(c) for c in machine_block.MATERIALS["brass"][1].split()}
+        body = layered({"recolor": "brass"}, face="back")["south"]
+        self.assertLessEqual({p for r in body for p in r}, brass)
+        self.assertNotEqual(body, plain)
+        swapped = layered(HOLE, {"recolor": {"K": "R"}})["north"]
+        self.assertEqual((swapped[5][5], swapped[0][0]), ((200, 0, 0, 255), plain[0][0]))
+
+    def test_cut_shows_the_bare_body(self):
+        faces = layered(WHOLE, {"cut": True, "mask": {"at": [0, 0], "size": [8, 16]}})
+        self.assertEqual(self.moved(faces), self.box(8, 0, 8, 16))
+
+    def test_states(self):
+        faces = layered(HOLE, {"when": "idle", "fill": "W", "at": [0, 0], "size": [1, 1]},
+                        {"when": "on", "fill": "R", "at": [1, 0], "size": [1, 1]})
+        self.assertEqual(self.moved(faces, "north_on", faces["north"]), {(0, 0), (1, 0)})
+        self.assertNotIn("north_on", layered(HOLE))
+
+    def test_left_and_sides_stack_in_both_states(self):
+        faces = machine_block.build({"body": BODY, "palette": {"K": "#101010", "W": "#f0f0f0"}, "layers": {
+            "left": [{"when": "on", "fill": "K", "at": [2, 2], "size": [1, 1]}],
+            "sides": [{"fill": "W", "at": [5, 5], "size": [1, 1]}]}})
+        self.assertNotIn("west_on", faces)
+        self.assertEqual((faces["east_on"][5][5][0], faces["east_on"][2][2][0], faces["east"][5][5][0]), (240, 16, 240))
+
+    def test_mistakes_are_named(self):
+        cases = {
+            "does nothing": [{"name": "x"}],
+            "unknown key 'colour'": [{"colour": "K"}],
+            "not both": [{"fill": "K", "grid": ["K"]}],
+            "unknown colour 'Q'": [{"fill": "Q"}],
+            "row 0, column 1: unknown colour": [{"grid": ["KQ"]}],
+            "falls outside": [{"grid": ["K" * 17]}],
+            "needs a 'size'": [{"fill": "K", "at": [1, 1]}],
+            "inside its mask": [{"shade": 5, "at": [1, 1], "size": [2, 2]}],
+            "no layer is called": [{"fill": "K", "mask": {"layer": "gone"}}],
+            "leads back to itself": [{"name": "a", "fill": "K", "mask": {"layer": "b"}},
+                                     {"name": "b", "fill": "K", "mask": {"layer": "a"}}],
+            "already has this name": [HOLE, HOLE],
+            "one of size, grid or layer": [{"fill": "K", "mask": {"at": [1, 1]}}],
+            "use #, 1-9": [{"fill": "K", "mask": {"grid": ["K"]}}],
+            "opacity": [{"fill": "K", "opacity": 2}],
+            "on or idle": [{"fill": "K", "when": "off"}],
+            "cut is for a mask layer": [{"fill": "K", "cut": True}],
+            "two numbers or two colours": [{"gradient": {"from": 1, "to": "K"}}],
+            "steps": [{"gradient": {"from": 1, "to": 2, "steps": 1}}],
+            "unknown material": [{"recolor": "adamantium"}],
+            "has to be text": [{"fill": "K", "name": ["a"]}],
+        }
+        for words, layers in cases.items():
+            with self.subTest(words), self.assertRaises(machine_block.LayerError) as caught:
+                layered(*layers)
+            self.assertIn(words, str(caught.exception))
+        for words, data in {"same face": {"layers": {"sides": [WHOLE]}, "patches": {"left_on": {"grid": ["K"]}}},
+                            "unknown face": {"layers": {"frnt": [WHOLE]}}}.items():
+            with self.subTest(words), self.assertRaises(machine_block.LayerError) as caught:
+                machine_block.build({"body": BODY, "palette": {"K": "#101010"}, **data})
             self.assertIn(words, str(caught.exception))
 
 

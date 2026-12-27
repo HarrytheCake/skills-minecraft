@@ -138,10 +138,12 @@ The author found generated machine blocks poor (a gear press got 1–2 out of 10
   | Coffee roaster as a model, from photos | session agent | "absolutely great" |
   | Electric furnace, first round | both | sides good; visible coil, open top and dotted light rejected |
   | Electric furnace, mouth, hood and larger door | session agent | good |
-  | Crusher | fresh agent with `machine_block.py` | 6 out of 10: "finally not … random" |
+  | Crusher, spiked rollers in front | fresh agent with `machine_block.py` | 6 out of 10: "finally not … random" |
+  | Crusher, rollers on top and a chute in front (2026-12-27) | session agent, after the author's notes | steel frame and hood "nicer"; a funnel over the chute "looks weird" |
 
 - All drawings came from one strong model (Opus 5.6). Whether the builder helps a weaker model is untested; the author asked to hold that run.
-- ⬜ Crusher front: thicker rollers, fewer and even teeth, goods in another colour. Then ship it as an example of a mechanism, since all three examples are furnaces.
+- ✅ Crusher redrawn and shipped as an example of a mechanism. The author's point: a part belongs on the face where the machine's shape would show it.
+- ✅ Layers and masks for `machine_block.py` (`face_layers.py`), the author's idea: masks for one layer, or as a layer over everything under it, with recolour, gradient, shade, cut and opacity. Patches still work. ⬜ Try it with a fresh agent.
 - ⬜ `machine_block.py` comparison picture: larger cubes, flat fronts, busy values, no empty row without a working state.
 - ⬜ A preview for block models. The roaster needed one, and the shipped preview shows cubes only.
 - ⬜ Style files redone from looking at open art, one mod at a time, starting with Mekanism, once the block guide holds up. `tech.md` still says not to colour a casing, which the guide allows.

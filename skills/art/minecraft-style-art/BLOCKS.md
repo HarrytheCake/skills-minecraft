@@ -14,8 +14,9 @@ How to draw a cube block that looks good in a world: machines, natural ground, a
 
 For a machine drawn as a cube: a good one is a **plain, well-made box with one interesting face**. Work in this order; the plain box comes first because it covers most of what players see.
 
-1. **Choose two body materials and one opening.** Write: "a [material] body on a [material] base, and the [opening] shows [one part of this machine]". Show the part that tells it from other machines (rollers, a blade, a screen), at the size of the opening. Leave the rest of the real machine out. For a machine that many mods have, such as an electric furnace, players already know the form: a plain metal box with a dark mouth, a hood or an oven door, that glows when it works. Follow it, with the works hidden inside, and let the materials and the small status lights make it yours.
-2. **Build the empty box** with [`scripts/machine_block.py`](scripts/machine_block.py): one small file gives the materials and layout, and the script draws six matching faces with seam, edges and surface done.
+1. **Follow the material through the machine.** Say where it goes in, where it is worked and where it comes out, and put each part on the face where you would really see it. In a crusher the rollers lie under the feed, so they show in the top, and the front has the chute. Something placed on top hides that face, so the front should still say something by itself.
+2. **Choose two body materials and one opening.** Write: "a [material] body on a [material] base, and the [opening] shows [one part of this machine]". Show the part that tells it from other machines (rollers, a blade, a screen), at the size of the opening. Leave the rest of the real machine out. For a machine that many mods have, such as an electric furnace, players already know the form: a plain metal box with a dark mouth, a hood or an oven door, that glows when it works. Follow it, with the works hidden inside, and let the materials and the small status lights make it yours.
+3. **Build the empty box** with [`scripts/machine_block.py`](scripts/machine_block.py): one small file gives the materials and layout, and the script draws six matching faces with seam, edges and surface done.
 
    ```json
    {"body": {"layout": "split", "upper": "pale steel", "lower": "iron", "seam": 12, "rivets": true},
@@ -26,15 +27,38 @@ For a machine drawn as a cube: a good one is a **plain, well-made box with one i
                                                     "aROOYOOORd", "aROYYYYOOd", "aOYYYYYYOd", "eeeeeeeeee"]}}}
    ```
 
-   Three finished furnaces to start from or learn from: [open mouth](examples/furnace_mouth.json), [hooded mouth](examples/furnace_hood.json) and [oven door](examples/furnace_door.json). `--list` shows the materials and layouts, and the script's own text explains the rest. Write three or four files with different materials, put them in one picture (`machine_block.py a.json b.json c.json --out compare.png`) and pick the best. For a mod of your own, keep one body and change only the openings.
-3. **Judge the empty box.** If it wouldn't look good in a wall, change the materials now; a mechanism won't rescue it. A body of about three quarters one material over a quarter of the other, which is also the underside, is a safe start. Drawing it by hand is fine too: let the materials meet at a seam on the same row all the way round, and make the outer pixel one step from its own material.
-4. **Open the front**, as the `front` patch. One dark shape, 9–14 pixels wide and 7–14 tall with its rim, so a quarter to three quarters of the face. A door fills the body almost to its edges, with a handle that stands out from the glass. What's inside is cut off by the rim, as if the machine went on behind the wall, and in the idle state is darker than the body. Make the surround uneven, with a heavy lintel or a wide sill: a dark rectangle in an even border with lamps below is a television. A bent line such as a coil or pipe can turn into a letter. Small parts (buttons, a vent, a lamp) sit in one group, usually on the base.
-5. **Keep the other sides quiet.** Plain is good; at most a vent, a hatch or a socket, in the body's own colours. The top is a closed lid with one plain rim. Open it only for a machine that is filled from above, with a clean hole that nothing crosses. For a hopper: a 2-pixel rim, four flat sloping planes (two lighter, two darker) and a dark hole about 6 pixels wide.
-6. **Working state**, as the `front_on` patch: change only the opening, its rim where the light falls, and the lamps. A status light that is a line stays one unbroken line when lit; a row of dots looks like damage. A mechanism shows work by moving half a step and holding the goods, in a colour clearly unlike its metal; it needs no glow. The idle face still has to look finished without it.
+   Finished machines to start from or learn from: three furnaces with an [open mouth](examples/furnace_mouth.json), [hooded mouth](examples/furnace_hood.json) and [oven door](examples/furnace_door.json), and a [crusher](examples/crusher.json) with rollers on top and a chute in front. `--list` shows the materials and layouts, and the script's own text explains the rest. Write three or four files with different materials, put them in one picture (`machine_block.py a.json b.json c.json --out compare.png`) and pick the best. For a mod of your own, keep one body and change only the openings.
+4. **Judge the empty box.** If it wouldn't look good in a wall, change the materials now; a mechanism won't rescue it. A body of about three quarters one material over a quarter of the other, which is also the underside, is a safe start. Drawing it by hand is fine too: let the materials meet at a seam on the same row all the way round, and make the outer pixel one step from its own material.
+5. **Open the front**, as the `front` patch. One dark shape, 9–14 pixels wide and 7–14 tall with its rim, so a quarter to three quarters of the face. A door fills the body almost to its edges, with a handle that stands out from the glass. What's inside is cut off by the rim, as if the machine went on behind the wall, and in the idle state is darker than the body. Make the surround uneven, with a heavy lintel or a wide sill: a dark rectangle in an even border with lamps below is a television. A bent line such as a coil or pipe can turn into a letter. Small parts (buttons, a vent, a lamp) sit in one group, usually on the base.
+6. **Keep the other sides quiet.** Plain is good; at most a vent, a hatch or a socket, in the body's own colours. The top is a closed lid with one plain rim. Open it only for a machine that is filled from above, with a clean hole that nothing crosses. For a hopper: a 2-pixel rim, four flat sloping planes (two lighter, two darker) and a dark hole about 6 pixels wide.
+7. **Working state**, as the `front_on` patch: change only the opening, its rim where the light falls, and the lamps. A status light that is a line stays one unbroken line when lit; a row of dots looks like damage. A mechanism shows work by moving half a step and holding the goods, in a colour clearly unlike its metal; it needs no glow. The idle face still has to look finished without it.
 
-### Rollers, teeth and blades
+### Layers and masks
 
-Learned from one crusher that its reviewer rated 6 out of 10, so treat it as a start:
+When a face has several parts, give each its own layer instead of drawing them all in one patch. Then a frame can change without redrawing the ramp behind it. [The crusher](examples/crusher.json) is built this way: hole, ramp, ore, frame, lamp.
+
+```json
+"layers": {"front": [
+  {"name": "hole",   "fill": "K", "at": [3, 5], "size": [10, 5]},
+  {"name": "ore",    "when": "on", "at": [3, 7], "grid": ["...DUU....", ".DUUUUVDU.", "DUUUVDUUVU"], "mask": {"layer": "hole"}},
+  {"name": "frame",  "at": [2, 4], "grid": ["444444444444", "3..........2"], "recolor": "brass"},
+  {"name": "shadow", "shade": -40, "mask": [{"layer": "hole"}, {"layer": "frame", "shift": [0, 1]}]}]}
+```
+
+- The list runs from bottom to top. `recolor`, `gradient`, `shade`, `mask` and `opacity` on a layer that draws change that layer only.
+- A layer that draws nothing is a mask layer: it changes everything under it, inside its mask. Use one for new paint, dirt toward the ground, a shadow, or `cut` to show the bare body again. It doesn't reach the layers above it, so its place in the list matters.
+- Keep to about five layers a face, gradients to 3 or 4 steps, and opacity for a thin film such as dust. Many soft steps blur 16×16 art.
+- A mask layer on the body goes on the front, back and sides alike, or the corners stop meeting.
+
+All keys are explained at the top of [`scripts/face_layers.py`](scripts/face_layers.py).
+
+### Rollers, chutes, teeth and blades
+
+Learned from one crusher over several rounds with its reviewer, so treat it as a start:
+
+- A chute needs depth: a rim, a dark top and a full-width ramp that gets lighter toward you. A ramp that narrows upward becomes a pile or a fire, and a stepped hood looks stuck on.
+- Orange goods in a dark opening read as flames. Pick a colour away from fire as well as from the metal.
+- Rollers seen from above are two lit bars with square studs and a dark gap between them. Two round shaft ends beside each other become eyes.
 
 - Draw few, large and evenly spaced parts, and give the dark between them about as much room as the metal. Show the bodies that carry the teeth, not only the teeth.
 - Two rows of pointed teeth facing each other become a mouth; a zigzag gap one pixel wide becomes a line graph; ragged light edges look like cracked ice.
