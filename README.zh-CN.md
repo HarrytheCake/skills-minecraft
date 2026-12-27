@@ -13,6 +13,12 @@
 
 让编程智能体先看懂 Minecraft 项目，再动手修改。你可以让它移植 Fabric 模组、排查 NeoForge 崩溃、检查 Forge 发布包，也可以让它为可运行的版本编写玩家指南、制作展示短片。
 
+![按 16×16 Minecraft 物品绘制的霜刃弯刀、三文鱼握寿司、西瓜和扳手，各自放在物品栏格子里](docs/images/example-items.png)
+
+![按 Minecraft 方块绘制的电池箱、粉碎机和电炉，分别为待机和工作状态](docs/images/example-machines.png)
+
+*开发[美术技能](#art美术)期间由智能体制作：物品为逐像素绘制，机器分别展示待机和工作状态。*
+
 ## 选择版本
 
 <!-- AUTO:profiles:start -->
@@ -206,9 +212,7 @@ Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpococ
 |---|---|
 | [`minecraft-style-art`](skills/art/minecraft-style-art/SKILL.md) | 制作原版或指定模组风格的模型和像素贴图。参考获准使用的同类物品设计原创物品图标，绘制[斜向工具、窄刃武器和弓的拉弓阶段](skills/art/minecraft-style-art/HELD-ITEMS.md)，绘制[机器、自然方块和建筑方块](skills/art/minecraft-style-art/BLOCKS.md)并预览整个方块，[选定两种材质、画好正面开口](skills/art/minecraft-style-art/BLOCKS.md#machines-and-devices)即可生成机器的六个面，用调色板和字符行逐像素绘制，并通过自动生成的预览图检查轮廓、配色、光照、杂点和平铺效果 |
 
-![按 Minecraft 方块绘制的电池箱、粉碎机和电炉，分别为待机和工作状态](docs/images/example-machines.png)
-
-三台[示例机器](skills/art/minecraft-style-art/examples)的待机和工作状态。它们由智能体使用本技能的脚本绘制，每台机器都是一个可以编辑的小型 JSON 文件。
+本页开头的机器是其中三台[示例机器](skills/art/minecraft-style-art/examples)，由智能体使用本技能的脚本绘制，每台机器都是一个可以编辑的小型 JSON 文件。
 
 - **一个文件生成一台机器。** 选好两种机身材质，画出开口，[`machine_block.py`](skills/art/minecraft-style-art/scripts/machine_block.py) 就会生成六个互相衔接的面和工作状态。需要更细的控制时，可以使用[图层和蒙版](skills/art/minecraft-style-art/BLOCKS.md#layers-and-masks)。
 - **给现成的方块换色。** [`block_styles.py`](skills/art/minecraft-style-art/scripts/block_styles.py) 可以把附带的石头、泥土、大理石等开放许可方块，或你自己游戏里的方块，改成新的颜色。
