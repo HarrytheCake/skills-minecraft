@@ -11,12 +11,14 @@ import pathlib
 import sys
 import tempfile
 import unittest
+import zlib
 from contextlib import redirect_stderr, redirect_stdout
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "skills" / "art" / "minecraft-style-art" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import check_texture  # noqa: E402
+import face_layers  # noqa: E402
 import machine_block  # noqa: E402
 import preview_block  # noqa: E402
 
@@ -148,6 +150,7 @@ def layered(*layers, face="front", **more):
 
 HOLE = {"name": "hole", "fill": "K", "at": [4, 4], "size": [4, 4]}
 WHOLE = {"fill": "K"}
+PINNED = {"stone": 3605741985, "dirt": 1602198498, "sand": 2296017836, "cobble": 4191219488}
 
 
 class Layers(unittest.TestCase):
@@ -211,6 +214,39 @@ class Layers(unittest.TestCase):
         swapped = layered(HOLE, {"recolor": {"K": "R"}})["north"]
         self.assertEqual((swapped[5][5], swapped[0][0]), ((200, 0, 0, 255), plain[0][0]))
 
+    def test_noise_repeats_with_its_seed_and_changes_with_another(self):
+        def face(kind, seed, **more):
+            return layered({"fill": "#808080", "noise": {"kind": kind, "seed": seed, **more}})["north"]
+        for kind in face_layers.NOISES:
+            with self.subTest(kind):
+                self.assertEqual(face(kind, 7), face(kind, 7))
+                self.assertEqual(len({str(face(kind, s)) for s in range(20)}), 20)
+                self.assertEqual({p for r in face(kind, 7, strength=0) for p in r}, {(128, 128, 128, 255)})
+
+    def test_noise_pixels_never_change_between_versions(self):
+        # A shipped texture must come out the same later. If this fails, the generator changed: put it back.
+        found = {k: zlib.crc32(repr([face_layers.grain(k, 7)[x, y] for y in range(16) for x in range(16)]).encode())
+                 for k in face_layers.NOISES}
+        self.assertEqual(found, PINNED)
+
+    def test_noise_is_as_busy_as_the_guide_allows(self):
+        for kind, most in {"stone": 8, "dirt": 8, "sand": 8, "cobble": 17}.items():
+            for seed in range(30):
+                face = layered({"fill": "#808080", "noise": {"kind": kind, "seed": seed}})["north"]
+                self.assertTrue(0.5 < preview_block.busy(face) < most, (kind, seed, preview_block.busy(face)))
+
+    def test_noise_takes_a_mask_and_a_material(self):
+        faces = layered({"noise": {"kind": "dirt", "seed": 3}, "mask": {"at": [4, 4], "size": [6, 6]}})
+        self.assertLessEqual(self.moved(faces), self.box(4, 4, 6, 6))
+        ramp = {machine_block.colour(c) for c in machine_block.MATERIALS["stone"][1].split()}
+        face = layered({"fill": "K", "noise": {"kind": "stone", "seed": 3}, "recolor": "stone"})["north"]
+        self.assertLessEqual({p for r in face for p in r}, ramp)
+
+    def test_all_and_around(self):
+        faces = machine_block.build({"body": BODY, "layers": {"all": [{"fill": "#808080"}], "around": [{"fill": "#404040"}],
+                                                              "front": [{"fill": "#ffffff"}]}})
+        self.assertEqual([faces[f][8][8][0] for f in ("up", "down", "south", "west", "north")], [128, 128, 64, 64, 255])
+
     def test_cut_shows_the_bare_body(self):
         faces = layered(WHOLE, {"cut": True, "mask": {"at": [0, 0], "size": [8, 16]}})
         self.assertEqual(self.moved(faces), self.box(8, 0, 8, 16))
@@ -249,6 +285,9 @@ class Layers(unittest.TestCase):
             "cut is for a mask layer": [{"fill": "K", "cut": True}],
             "two numbers or two colours": [{"gradient": {"from": 1, "to": "K"}}],
             "steps": [{"gradient": {"from": 1, "to": 2, "steps": 1}}],
+            "kind is one of": [{"noise": {"kind": "lava", "seed": 1}}],
+            "seed has to be": [{"noise": {"kind": "dirt"}}],
+            "layer of its own": [{"fill": "K", "noise": {"kind": "dirt", "seed": 1}, "recolor": {"K": "W"}}],
             "unknown material": [{"recolor": "adamantium"}],
             "has to be text": [{"fill": "K", "name": ["a"]}],
         }

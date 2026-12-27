@@ -11,6 +11,8 @@ The list runs from the bottom layer to the top one, over the finished body. A la
   fill      one colour, over "at" and "size", or the whole face without them
 and its effects change only its own pixels. A layer that draws nothing is a mask layer: its effects change everything
 under it. Effects, in the order they are applied:
+  noise     {"kind": "stone", "seed": 7, "strength": 1} turns a plain colour into stone, dirt, sand or cobble. The same seed
+            always gives the same pixels, and the pattern runs on from one block to the next. Strength 0 to 3
   recolor   a material, or five colours dark to light, laid on by brightness; or {"K": "O"} to swap single colours
   gradient  {"from": -30, "to": 20, "toward": "down", "steps": 3}. Numbers darken or lighten in percent; two colours paint
   shade     one number, -100 (black) to 100 (white)
@@ -24,7 +26,8 @@ Every layer can also have
 Colours are the file's codes or "#rrggbb". Standard library only.
 """
 SIZE = 16
-DRAW, EFFECTS = ("grid", "fill"), ("recolor", "gradient", "shade", "cut")
+DRAW, EFFECTS = ("grid", "fill"), ("noise", "recolor", "gradient", "shade", "cut")
+NOISES = ("stone", "dirt", "sand", "cobble")
 KEYS = {"name", "at", "size", "mask", "opacity", "when", *DRAW, *EFFECTS}
 TOWARD = ("down", "up", "right", "left")
 
@@ -88,6 +91,56 @@ def shaded(p, percent):
 
 def light(p):
     return 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]
+
+
+def dice(seed):
+    """Endless whole numbers from a seed (SplitMix64). Written out so that no Python version can change the pixels."""
+    state, full = seed, 2 ** 64 - 1
+    while True:
+        state = (state + 0x9E3779B97F4A7C15) & full
+        z = ((state ^ (state >> 30)) * 0xBF58476D1CE4E5B9) & full
+        z = ((z ^ (z >> 27)) * 0x94D049BB133111EB) & full
+        yield (z ^ (z >> 31)) >> 16
+
+
+def grain(kind, seed):
+    """Tone steps from the plain colour, {(x, y): step}, darker below 0. The pattern wraps at every edge."""
+    rolls = dice(seed)
+
+    def roll(low, high):
+        return low + next(rolls) % (high - low + 1)
+
+    tones = {(x, y): 0 for y in range(SIZE) for x in range(SIZE)}
+    if kind == "cobble":
+        # One lump in each cell of a 3x3 grid, pushed around, then every pixel joins the nearest lump.
+        lumps = [(16 * i // 3 + roll(0, 4), 16 * j // 3 + roll(0, 4), roll(-1, 1)) for j in range(3) for i in range(3)]
+
+        def lump(x, y):
+            def far(k):
+                dx, dy = abs(x - lumps[k][0]) % SIZE, abs(y - lumps[k][1]) % SIZE
+                return min(dx, SIZE - dx) ** 2 + min(dy, SIZE - dy) ** 2
+            return min(range(len(lumps)), key=far)
+
+        home = {(x, y): lump(x % SIZE, y % SIZE) for x in range(-1, SIZE + 1) for y in range(-1, SIZE + 1)}
+        for x, y in tones:
+            me = home[x, y]
+            if home[x + 1, y] != me or home[x, y + 1] != me:
+                tones[x, y] = -3                        # the gap, on the lower right
+            else:
+                tones[x, y] = lumps[me][2] + (2 if home[x - 1, y] != me or home[x, y - 1] != me else 0)
+        return tones
+    if kind == "stone":                                 # level streaks, a few of them darker and longer
+        marks = [(roll(2, 5), 1, 1 if roll(0, 1) else -1) for _ in range(18)] + [(roll(4, 7), 1, -2) for _ in range(3)]
+    elif kind == "dirt":                                # small clumps
+        marks = [(roll(1, 3), roll(1, 2), (-2, -1, -1, 1, 1, 2)[roll(0, 5)]) for _ in range(30)]
+    else:                                               # sand: almost flat
+        marks = [(roll(2, 4), 1, 1 if roll(0, 2) else -1) for _ in range(16)]
+    for wide, tall, tone in marks:
+        x, y = roll(0, SIZE - 1), roll(0, SIZE - 1)
+        for i in range(wide):
+            for j in range(tall):
+                tones[(x + i) % SIZE, (y + j) % SIZE] = tone
+    return tones
 
 
 class Stack:
@@ -202,6 +255,10 @@ class Stack:
         return [[out[x, y] for x in range(SIZE)] for y in range(SIZE)]
 
     def effects(self, layer, pixels, title):
+        if "noise" in layer:
+            if isinstance(layer.get("recolor"), dict):
+                raise LayerError(f"{title}: noise changes the colours before they are swapped; swap them in a layer of its own")
+            pixels = self.noise(layer["noise"], pixels, title + " noise")
         if "recolor" in layer:
             pixels = self.recolor(layer["recolor"], pixels, title + " recolor")
         if "gradient" in layer:
@@ -210,6 +267,17 @@ class Stack:
             percent = number(layer["shade"], -100, 100, title + " shade")
             pixels = {at: shaded(p, percent) for at, p in pixels.items()}
         return pixels
+
+    def noise(self, spec, pixels, title):
+        only(spec, ("kind", "seed", "strength"), title)
+        kind, seed = spec.get("kind"), spec.get("seed")
+        if kind not in NOISES:
+            raise LayerError(f"{title}: kind is one of {', '.join(NOISES)}, not {kind!r}")
+        if type(seed) is not int or seed < 0:
+            raise LayerError(f"{title}: seed has to be a whole number from 0, not {seed!r}")
+        step = 11 * number(spec.get("strength", 1), 0, 3, title + " strength")
+        tones = grain(kind, seed)
+        return {at: shaded(p, max(-100, min(100, tones[at] * step))) for at, p in pixels.items()}
 
     def recolor(self, spec, pixels, title):
         if isinstance(spec, dict):

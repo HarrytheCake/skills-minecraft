@@ -13,7 +13,7 @@ machine.json:
 The body gives every side the same seam and surface, so corners always meet, and a closed lid. "band": "brass" adds a line of
 a third material above the seam. A patch is a block of text rows laid on one
 face with its top left pixel at [x, y]; "." leaves the body showing. Patch names: front, back, left, right (as you face
-the front), sides (left and right), top, bottom; add _on for the working state, which starts from the finished idle face.
+the front), sides (left and right), top, bottom, around (all four sides), all; add _on for the working state, which starts from the finished idle face.
 
 A face with several parts reads better as "layers" instead of patches: {"layers": {"front": [layer, layer, ...]}}, with the
 same face names. Each layer can have its own mask, opacity, recolour, gradient and shade, and a layer that draws nothing
@@ -164,7 +164,8 @@ LAYOUTS = {
 SIDES = ("north", "west", "south", "east")
 UPPER, LOWER, BAND = "abcde", "ABCDE", "vwxyz"          # dark to light
 HALF = {UPPER: "gf", LOWER: "GF"}                        # half a step darker and lighter than the middle
-TARGETS = {"front": ("north",), "back": ("south",), "left": ("east",), "right": ("west",), "sides": ("east", "west"),
+TARGETS = {"all": ("north", "west", "south", "east", "up", "down"), "around": SIDES,     # these two go under the rest
+           "front": ("north",), "back": ("south",), "left": ("east",), "right": ("west",), "sides": ("east", "west"),
            "top": ("up",), "bottom": ("down",)}
 
 

@@ -48,7 +48,7 @@ When a face has several parts, give each its own layer instead of drawing them a
 - The list runs from bottom to top. `recolor`, `gradient`, `shade`, `mask` and `opacity` on a layer that draws change that layer only.
 - A layer that draws nothing is a mask layer: it changes everything under it, inside its mask. Use one for new paint, dirt toward the ground, a shadow, or `cut` to show the bare body again. It doesn't reach the layers above it, so its place in the list matters.
 - Keep to about five layers a face, gradients to 3 or 4 steps, and opacity for a thin film such as dust. Many soft steps blur 16×16 art.
-- A mask layer on the body goes on the front, back and sides alike, or the corners stop meeting.
+- A mask layer on the body goes under `"around"` (all four sides) or `"all"`, or the corners stop meeting.
 
 All keys are explained at the top of [`scripts/face_layers.py`](scripts/face_layers.py).
 
@@ -76,6 +76,8 @@ A flat fill looks like plastic, and random speckle looks like noise. Between the
 ## Natural blocks
 
 The wall matters more than the tile. Start with the material's own mark, spread it unevenly, and let some marks run off one edge and return on the opposite one.
+
+For a first version, `machine_block.py` can grow stone, dirt, sand or cobble from one plain colour: `"layers": {"all": [{"fill": "#86603f", "noise": {"kind": "dirt", "seed": 3}}]}`. The same seed always gives the same pixels. Try several seeds, look at the wall, keep the best one or two and correct them by hand; a few good seeds also make the random variants. Add `"recolor": "deep stone"` for a material's own colours.
 
 | Block | Its mark |
 |---|---|
