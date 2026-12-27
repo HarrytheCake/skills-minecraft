@@ -68,6 +68,17 @@ class Body(unittest.TestCase):
         high, low = (machine_block.draw_side(machine_block.read_body({**BODY, "seam": s}), "north") for s in (6, 12))
         self.assertTrue(high[8][5] in "ABCDEFG" and low[8][5] in "abcdefg")
 
+    def test_the_lid_is_closed_and_has_one_plain_rim(self):
+        up = machine_block.draw_end(machine_block.read_body({**BODY, "upper": "cream enamel"}), True)
+        rim = {up[y][x] for y in range(16) for x in range(16) if min(x, y, 15 - x, 15 - y) == 0}
+        self.assertEqual(rim, {"b"})
+        self.assertLessEqual({c for row in up[1:-1] for c in row[1:-1]}, set("cfg"))
+
+    def test_rivets_sit_near_the_corners(self):
+        plain, dotted = (machine_block.build({"body": {**BODY, "rivets": r}}) for r in (False, True))
+        moved = {(x, y) for y in range(16) for x in range(16) if plain["up"][y][x] != dotted["up"][y][x]}
+        self.assertEqual(moved, {(2, 2), (13, 2), (2, 13), (13, 13)})
+
     def test_own_material(self):
         ramp = ["#101010", "#202020", "#303030", "#404040", "#505050"]
         faces = machine_block.build({"body": {**BODY, "upper": ramp}})

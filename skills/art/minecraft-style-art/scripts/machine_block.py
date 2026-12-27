@@ -5,12 +5,13 @@
     python scripts/machine_block.py --list                          # the materials and layouts, with their colours
 
 machine.json:
-    {"body": {"layout": "split", "upper": "steel", "lower": "iron", "seam": 9, "edge": "dark", "band": "brass"},
+    {"body": {"layout": "split", "upper": "steel", "lower": "iron", "seam": 12, "edge": "dark", "rivets": true},
      "palette": {"K": "#141518", "O": "#e8862c"},
      "patches": {"front": {"at": [3, 2], "grid": ["KKKK", "KOOK"]},
                  "front_on": {"at": [3, 2], "grid": ["KKKK", "KYYK"]}}}
 
-The body gives every side the same seam and surface, so corners always meet. A patch is a block of text rows laid on one
+The body gives every side the same seam and surface, so corners always meet, and a closed lid. "band": "brass" adds a line of
+a third material above the seam. A patch is a block of text rows laid on one
 face with its top left pixel at [x, y]; "." leaves the body showing. Patch names: front, back, left, right (as you face
 the front), sides (left and right), top, bottom; add _on for the working state, which starts from the finished idle face.
 
@@ -149,7 +150,7 @@ ooooo..oooooo..o
 ----------------""",
 }
 LAYOUTS = {
-    "split": "upper body over a base of the lower material; the seam row is where the base starts (default 9)",
+    "split": "upper body over a base of the lower material; the seam row is where the base starts (default 12: a 75/25 split)",
     "cap": "a cap of the upper material, 3-4 rows, over a body of the lower one (seam default 4)",
     "plain": "one material all over, the upper one, on a one-row foot of the lower one",
     "posts": "corner posts, top rail and base rail of the lower material round panels of the upper one",
@@ -240,6 +241,8 @@ def draw_side(body, side):
             if not (low or post) and body["layout"] == "posts" and (y == 2 or x == 2):
                 step = -1                                   # the panel sits behind its posts
             code = tone(LOWER if low or post else UPPER, step)
+            if body["rivets"] and x in (2, 13) and y == 2 and code in UPPER + HALF[UPPER]:
+                code = UPPER[1]
             if body["band"] and y == seam - 1:
                 code = BAND[3 if x % 16 not in (0, 15) else 2]
             row.append(code)
@@ -261,18 +264,18 @@ def draw_end(body, top):
                 row.append(tone(UPPER, -1 if ring == 2 and (x == 2 or y == 2) else body["surface"][0][y][x]))
                 continue
             if ring == 0:
-                step = {"dark": 0, "light": 1, "none": 0}[body["edge"]] if top else 0
-            elif ring == 1 and top:
-                step = 1 if y == 1 or x == 1 else -1        # raised border: lit on the far edges, shaded on the near ones
+                step = {"dark": -1, "light": 1, "none": 0}[body["edge"]] if top else 0    # one plain rim, closed lid
             elif not top:
                 step = -2 if ring == 2 and (x == 2 or y == 2) else -1
+            if top and body["rivets"] and x in (2, 13) and y in (2, 13):
+                step = -1
             row.append(tone(codes, step))
         grid.append(row)
     return grid
 
 
 def read_body(spec):
-    body = {"layout": "split", "edge": "dark", "band": None, **spec}
+    body = {"layout": "split", "edge": "dark", "band": None, "rivets": False, **spec}
     if body["layout"] not in LAYOUTS:
         raise MachineError(f"unknown layout {body['layout']!r}; one of: {', '.join(LAYOUTS)}")
     if body["edge"] not in ("dark", "light", "none"):
@@ -280,7 +283,7 @@ def read_body(spec):
     for part in ("upper", "lower"):
         if part not in body:
             raise MachineError(f"the body needs a material for {part!r}")
-    seam = body.setdefault("seam", {"cap": 4, "plain": 15, "posts": 12}.get(body["layout"], 9))
+    seam = body.setdefault("seam", {"cap": 4, "plain": 15, "posts": 12}.get(body["layout"], 12))
     if not isinstance(seam, int) or not 3 <= seam <= 15:
         raise MachineError(f"seam {seam!r} has to be a row from 3 to 15")
     upper, lower = (material(body[p], body.get("surface") if isinstance(body[p], list) else None) for p in ("upper", "lower"))

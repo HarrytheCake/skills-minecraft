@@ -8,27 +8,29 @@ How to draw a cube block that looks good in a world: machines, natural ground, a
 
 **Cube or model?** If those parts stick out, are round, or are open inside, build a [model](SKILL.md#block-and-item-models) with them as its biggest shapes. Check it first as plain coloured boxes: it should be recognisable before it has a texture. Draw a cube when the thing really is a box (a terminal, an oven, a crate) or a mass of material. Shading can paint a shallow recess, not a basin you look into from the side.
 
-**The cover test.** Hide what the block holds or makes: the beans, the ore, the fire. Built-in parts, such as heating coils, stay. If the rest could be any furnace, the design isn't there yet. Go back to the parts, not to the contents.
+**The cover test.** Hide what the block holds or makes: the beans, the ore, the fire. Built-in parts, such as rollers, stay. If the rest could be any furnace, the design isn't there yet. Go back to the parts, not to the contents.
 
 ## Machines and devices
 
 For a machine drawn as a cube: a good one is a **plain, well-made box with one interesting face**. Work in this order; the plain box comes first because it covers most of what players see.
 
-1. **Choose two body materials and one opening.** Write: "a [material] body on a [material] base, and the [opening] shows [one part of this machine]". Show the part that tells it from other machines (rollers, a blade, heating coils), at the size of the opening; fire or a heap of goods alone could be anyone's. Leave the rest of the real machine out.
+1. **Choose two body materials and one opening.** Write: "a [material] body on a [material] base, and the [opening] shows [one part of this machine]". Show the part that tells it from other machines (rollers, a blade, a screen), at the size of the opening. Leave the rest of the real machine out. For a machine that many mods have, such as an electric furnace, players already know the form: a plain metal box with a dark mouth, a hood or an oven door, that glows when it works. Follow it, with the works hidden inside, and let the materials and the small status lights make it yours.
 2. **Build the empty box** with [`scripts/machine_block.py`](scripts/machine_block.py): one small file gives the materials and layout, and the script draws six matching faces with seam, edges and surface done.
 
    ```json
-   {"body": {"layout": "split", "upper": "pale steel", "lower": "iron", "seam": 11},
-    "palette": {"K": "#121317", "G": "#8b9096", "O": "#e0661c", "Y": "#ffc04a"},
-    "patches": {"front":    {"at": [3, 3], "grid": ["KKKKKKKKKK", "KGGGGGGGGK", "KKKKKKKKGK"]},
-                "front_on": {"at": [3, 3], "grid": ["KKKKKKKKKK", "KYYYYYYYYK", "KKKKKKKKYK"]}}}
+   {"body": {"layout": "split", "upper": "pale steel", "lower": "iron", "seam": 12, "rivets": true},
+    "palette": {"K": "#101114", "L": "#24272d", "R": "#8a2612", "O": "#d9591a", "Y": "#ffa733"},
+    "patches": {"front":    {"at": [3, 3], "grid": ["aaaaaaaaaa", "aKKKKKKKKd", "aKKKKKKKKd", "aKKKKKKKKd",
+                                                    "aKKKKKKKKd", "aKLLLLLLKd", "aLLLLLLLLd", "eeeeeeeeee"]},
+                "front_on": {"at": [3, 3], "grid": ["aaaaaaaaaa", "aRRRRRRRRd", "aRRRROORRd", "aRROOOORRd",
+                                                    "aROOYOOORd", "aROYYYYOOd", "aOYYYYYYOd", "eeeeeeeeee"]}}}
    ```
 
    `--list` shows the materials and layouts, and the script's own text explains the rest. Write three or four files with different materials, put them in one picture (`machine_block.py a.json b.json c.json --out compare.png`) and pick the best. For a mod of your own, keep one body and change only the openings.
-3. **Judge the empty box.** If it wouldn't look good in a wall, change the materials now; a mechanism won't rescue it. Drawing the body by hand is fine too: give each material a large area, let them meet at a seam on the same row all the way round, and make the outer pixel one step from its own material.
-4. **Open the front**, as the `front` patch. One dark shape, 9–14 pixels wide and 7–14 tall with its rim, so a quarter to three quarters of the face. What's inside is cut off by the rim, as if the machine went on behind the wall, and in the idle state is darker than the body. Make the surround uneven, with a heavy lintel or a wide sill: a dark rectangle in an even border with lamps below is a television. A bent line such as a coil can turn into a letter, so read it aloud. Small parts (buttons, a vent, a lamp) sit in one group, usually on the base.
-5. **Keep the other sides quiet.** At most a vent, a hatch or a socket, in the body's own colours. The top may carry one hole, grid or lid, clearly calmer than the front.
-6. **Working state**, as the `front_on` patch: change only the opening, its rim where the light falls, and one group of lamps. The top's hole may glow too. The idle face still has to look finished without it.
+3. **Judge the empty box.** If it wouldn't look good in a wall, change the materials now; a mechanism won't rescue it. A body of about three quarters one material over a quarter of the other, which is also the underside, is a safe start. Drawing it by hand is fine too: let the materials meet at a seam on the same row all the way round, and make the outer pixel one step from its own material.
+4. **Open the front**, as the `front` patch. One dark shape, 9–14 pixels wide and 7–14 tall with its rim, so a quarter to three quarters of the face. What's inside is cut off by the rim, as if the machine went on behind the wall, and in the idle state is darker than the body. Make the surround uneven, with a heavy lintel or a wide sill: a dark rectangle in an even border with lamps below is a television. A bent line such as a coil or pipe can turn into a letter. Small parts (buttons, a vent, a lamp) sit in one group, usually on the base.
+5. **Keep the other sides quiet.** Plain is good; at most a vent, a hatch or a socket, in the body's own colours. The top is a closed lid with one plain rim. Open it only for a machine that is filled from above, with a clean hole that nothing crosses.
+6. **Working state**, as the `front_on` patch: change only the opening, its rim where the light falls, and the lamps. A status light that is a line stays one unbroken line when lit; a row of dots looks like damage. The idle face still has to look finished without it.
 
 ## Surface
 
