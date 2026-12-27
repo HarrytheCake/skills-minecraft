@@ -123,7 +123,7 @@ class Patches(unittest.TestCase):
 
     def test_the_example_machines_build_without_notes(self):
         files = sorted((SCRIPTS.parent / "examples").glob("*.json"))
-        self.assertEqual(len(files), 4)
+        self.assertEqual(len(files), 5)
         for f in files:
             faces, on = machine_block.split_states(machine_block.build(json.loads(f.read_text(encoding="utf-8"))))
             self.assertIsNotNone(on)
