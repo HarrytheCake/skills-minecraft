@@ -345,11 +345,24 @@ def build(data):
         if name + "_on" in patches:
             for f in targets:
                 faces[f + "_on"] = lay(faces[f], patches[name + "_on"], codes, name + "_on")
-    lay_layers(faces, data.get("layers", {}), patches, codes)
+    lay_layers(faces, data.get("layers", {}), patches, codes, known_steps(body["codes"]))
     return faces
 
 
-def lay_layers(faces, stacks, patches, codes):
+def known_steps(codes):
+    """The place, 0 to 4, of every colour of this body and of the listed materials; half steps for g, f, G and F."""
+    steps = {}
+    for letters in (UPPER, LOWER, BAND):
+        for i, c in enumerate(letters + HALF.get(letters, "")):
+            if c in codes:
+                steps.setdefault(codes[c], i if i < 5 else i - 3.5)
+    for _, ramp in MATERIALS.values():
+        for i, text in enumerate(ramp.split()):
+            steps.setdefault(colour(text), i)
+    return steps
+
+
+def lay_layers(faces, stacks, patches, codes, steps):
     """Lay each face's layers over its body, and add <face>_on when a layer belongs to one state only."""
     for name in stacks:
         if name not in TARGETS:
@@ -365,7 +378,7 @@ def lay_layers(faces, stacks, patches, codes):
     for name, targets in TARGETS.items():
         if name not in stacks:
             continue
-        stack = Stack(stacks[name], name, pick, lambda spec: material(spec)[0])
+        stack = Stack(stacks[name], name, pick, lambda spec: material(spec)[0], steps)
         for f in targets:
             if f in patched:
                 raise MachineError(f"{name} has layers, and the patch {patched[f]!r} draws on the same face; make the patch a layer")

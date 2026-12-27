@@ -143,7 +143,8 @@ The author found generated machine blocks poor (a gear press got 1–2 out of 10
 
 - All drawings came from one strong model (Opus 5.6). Whether the builder helps a weaker model is untested; the author asked to hold that run.
 - ✅ Crusher redrawn and shipped as an example of a mechanism. The author's point: a part belongs on the face where the machine's shape would show it.
-- ✅ Layers and masks for `machine_block.py` (`face_layers.py`), the author's idea: masks for one layer, or as a layer over everything under it, with recolour, gradient, shade, cut and opacity, and seeded stone, dirt, sand and cobble from one colour. Patches still work. ⬜ Try it with a fresh agent.
+- ✅ Layers and masks for `machine_block.py` (`face_layers.py`), the author's idea: masks for one layer, or as a layer over everything under it, with recolour, gradient, shade, cut and opacity, and ten seeded block surfaces from one colour (`block_styles.py`). The author liked only the cobble of the first four, which were stamped rectangles; the others are now grown patches, not rated yet. Patches still work. ⬜ Try it with a fresh agent.
+- ⬜ From a look at other layered texture tools: shading in steps along a material's own colours, masks for a shape's lit and dark edges, seeded patches for rust and moss, and a reviewer who sees only the picture. Moonlight's licence forbids reimplementing it, so work without its source.
 - ⬜ `machine_block.py` comparison picture: larger cubes, flat fronts, busy values, no empty row without a working state.
 - ⬜ A preview for block models. The roaster needed one, and the shipped preview shows cubes only.
 - ⬜ Style files redone from looking at open art, one mod at a time, starting with Mekanism, once the block guide holds up. `tech.md` still says not to colour a casing, which the guide allows.

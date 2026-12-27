@@ -45,7 +45,7 @@ When a face has several parts, give each its own layer instead of drawing them a
   {"name": "shadow", "shade": -40, "mask": [{"layer": "hole"}, {"layer": "frame", "shift": [0, 1]}]}]}
 ```
 
-- The list runs from bottom to top. `recolor`, `gradient`, `shade`, `mask` and `opacity` on a layer that draws change that layer only.
+- The list runs from bottom to top. `recolor`, `style`, `gradient`, `shade`, `mask` and `opacity` on a layer that draws change that layer only.
 - A layer that draws nothing is a mask layer: it changes everything under it, inside its mask. Use one for new paint, dirt toward the ground, a shadow, or `cut` to show the bare body again. It doesn't reach the layers above it, so its place in the list matters.
 - Keep to about five layers a face, gradients to 3 or 4 steps, and opacity for a thin film such as dust. Many soft steps blur 16×16 art.
 - A mask layer on the body goes under `"around"` (all four sides) or `"all"`, or the corners stop meeting.
@@ -77,7 +77,13 @@ A flat fill looks like plastic, and random speckle looks like noise. Between the
 
 The wall matters more than the tile. Start with the material's own mark, spread it unevenly, and let some marks run off one edge and return on the opposite one.
 
-For a first version, `machine_block.py` can grow stone, dirt, sand or cobble from one plain colour: `"layers": {"all": [{"fill": "#86603f", "noise": {"kind": "dirt", "seed": 3}}]}`. The same seed always gives the same pixels. Try several seeds, look at the wall, keep the best one or two and correct them by hand; a few good seeds also make the random variants. Add `"recolor": "deep stone"` for a material's own colours.
+For a first version, turn one plain colour into a surface with [`scripts/block_styles.py`](scripts/block_styles.py): stone, deepslate, dirt, sand, gravel, cobblestone, stone bricks, bricks, planks or netherrack, on any colour.
+
+```
+python scripts/block_styles.py "stone bricks" --color "#7a4fa8" --seed 3 --out tile.png
+```
+
+The same seed always gives the same pixels. Try three or four, look at each in a wall, keep the best and correct it by hand; two good seeds also make the random variants. In a machine file it is a layer: `{"fill": "#7a4fa8", "style": "stone bricks"}`, or `{"fill": "netherrack"}` for the usual colour. The styles are a start, not a finished block: a block of your own still needs its own mark from the table.
 
 | Block | Its mark |
 |---|---|
