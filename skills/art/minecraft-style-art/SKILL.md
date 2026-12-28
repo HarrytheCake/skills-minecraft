@@ -60,7 +60,7 @@ Write the sprite as a palette and one text row per pixel row; [DRAW-GRID.md](DRA
 
 ### Block textures
 
-Follow [Blocks](BLOCKS.md): it has example sheets, the order to draw in, and [`scripts/preview_block.py`](scripts/preview_block.py), which shows the whole block, front and back, as a cube and as a wall.
+Follow [Blocks](BLOCKS.md).
 
 ### Block and item models
 
@@ -92,7 +92,7 @@ Work from what you see at real size. Fix one thing, then compare both versions a
 | A visible checkerboard | **Dithering** over a wide area or on a small sprite | Use a middle step, or keep the pattern to a short, rough patch |
 | A wobbly line or curve | Uneven step lengths | Keep runs equal on a line; on a curve let them grow or shrink steadily |
 | One part looks finer than the rest | Mixed texel sizes, or detail added while zoomed in | Redraw it at the native grid, or leave it out |
-| A speck that belongs to nothing | **Stray pixel:** its colour is in none of its neighbours' ramps, or it is cut off from the silhouette. A lone lighter or darker step of a neighbour's ramp (glint, shading step) is fine | Recolour it to a step beside it, join it to the form or remove it. Keep a deliberate one-pixel detail (gem, dial mark, vein tip) |
+| A speck that belongs to nothing | **Stray pixel:** its colour is in none of its neighbours' ramps, or it is cut off. A glint or shading step is fine | Recolour it to a step beside it, join it to the form or remove it. Keep a deliberate one-pixel detail (gem, dial mark, vein tip) |
 | It fades in the slot | Rim close to `#8b8b8b` | Darken the rim or shift its hue |
 
 ## 4. Automatic check
@@ -104,11 +104,10 @@ python scripts/check_texture.py <file.png | folder> --preview <out folder>    # 
 ```
 
 - **ERR** lines break in game (wrong size, an animation strip without its `.png.mcmeta`, unreadable file): fix them.
-- **WARN** lines mean the texture is outside what 95% of vanilla 1.21.1 textures of that kind do: semi-transparent pixels, too many or near-duplicate colours, noise, light not from the top-left, stray pixels (listed by x, y). Look at each one. Some are right on purpose (glass is translucent). Strays are estimated from hue, so a gem or vein tip shows up too. In one reviewer's blind ratings of original sprites, strays didn't separate accepted from rejected sprites. That makes the check a pointer to look, not a quality score *(unchecked)*.
-- **INFO** shows the palette from dark to light, to check the ramps.
+- **WARN** lines mean the texture is outside what 95% of vanilla 1.21.1 textures of that kind do: semi-transparent pixels, too many or near-duplicate colours, noise, light not from the top-left, stray pixels (listed by x, y). No WARN doesn't mean typical: the colour limit is 32 for items and 48 for blocks, light is checked only on items, and near-duplicate colours only on items and entities. Look at each WARN. Some are right on purpose (glass is translucent). Strays are estimated from hue, so a gem or vein tip shows up too. In one reviewer's blind ratings of original sprites, strays didn't separate accepted from rejected sprites. That makes the check a pointer to look, not a quality score *(unchecked)*.
 - Open the previews: `<name>.x8.png` (scaled up) and, for blocks, `<name>.3x3.png` (the 3×3 wall).
 
-Compare the draft at game size with the brief and any references. Can you still recognize the subject and distinguish its materials? If a key feature is lost, change the shape or shading, rerun the check and compare the two drafts at the same size. Report any context you couldn't check. A clean file alone doesn't establish a visual match.
+A clean file alone doesn't show that it looks right. Report any context you couldn't check.
 
 ## 5. Done
 
