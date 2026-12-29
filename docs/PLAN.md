@@ -431,4 +431,7 @@ The [Create rehearsal](#rehearsal-a-create-add-on-end-to-end-mc-modding-0190) ex
 
 ## Phase 3: MCP game bridge (only if the dev-client loop is the slow part)
 
-A dev-only mod + local MCP server: `start_client`, `run_command`, `screenshot`, `read_chat`, `wait_for_log`, `open_screen`, `stop_client` against one running dev client. Decide after phase 2, from how much time restart-per-check self-tests cost. Fabric 1.20.4 first.
+- ✅ Built in its own repository, [cake-minecraft-mcp](https://github.com/HarrytheCake/cake-minecraft-mcp): a Java agent and a local MCP server for dev clients, Minecraft 1.12 and newer. Reason: a script can't keep a game open between two questions.
+- ✅ [Compared on three real checks](https://github.com/HarrytheCake/cake-minecraft-mcp/blob/main/docs/results/step-4.md) (2026-12-28): 3 game starts instead of 4, no test code in the mod, the same problems found, but 471 s instead of 369 s. So it's for exploring, and self-tests stay the repeatable evidence.
+- ✅ [`mc-game-bridge`](../skills/beta/mc-game-bridge/SKILL.md) (beta): when to use the bridge, setup, how to check a result, what to do without it, and [KubeJS tests](../skills/beta/mc-game-bridge/KUBEJS.md).
+- ⬜ See it fire on its own in a fresh session, and use it in projects of others before it leaves beta.
