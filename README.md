@@ -3,8 +3,8 @@
 <!-- AUTO:badges:start -->
 
 [![Checks on main](https://github.com/HarrytheCake/skills-minecraft/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/HarrytheCake/skills-minecraft/actions/workflows/check.yml)
-[![Lite: 29 skills](https://img.shields.io/badge/Lite-29%20skills-216e4e)](#lite)
-[![Full: 37 skills](https://img.shields.io/badge/Full-37%20skills-5145a5)](#full)
+[![Lite: 30 skills](https://img.shields.io/badge/Lite-30%20skills-216e4e)](#lite)
+[![Full: 38 skills](https://img.shields.io/badge/Full-38%20skills-5145a5)](#full)
 [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-40536b)](LICENSE)
 
 <!-- AUTO:badges:end -->
@@ -19,14 +19,26 @@ Give your coding agent a way to check a Minecraft project before it changes it. 
 
 *Agents made these while we built the [art skill](#art): items drawn pixel by pixel, and machines shown idle and working.*
 
+## New to modding?
+
+You need no code and no modding knowledge. Open [Claude Code](https://code.claude.com/docs/en/overview) and paste this, with your own idea at the end:
+
+```text
+Install the Minecraft skills from https://github.com/HarrytheCake/skills-minecraft as its README says.
+Then don't wait for a restart: read the mc-first-mod skill from it and follow it with me.
+I have never made a mod. My idea: a magic mod
+```
+
+Your agent asks a few simple questions, tells you what it wants to install, and builds a first small version that you try in the game. Already installed? Then “I want to make a magic mod” is enough. To come back later, say “continue my first mod”.
+
 ## Choose a profile
 
 <!-- AUTO:profiles:start -->
 
 | Profile | Plugins in this checkout | Skills | Of which beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.23.1](.claude-plugin/plugin.json) | 29 | 13 |
-| **Full** | [`mc-modding` 0.23.1](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 37 | 21 |
+| **Lite** | [`mc-modding` 0.24.0](.claude-plugin/plugin.json) | 30 | 14 |
+| **Full** | [`mc-modding` 0.24.0](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 38 | 22 |
 
 <!-- AUTO:profiles:end -->
 
@@ -225,6 +237,7 @@ Included in both profiles. These skills are still evolving or apply beyond Minec
 | Skill | Use it when |
 |---|---|
 | [`mc-workflow`](skills/beta/mc-workflow/SKILL.md) | Coordinating release preparation, resuming interrupted work and checking which artifacts need to be rebuilt |
+| [`mc-first-mod`](skills/beta/mc-first-mod/SKILL.md) | Turning a vague idea into a first working mod with someone who never made one |
 | [`mc-environment`](skills/beta/mc-environment/SKILL.md) | Finding standard and portable instances, checking Java and Gradle pins, and budgeting downloads and disk space |
 | [`mc-scaffold`](skills/beta/mc-scaffold/SKILL.md) | Selecting a compatible add-on host and checking packaged dependencies, or starting a standalone Fabric Java mod |
 | [`mc-release`](skills/beta/mc-release/SKILL.md) | Preparing a first release and checking a tested single-target Fabric jar, or a Forge or NeoForge add-on with its tested host, against saved GitHub or Modrinth listings and a separate download |

@@ -3,8 +3,8 @@
 <!-- AUTO:badges:start -->
 
 [![主分支检查](https://github.com/HarrytheCake/skills-minecraft/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/HarrytheCake/skills-minecraft/actions/workflows/check.yml)
-[![Lite: 29 项技能](https://img.shields.io/badge/Lite-29%20skills-216e4e)](#lite)
-[![Full: 37 项技能](https://img.shields.io/badge/Full-37%20skills-5145a5)](#full)
+[![Lite: 30 项技能](https://img.shields.io/badge/Lite-30%20skills-216e4e)](#lite)
+[![Full: 38 项技能](https://img.shields.io/badge/Full-38%20skills-5145a5)](#full)
 [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-40536b)](LICENSE)
 
 <!-- AUTO:badges:end -->
@@ -19,14 +19,26 @@
 
 *开发[美术技能](#art美术)期间由智能体制作：物品为逐像素绘制，机器分别展示待机和工作状态。*
 
+## 第一次做模组？
+
+不需要会写代码，也不需要了解模组开发。打开 [Claude Code](https://code.claude.com/docs/en/overview)，粘贴下面这段话，把最后的想法换成你自己的：
+
+```text
+按照 https://github.com/HarrytheCake/skills-minecraft 的 README 安装里面的 Minecraft 技能。
+装好后不用等重启，直接阅读其中的 mc-first-mod 技能，带着我一步步做。
+我从来没做过模组。我的想法：做一个魔法模组
+```
+
+智能体会先问几个简单的问题，再告诉你需要安装什么，然后做出一个可以在游戏里试玩的小版本。已经装过这些技能的话，直接说“我想做一个魔法模组”就行。以后想接着做，说“继续做我的第一个模组”。
+
 ## 选择版本
 
 <!-- AUTO:profiles:start -->
 
 | 版本 | 当前代码中的插件 | 技能总数 | 其中 Beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.23.1](.claude-plugin/plugin.json) | 29 | 13 |
-| **Full** | [`mc-modding` 0.23.1](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 37 | 21 |
+| **Lite** | [`mc-modding` 0.24.0](.claude-plugin/plugin.json) | 30 | 14 |
+| **Full** | [`mc-modding` 0.24.0](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 38 | 22 |
 
 <!-- AUTO:profiles:end -->
 
@@ -225,6 +237,7 @@ Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpococ
 | 技能 | 什么时候用 |
 |---|---|
 | [`mc-workflow`](skills/beta/mc-workflow/SKILL.md) | 协调发布准备、从中断处恢复，检查哪些产物需要重新构建 |
+| [`mc-first-mod`](skills/beta/mc-first-mod/SKILL.md) | 带从没做过模组的人，把一个模糊的想法变成第一个能玩的模组 |
 | [`mc-environment`](skills/beta/mc-environment/SKILL.md) | 查找标准安装和便携版实例，核对 Java 和 Gradle 版本要求，估算下载量与磁盘占用 |
 | [`mc-scaffold`](skills/beta/mc-scaffold/SKILL.md) | 为附属模组选择兼容的前置版本并核对成品依赖，或生成独立的 Fabric Java 项目 |
 | [`mc-release`](skills/beta/mc-release/SKILL.md) | 筹备首次发布，用已测试的单版本 Fabric jar，或连同已测试前置模组的 Forge / NeoForge 附属模组，核对 GitHub 或 Modrinth 发布记录快照和独立下载的文件 |
