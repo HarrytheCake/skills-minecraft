@@ -231,7 +231,7 @@ Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpococ
 | [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | 在不同界面尺寸和语言下设计屏幕、菜单和 HUD |
 | [`mc-sides`](skills/beta/mc-sides/SKILL.md) | 检查客户端专用代码、网络通信，以及模组和整合包的端标记 |
 | [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | 按加载器选择 JUnit、无界面 GameTest 或客户端测试并接入 CI |
-| [`mc-game-bridge`](skills/beta/mc-game-bridge/SKILL.md) | 借助可选的 [cake-minecraft-mcp](https://github.com/HarrytheCake/cake-minecraft-mcp) 服务器，在运行中的开发客户端里试用功能、点击界面或测试 KubeJS 脚本 |
+| [`mc-game-bridge`](skills/beta/mc-game-bridge/SKILL.md) | 借助可选的 [cake-minecraft-mcp](https://github.com/HarrytheCake/cake-minecraft-mcp) MCP 服务，在运行中的开发客户端里试用功能、点击界面或测试 KubeJS 脚本 |
 | [`mc-datagen`](skills/beta/mc-datagen/SKILL.md) | 用代码生成模型、战利品表、配方、标签和语言文件，并让生成结果和代码保持一致 |
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | 编写项目 README 和模组发布页，添加 GitHub 徽章、自动更新兼容性表，检查本地链接及翻译 |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | 导出 packwiz `.mrpack`，与正在使用的实例比对，避免漏掉游戏内修改的任务和配置，测试发布凭据并核对已发布的整合包 |

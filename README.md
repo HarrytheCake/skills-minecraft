@@ -231,7 +231,7 @@ Included in both profiles. These skills are still evolving or apply beyond Minec
 | [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | Laying out screens, menus and HUDs across GUI scales and languages |
 | [`mc-sides`](skills/beta/mc-sides/SKILL.md) | Checking client-only code, network assumptions and side declarations in jars and packs |
 | [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | Choosing JUnit, headless GameTests or client tests for a loader and wiring them into CI |
-| [`mc-game-bridge`](skills/beta/mc-game-bridge/SKILL.md) | Trying a feature, clicking through a screen or testing KubeJS scripts in a running dev client, with the optional [cake-minecraft-mcp](https://github.com/HarrytheCake/cake-minecraft-mcp) server |
+| [`mc-game-bridge`](skills/beta/mc-game-bridge/SKILL.md) | Trying a feature, clicking through a screen or testing KubeJS scripts in a running dev client, with the optional [cake-minecraft-mcp](https://github.com/HarrytheCake/cake-minecraft-mcp) MCP server |
 | [`mc-datagen`](skills/beta/mc-datagen/SKILL.md) | Generating models, loot tables, recipes, tags and lang from code, and keeping the output in step with it |
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | Writing READMEs and mod listings, adding GitHub badges, refreshing compatibility tables and checking local links across translations |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | Exporting a packwiz `.mrpack`, comparing it with the live instance so in-game quest and config edits aren't left out, testing credentials and verifying a published pack |

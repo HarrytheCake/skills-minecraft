@@ -431,7 +431,8 @@ The [Create rehearsal](#rehearsal-a-create-add-on-end-to-end-mc-modding-0190) ex
 
 ## Phase 3: MCP game bridge (only if the dev-client loop is the slow part)
 
-- ✅ Built in its own repository, [cake-minecraft-mcp](https://github.com/HarrytheCake/cake-minecraft-mcp): a Java agent and a local MCP server for dev clients, Minecraft 1.12 and newer. Reason: a script can't keep a game open between two questions.
-- ✅ [Compared on three real checks](https://github.com/HarrytheCake/cake-minecraft-mcp/blob/main/docs/results/step-4.md) (2026-12-28): 3 game starts instead of 4, no test code in the mod, the same problems found, but 471 s instead of 369 s. So it's for exploring, and self-tests stay the repeatable evidence.
+- ✅ Built in its own repository, [cake-minecraft-mcp](https://github.com/HarrytheCake/cake-minecraft-mcp): a Java agent and a local MCP server for dev clients, Minecraft 1.12–1.12.2, 1.19.3–1.21.5 and 26.2–26.4.1. Reason: a script can't keep a game open between two questions.
+- ✅ [Compared on three real checks](https://github.com/HarrytheCake/cake-minecraft-mcp/blob/main/docs/results/step-4.md) (2026-12-28): 3 game starts instead of 4 (5 against 4 with the false starts of both), no test code in the mod, the same problems found, but 471 s instead of 369 s. So it's for exploring, and self-tests stay the repeatable evidence.
 - ✅ [`mc-game-bridge`](../skills/beta/mc-game-bridge/SKILL.md) (beta): when to use the bridge, setup, how to check a result, what to do without it, and [KubeJS tests](../skills/beta/mc-game-bridge/KUBEJS.md).
-- ⬜ See it fire on its own in a fresh session, and use it in projects of others before it leaves beta.
+- ✅ Two fresh sessions picked it by themselves for a KubeJS change that didn't name it (2026-12-28). With the bridge: both changes proven in the game, including that sneaking with an item in the hand skips the block. Without it: the changes made and clearly reported as untested. One run each, so no more than a first sign.
+- ⬜ Use it in projects of others before it leaves beta.
