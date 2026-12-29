@@ -436,3 +436,15 @@ The [Create rehearsal](#rehearsal-a-create-add-on-end-to-end-mc-modding-0190) ex
 - ✅ [`mc-game-bridge`](../skills/beta/mc-game-bridge/SKILL.md) (beta): when to use the bridge, setup, how to check a result, what to do without it, and [KubeJS tests](../skills/beta/mc-game-bridge/KUBEJS.md).
 - ✅ Two fresh sessions picked it by themselves for a KubeJS change that didn't name it (2026-12-28). With the bridge: both changes proven in the game, including that sneaking with an item in the hand skips the block. Without it: the changes made and clearly reported as untested. One run each, so no more than a first sign.
 - ⬜ Use it in projects of others before it leaves beta.
+
+## A first mod for newcomers (0.24.0, 2026-12-29)
+
+The author wants people without any knowledge of code or modding to paste one prompt, or install the plugin, and get the full experience. `mc-first-mod` is one skill instead of a mode: a mode would have to be known to every other skill.
+
+- ✅ Draft: up to five questions, one shopping list with one yes, a first game start that also makes the bridge's test world, `MY-MOD.md` to go on later. The README has the prompt to paste, in English and Chinese.
+- ✅ Discovery in fresh Claude Code sessions (Sonnet, only the skill tool, one run for each prompt): 7 newcomer prompts in English and Chinese started it, and 6 prompts of experienced modders went to other skills. 9 of these 13 ran before the last change to the description, which only changed the words for going on. "Continue my mod" went to `mc-workflow`, so the phrase is now "continue my first mod". One answer asked whether the player has Java Edition, which the draft had forgotten.
+- ✅ Released as a beta on the author's word, before the whole way was tried. The skill says so in its first message.
+- ⬜ The author tries the whole way in a fresh Windows without tools: paste the prompt, install, build, see the item in the game. Nothing after the first question has been tried.
+- ⬜ A real newcomer.
+- ⬜ An easier way to the bridge: today it needs a clone, a build, a profile and a restart of the agent. A released agent jar and a server that starts with one command would leave only the profile. Bundling it in a plugin needs a change of `SCOPE.md`, which says that an install starts no server.
+- ⬜ Bedrock players: the skill says that it can't help them. An add-on for Bedrock is out of scope for now.

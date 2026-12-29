@@ -1,6 +1,6 @@
 ---
 name: mc-scaffold
-description: Start a Minecraft mod from an idea or empty folder. Select a compatible host and starter for a required add-on, or scaffold a standalone Fabric Java mod.
+description: Create the project for a new Minecraft mod in an empty folder, once feature, version and loader are clear. Select a compatible host and starter for a required add-on, or scaffold a standalone Fabric Java mod.
 metadata:
   status: beta
 ---
