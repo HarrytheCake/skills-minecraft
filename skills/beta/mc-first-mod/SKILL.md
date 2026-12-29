@@ -7,7 +7,13 @@ metadata:
 
 # A first mod, for someone who never made one
 
-**Beta:** drafted on 2026-12-29, not yet tried with a real newcomer.
+**Beta:** the start was tried in fresh sessions. The setup, the build and the game part haven't been tried with a real newcomer yet.
+
+**Say so in your first message,** before the first question, in the user's language and about this short:
+
+> This guide is new and still in beta, so a step may go wrong. If it does, I'll try to fix it with you. Your own Minecraft worlds are not touched.
+
+If something in this guide itself was wrong, tell the user at the end that a report at <https://github.com/HarrytheCake/skills-minecraft/issues> helps, and offer to write it: what they asked, what happened, no names or paths. They post it, not you.
 
 The user has the idea and says yes or no; you do everything else. They judge what they **see in the game**, never code, logs or build files.
 

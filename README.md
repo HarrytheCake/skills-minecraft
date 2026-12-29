@@ -19,7 +19,7 @@ Give your coding agent a way to check a Minecraft project before it changes it. 
 
 *Agents made these while we built the [art skill](#art): items drawn pixel by pixel, and machines shown idle and working.*
 
-## New to modding?
+## New to modding? (beta)
 
 You need no code and no modding knowledge. Open [Claude Code](https://code.claude.com/docs/en/overview) and paste this, with your own idea at the end:
 
@@ -30,6 +30,8 @@ I have never made a mod. My idea: a magic mod
 ```
 
 Your agent asks a few simple questions, tells you what it wants to install, and builds a first small version that you try in the game. Already installed? Then “I want to make a magic mod” is enough. To come back later, say “continue my first mod”.
+
+**This is a beta.** We tested how it starts, not yet the whole way to a finished mod with a real beginner. Something went wrong? [Tell us](https://github.com/HarrytheCake/skills-minecraft/issues).
 
 ## Choose a profile
 
