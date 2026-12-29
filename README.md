@@ -3,8 +3,8 @@
 <!-- AUTO:badges:start -->
 
 [![Checks on main](https://github.com/HarrytheCake/skills-minecraft/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/HarrytheCake/skills-minecraft/actions/workflows/check.yml)
-[![Lite: 28 skills](https://img.shields.io/badge/Lite-28%20skills-216e4e)](#lite)
-[![Full: 36 skills](https://img.shields.io/badge/Full-36%20skills-5145a5)](#full)
+[![Lite: 29 skills](https://img.shields.io/badge/Lite-29%20skills-216e4e)](#lite)
+[![Full: 37 skills](https://img.shields.io/badge/Full-37%20skills-5145a5)](#full)
 [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-40536b)](LICENSE)
 
 <!-- AUTO:badges:end -->
@@ -25,8 +25,8 @@ Give your coding agent a way to check a Minecraft project before it changes it. 
 
 | Profile | Plugins in this checkout | Skills | Of which beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.22.3](.claude-plugin/plugin.json) | 28 | 12 |
-| **Full** | [`mc-modding` 0.22.3](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 36 | 20 |
+| **Lite** | [`mc-modding` 0.23.0](.claude-plugin/plugin.json) | 29 | 13 |
+| **Full** | [`mc-modding` 0.23.0](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 37 | 21 |
 
 <!-- AUTO:profiles:end -->
 
@@ -231,6 +231,7 @@ Included in both profiles. These skills are still evolving or apply beyond Minec
 | [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | Laying out screens, menus and HUDs across GUI scales and languages |
 | [`mc-sides`](skills/beta/mc-sides/SKILL.md) | Checking client-only code, network assumptions and side declarations in jars and packs |
 | [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | Choosing JUnit, headless GameTests or client tests for a loader and wiring them into CI |
+| [`mc-game-bridge`](skills/beta/mc-game-bridge/SKILL.md) | Trying a feature, clicking through a screen or testing KubeJS scripts in a running dev client, with the optional [cake-minecraft-mcp](https://github.com/HarrytheCake/cake-minecraft-mcp) MCP server |
 | [`mc-datagen`](skills/beta/mc-datagen/SKILL.md) | Generating models, loot tables, recipes, tags and lang from code, and keeping the output in step with it |
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | Writing READMEs and mod listings, adding GitHub badges, refreshing compatibility tables and checking local links across translations |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | Exporting a packwiz `.mrpack`, comparing it with the live instance so in-game quest and config edits aren't left out, testing credentials and verifying a published pack |

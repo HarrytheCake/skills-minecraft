@@ -42,6 +42,9 @@ Credits for material used:
   release tooling (same author, Apache-2.0). Publishing tools are named and linked, not copied: Kira-NT/mc-publish (MIT),
   modmuss50/mod-publish-plugin (MIT), modrinth/minotaur (LGPL-2.1), Darkhax/CurseForgeGradle (LGPL-2.1), packwiz (MIT).
   The .mrpack host allow-list is from Modrinth's format documentation.
+- skills/beta/mc-game-bridge: for HarrytheCake/cake-minecraft-mcp (same author, Apache-2.0,
+  https://github.com/HarrytheCake/cake-minecraft-mcp), linked, not included. Its KubeJS page is from our own runs of KubeJS
+  (LGPL-3.0, https://github.com/KubeJS-Mods/KubeJS) on 1.20.1 and 1.21.1; no text or code was copied.
 - skills/beta/mc-sides: loader behaviour and log messages were read from Fabric Loader, NeoForge FML and Forge
   fmlloader jars; metadata values from published mod jars' fabric.mod.json and mods.toml files; side fields from
   Modrinth's API. Facts only; no loader or mod code is included.

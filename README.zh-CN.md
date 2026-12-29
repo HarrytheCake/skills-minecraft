@@ -3,8 +3,8 @@
 <!-- AUTO:badges:start -->
 
 [![主分支检查](https://github.com/HarrytheCake/skills-minecraft/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/HarrytheCake/skills-minecraft/actions/workflows/check.yml)
-[![Lite: 28 项技能](https://img.shields.io/badge/Lite-28%20skills-216e4e)](#lite)
-[![Full: 36 项技能](https://img.shields.io/badge/Full-36%20skills-5145a5)](#full)
+[![Lite: 29 项技能](https://img.shields.io/badge/Lite-29%20skills-216e4e)](#lite)
+[![Full: 37 项技能](https://img.shields.io/badge/Full-37%20skills-5145a5)](#full)
 [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-40536b)](LICENSE)
 
 <!-- AUTO:badges:end -->
@@ -25,8 +25,8 @@
 
 | 版本 | 当前代码中的插件 | 技能总数 | 其中 Beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.22.3](.claude-plugin/plugin.json) | 28 | 12 |
-| **Full** | [`mc-modding` 0.22.3](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 36 | 20 |
+| **Lite** | [`mc-modding` 0.23.0](.claude-plugin/plugin.json) | 29 | 13 |
+| **Full** | [`mc-modding` 0.23.0](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 37 | 21 |
 
 <!-- AUTO:profiles:end -->
 
@@ -231,6 +231,7 @@ Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpococ
 | [`mc-gui-design`](skills/beta/mc-gui-design/SKILL.md) | 在不同界面尺寸和语言下设计屏幕、菜单和 HUD |
 | [`mc-sides`](skills/beta/mc-sides/SKILL.md) | 检查客户端专用代码、网络通信，以及模组和整合包的端标记 |
 | [`mc-gametest`](skills/beta/mc-gametest/SKILL.md) | 按加载器选择 JUnit、无界面 GameTest 或客户端测试并接入 CI |
+| [`mc-game-bridge`](skills/beta/mc-game-bridge/SKILL.md) | 借助可选的 [cake-minecraft-mcp](https://github.com/HarrytheCake/cake-minecraft-mcp) MCP 服务，在运行中的开发客户端里试用功能、点击界面或测试 KubeJS 脚本 |
 | [`mc-datagen`](skills/beta/mc-datagen/SKILL.md) | 用代码生成模型、战利品表、配方、标签和语言文件，并让生成结果和代码保持一致 |
 | [`mc-readme`](skills/beta/mc-readme/SKILL.md) | 编写项目 README 和模组发布页，添加 GitHub 徽章、自动更新兼容性表，检查本地链接及翻译 |
 | [`mc-pack-ci`](skills/beta/mc-pack-ci/SKILL.md) | 导出 packwiz `.mrpack`，与正在使用的实例比对，避免漏掉游戏内修改的任务和配置，测试发布凭据并核对已发布的整合包 |
