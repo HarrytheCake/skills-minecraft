@@ -39,8 +39,8 @@
 
 | 版本 | 当前代码中的插件 | 技能总数 | 其中 Beta |
 |---|---|---:|---:|
-| **Lite** | [`mc-modding` 0.24.0](.claude-plugin/plugin.json) | 30 | 14 |
-| **Full** | [`mc-modding` 0.24.0](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 38 | 22 |
+| **Lite** | [`mc-modding` 0.24.1](.claude-plugin/plugin.json) | 30 | 14 |
+| **Full** | [`mc-modding` 0.24.1](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 38 | 22 |
 
 <!-- AUTO:profiles:end -->
 
