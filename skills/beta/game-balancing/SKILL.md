@@ -9,14 +9,14 @@ metadata:
 
 > **Beta.** A general game-design skill, not written for Minecraft. For a mod, model the mod's own mechanics (drop rates, mob stats, progression, server economy) and apply the same steps; Minecraft-specific guidance may be added later.
 
-Help the user find and fix balance problems with numbers, and justify each
-change with evidence. Resources that ship with this skill:
+Resources that ship with this skill:
 
 - `scripts/balance_tools.py`: reusable formulas (standard library only).
-  Import it or run it from the command line (`python balance_tools.py -h`).
+  Import it for everything in the table below. Five quick checks also run from
+  the command line: `python scripts/balance_tools.py -h`.
 - `scripts/example_survival_upgrades.py`: a complete worked example (a
-  Frostpunk-like survival economy) that uses every simulation tool. Copy its
-  structure for the user's game.
+  Frostpunk-like survival economy) that uses most of the simulation tools. Copy
+  its structure for the user's game.
 - `references/research-findings.md`: what studies agree and disagree on, with
   DOIs. Read it before recommending difficulty targets, DDA, handicaps,
   learning-curve goals, randomness or monetization.
@@ -27,12 +27,8 @@ change with evidence. Resources that ship with this skill:
 
 Ask only what changes the analysis, and skip what the user already said:
 
-- **Kind of balance:** competitive between options (heroes, decks, factions,
-  weapons), difficulty against the player (single-player, PvE), between players
-  of unequal skill (handicaps, matchmaking), a resource economy (4X, RTS,
-  city-builder, survival: income, upkeep, shortages, snowballing),
-  incremental progression (idle games: cost curves, pacing, prestige), or the
-  learning curve (onboarding, mastery, depth).
+- **Kind of balance:** between options, difficulty against the game, unequal
+  players, resource economy, idle progression, or learning curve.
 - **Data available:** design spreadsheet (stats/costs), playtest results,
   telemetry (wins, deaths, reaction times, decisions, sessions), or nothing yet
   (theory-craft + simulation).
@@ -74,8 +70,7 @@ Ask only what changes the analysis, and skip what the user already said:
 | Live-service economy and monetization | `simulate_money_supply`, `steady_state_money_per_player`, `gini`, `spend_concentration`, `pay_to_win_check`, `grind_hours_equivalent` |
 | Charts (optional matplotlib) | `plot_series`, `plot_heatmap`, `plot_strategy_grid`; the example renders both with `--charts` |
 
-Compute with code, not by hand: load the user's data with pandas or csv, call
-the functions, and show the numbers. When the dataset is large, add charts.
+Compute with the functions and show the numbers.
 
 ## 3. Simulation workflow
 
@@ -115,12 +110,12 @@ Apply these when recommending changes (details and sources in the reference):
    with the skill gap. Prefer subtle, in-fiction help over explicit handicaps
    (explicit ones lowered self-esteem). Expect closer games, not reversed
    outcomes. Whether to disclose assistance is unresolved: let the user decide.
-4. **Don't make enemies optimal; give them breathing gaps and distinct roles.**
-   Near-optimal Pac-Man ghosts scored as less interesting than ghosts that
-   sometimes fail (Yannakakis & Hallam). Pac-Man's scatter/chase waves and the
-   L4D Director's relax phase both build rest into the pressure.
-5. **Never visibly throw the game.** An AI that eases off at the end to let
-   the player win was the least enjoyed.
+4. **Strong enemies aren't always interesting ones.** Near-optimal Pac-Man
+   ghosts scored as less interesting (one research line, Yannakakis & Hallam).
+   Breathing gaps and distinct roles are common ways out.
+5. **Never visibly throw the game.** In the one study we found (a
+   strategy game, read only as an abstract), an AI that eases off at the end to
+   let the player win was the least enjoyed.
 6. **Give players some control** over difficulty, ideally built into the game
    world and offered periodically.
 7. **Treat DDA as a modest gain**, and control for expectations in playtests:
@@ -132,14 +127,14 @@ Apply these when recommending changes (details and sources in the reference):
    so the best strategy and the right difficulty can change. Multiplayer
    usually can't pause freely, so check it apart from single-player.
 10. **Search for exploits before shipping, and flag fragile numbers.** Players
-    collectively out-search designers. A parameter with |elasticity| above ~2
-    will turn small patches into big swings.
+    collectively out-search designers. As a rule of thumb, a parameter
+    with |elasticity| above ~2 turns small patches into big swings.
 11. **Design for "easy to learn, hard to master" as two measurable targets:**
     a low floor (newcomers reach a satisfying result within a few sessions)
     and a high ceiling (scores keep rising late; a long skill chain where each
     step up in skill is still distinguishable). Difficulty modes can supply
-    the floor and the ceiling, but the best games have both in one mode.
-    Fit practice rates from data: learning curves differ by game and player.
+    the floor and the ceiling. Fit practice rates from data: learning curves
+    differ by game and player.
 12. **Make randomness feel fair, not just be fair.** Players read real
     streaks as rigged. Check streak odds with `streak_probability`; where
     streaks hurt (crits, drops), use pseudo-random distribution or pity, and
@@ -149,13 +144,15 @@ Apply these when recommending changes (details and sources in the reference):
     feel it will be found later; one that feels strong but isn't needs
     feedback, not nerfs.
 14. **Keep live economies stable and monetization honest.** Track a price
-    index and faucet/sink balance; only proportional sinks stop open-ended
+    index and faucet/sink balance. When faucets exceed the fixed sinks, only a
+    proportional sink (a share of money held or traded) stops open-ended
     inflation. Check pay-to-win at matched skill. Random paid rewards are
     linked to problem gambling: disclose odds, add pity, and flag heavy
     dependence on a few spenders as a risk, not a goal.
 15. **Offer assist options for access, separate from difficulty.** Slow
     motion, auto-pause and aim assist help players with slower reactions most
-    (see the time-mode results); let players choose them without penalty.
+    (try it with `time_modes` in the example; its numbers are invented). Let
+    players choose them without penalty.
 16. **Measure engagement directly** (replay, session length, churn after
     streaks) instead of assuming balance produces it.
 

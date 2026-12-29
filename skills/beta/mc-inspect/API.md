@@ -1,5 +1,7 @@
 # Inspect an add-on host without running it
 
+The inspector uses JDK `javap` and loader metadata. It was checked on [Create](https://github.com/Creators-of-Create/Create) and [Create Fabric](https://github.com/Fabricators-of-Create/Create).
+
 Use the host's **runtime** jar from the selected distribution. If you have no instance, locate a matching release through the publisher and check its provenance and licence before an authorized download. Keep it outside the project. Do not select by filename alone. A port may share the ID of a different implementation.
 
 1. **Find candidates.** From this skill folder run [the inspector](scripts/inspect_api.py):
