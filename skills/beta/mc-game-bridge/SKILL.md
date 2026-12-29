@@ -7,7 +7,7 @@ metadata:
 
 # Working in a live game
 
-**Beta:** the bridge passed a full session on five versions. This skill was tried in two fresh sessions of its author, not yet in projects of others.
+**Beta:** the bridge passed a full session on Forge, NeoForge and Fabric, from 1.12.2 to 26.4.1. This skill was tried in two fresh sessions of its author, not yet in projects of others.
 
 [cake-minecraft-mcp](https://github.com/HarrytheCake/cake-minecraft-mcp) starts a mod project's dev client and gives you tools to act in it. One game stays open, so each new question costs a tool call instead of a restart. The tool descriptions say how to call them; this page says when, and what they can't tell you.
 

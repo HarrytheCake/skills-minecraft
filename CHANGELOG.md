@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- `mc-modding` 0.23.1: `mc-game-bridge` covers `mc_play`, which plays a list of steps at the game's own speed: when to use it and what to check afterwards.
+- `mc-modding` 0.23.1: `mc-game-bridge` covers `mc_play`, which plays a list of steps at the game's own speed: when to use it and what to check afterwards. Its setup page has the new limits: Minecraft 1.16 and newer besides 1.12, and projects with Yarn's names.
 - `mc-modding` 0.23.0: new beta skill [`mc-game-bridge`](skills/beta/mc-game-bridge/SKILL.md) for working in a running dev client through [cake-minecraft-mcp](https://github.com/HarrytheCake/cake-minecraft-mcp), a separate, optional MCP server. It says when the bridge fits and when a repeatable test does, how to check what you see, and what to do without it. A [KubeJS page](skills/beta/mc-game-bridge/KUBEJS.md) covers editing scripts and testing them without a restart. Installing the skill sets up no server.
 - `mc-modding` 0.22.3: `game-balancing` says how thin the evidence is behind three of its rules, and its command-line example runs from the skill folder. `minecraft-style-art` says what a missing WARN doesn't prove. `mc-inspect` is shorter: the outside-agent steps moved to [their own page](skills/beta/mc-inspect/OUTSIDE-AGENT.md), read only when you want a written style description.
 - `minecraft-style-art` has a new [block guide](skills/art/minecraft-style-art/BLOCKS.md) for machines, natural ground and building blocks, with [example sheets](skills/art/minecraft-style-art/examples/CREDITS.md) of open-licensed art. `preview_block.py` shows a block from the front and back, unfolded, in a slot and as a wall, and prints how busy each face is.
