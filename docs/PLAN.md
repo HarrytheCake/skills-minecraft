@@ -446,5 +446,6 @@ The author wants people without any knowledge of code or modding to paste one pr
 - ✅ Released as a beta on the author's word, before the whole way was tried. The skill says so in its first message.
 - ⬜ The author tries the whole way in a fresh Windows without tools: paste the prompt, install, build, see the item in the game. Nothing after the first question has been tried.
 - ⬜ A real newcomer.
-- ⬜ An easier way to the bridge: today it needs a clone, a build, a profile and a restart of the agent. A released agent jar and a server that starts with one command would leave only the profile. Bundling it in a plugin needs a change of `SCOPE.md`, which says that an install starts no server.
+- ✅ An easier way to the bridge (0.24.1): its release v0.1.0 starts with one command. Left are a profile and one restart of the agent.
+- ⬜ Bundling the bridge in a plugin needs a change of `SCOPE.md`, which says that an install starts no server.
 - ⬜ Bedrock players: the skill says that it can't help them. An add-on for Bedrock is out of scope for now.

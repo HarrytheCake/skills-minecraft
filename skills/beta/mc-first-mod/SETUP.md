@@ -19,7 +19,7 @@ List only what is missing, with what it's for, its size and where it comes from.
 | Every Java mod | The JDK that this Minecraft version needs | `winget install --id EclipseAdoptium.Temurin.<major>.JDK -e` |
 | Save points | Git | `winget install --id Git.Git -e` |
 | Helper scripts, the bridge | uv, which also brings Python: `uv run --python 3.12 <script>` | `winget install --id astral-sh.uv -e` |
-| Seeing the game | The bridge, [below](#showing-it-in-the-game), and JDK 21 if its README has no ready-made agent jar | From its README |
+| Seeing the game | The bridge, [below](#showing-it-in-the-game): under 1 MB, and it needs uv | One command from its README |
 
 *(package names checked 2026-12-29)* On macOS and Linux use the system's usual package manager, or the publishers' own downloads. A new program is not on the `PATH` of a shell that is already open: call it by its full path instead of asking for a restart.
 
@@ -35,9 +35,8 @@ Never pay for, sign up for or sign in to anything here: none of it needs an acco
 
 [cake-minecraft-mcp](https://github.com/HarrytheCake/cake-minecraft-mcp) lets you use the mod in the running game and take pictures. For a newcomer it's the best proof there is, so put it on the shopping list **if** the PC runs Windows, has about 6 GB of memory free with the usual programs open, and the bridge knows the chosen version. Its README lists the versions. Otherwise leave it out: the user tries the mod by hand, with your steps.
 
-1. Clone it beside the mod, not into it, and get the agent jar as its README says.
-2. After step 3 of the skill, copy the world `Template` from the run folder's `saves` to `<home>/.cake-minecraft-mcp/worlds/<version>`.
-3. Write the profile from its `profiles/example.toml`, with that world. Leave `allowed_calls` and the `allow_…` settings alone.
-4. Register the server as the README says. Your agent reads it only when it starts again, so do this at a natural break: write the next step into `MY-MOD.md`, then ask the user to close and reopen the agent and type **continue my first mod**.
+1. After step 3 of the skill, copy the world `Template` from the run folder's `saves` to `<home>/.cake-minecraft-mcp/worlds/<version>`.
+2. Write the profile from [profiles/example.toml](https://github.com/HarrytheCake/cake-minecraft-mcp/blob/main/profiles/example.toml), with that world. Leave `allowed_calls` and the `allow_…` settings alone.
+3. Register the server with the one command in its README. Run the part from `uvx` on once with `--help` first, so that the download happens now and not while the agent starts. Your agent reads it only when it starts again, so do this at a natural break: write the next step into `MY-MOD.md`, then ask the user to close and reopen the agent and type **continue my first mod**.
 
 From then on follow `mc-game-bridge` if you have it. Pass `ignore_input: true`, so that the user can go on using the PC.
