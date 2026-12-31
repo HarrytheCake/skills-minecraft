@@ -40,7 +40,7 @@ Your agent asks a few simple questions, tells you what it wants to install, and 
 | Profile | Plugins in this checkout | Skills | Of which beta |
 |---|---|---:|---:|
 | **Lite** | [`mc-modding` 0.24.1](.claude-plugin/plugin.json) | 30 | 14 |
-| **Full** | [`mc-modding` 0.24.1](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 38 | 22 |
+| **Full** | [`mc-modding` 0.24.1](.claude-plugin/plugin.json) + [`mc-creator` 0.18.0](creator/.claude-plugin/plugin.json) | 38 | 22 |
 
 <!-- AUTO:profiles:end -->
 
@@ -264,7 +264,7 @@ Included in both profiles. These skills are still evolving or apply beyond Minec
 | [`mc-narration`](creator/skills/beta/mc-narration/SKILL.md) | Switching TTS models and CLI voices by profile, sampling a single line, timing voiceovers and mixing authorized game audio |
 | [`mc-thumbnail`](creator/skills/beta/mc-thumbnail/SKILL.md) | Making a cover and phone-size proof from a screenshot or video frame, with local typography and an optional approved background |
 | [`mc-video-review`](creator/skills/beta/mc-video-review/SKILL.md) | Checking the final MP4, audio, SRT, edit timing and cover; flagging suspicious intervals for playback and manual privacy review |
-| [`mc-social-publish`](creator/skills/beta/mc-social-publish/SKILL.md) | Reviewing one post per destination offline, then handing approved videos to AiToEarn MCP or submitting through Social-Auto-Upload |
+| [`mc-social-publish`](creator/skills/beta/mc-social-publish/SKILL.md) | Drafting YouTube and Bilibili videos, approving each upload, or using AiToEarn MCP and Social-Auto-Upload |
 
 ### Optional integrations and credits
 
@@ -275,7 +275,8 @@ Full works without connected accounts. None of the following projects is bundled
 - **Voice profiles:** [Switch models or audition a line](creator/skills/beta/mc-narration/VOICES.md) with FFmpeg Flite or a trusted local CLI. [nazdridoy/kokoro-tts](https://github.com/nazdridoy/kokoro-tts) and [OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl) informed the example arguments; their models are not bundled or tested here.
 - **Covers and review:** [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) draws titles, makes proofs and scans the final export. For optional backgrounds, [compare the candidates](docs/THUMBNAILS.md). [OpenMOSS/MOSS-Image](https://github.com/OpenMOSS/MOSS-Image) documents layout controls; [Comfy-Org workflow templates](https://github.com/Comfy-Org/workflow_templates) and [ComfyUI](https://github.com/Comfy-Org/ComfyUI) show local Krea 2 and MOSS workflows versus hosted GPT Image. No generator is installed.
 - **Connected publishing:** [yikart/AiToEarn](https://github.com/yikart/AiToEarn) provides the [regional MCP connection](creator/skills/beta/mc-social-publish/aitoearn.md). The local script reserves the job; the authorized agent checks channel capabilities and submits it.
-- **Local CLI:** [dreammis/social-auto-upload](https://github.com/dreammis/social-auto-upload) provides [the optional uploader](creator/skills/beta/mc-social-publish/SAU.md) for immediate public MP4 posts to Douyin, Xiaohongshu, Kuaishou and YouTube. Verify the account and final result separately. No Bilibili uploader is included.
+- **Video uploads:** [Draft separate descriptions and approve each destination](creator/skills/beta/mc-social-publish/VIDEO.md). YouTube uses the Data API. The [native Bilibili uploader](creator/skills/beta/mc-social-publish/BILIBILI.md) uses Open Platform OAuth, supports custom covers and checks moderation. The external [biliup](https://github.com/biliup/biliup) CLI supports private uploads. Private visibility was verified on YouTube and via biliup. Public posts and the native Bilibili route are not yet tested live.
+- **Local CLI:** [dreammis/social-auto-upload](https://github.com/dreammis/social-auto-upload) provides [the optional uploader](creator/skills/beta/mc-social-publish/SAU.md) for immediate public MP4 posts to Douyin, Xiaohongshu, Kuaishou and YouTube. Verify the account and final result separately. This route excludes Bilibili.
 
 ## Contributing
 
@@ -297,7 +298,7 @@ The starter targets [FabricMC/fabric-loader](https://github.com/FabricMC/fabric-
 
 Status badges use [GitHub Actions](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge) and [badges/shields](https://github.com/badges/shields). `mc-readme` reads release snapshots using the [Modrinth version schema](https://docs.modrinth.com/api/operations/getprojectversions/).
 
-The plugin layout follows [mattpocock/skills](https://github.com/mattpocock/skills). [sikadi233-hub/minecraft-dev](https://github.com/sikadi233-hub/minecraft-dev) and [mc-dev](https://github.com/sikadi233-hub/mc-dev) inspired the intake questions and version groupings. [biliup/biliup](https://github.com/biliup/biliup) informed the distinction between submission and publication; it is not a bundled provider.
+The plugin layout follows [mattpocock/skills](https://github.com/mattpocock/skills). [sikadi233-hub/minecraft-dev](https://github.com/sikadi233-hub/minecraft-dev) and [mc-dev](https://github.com/sikadi233-hub/mc-dev) inspired the intake questions and version groupings. [biliup/biliup](https://github.com/biliup/biliup) informed the distinction between submission and publication and is an optional external uploader; it is not bundled.
 
 The inventory item study tested [Pixagram’s Smart Downscaler](https://github.com/pixagram-blockchain/smart-downscaler) against ordinary resizing. The skills don't require or bundle it.
 

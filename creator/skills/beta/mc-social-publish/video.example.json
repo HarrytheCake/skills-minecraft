@@ -1,0 +1,29 @@
+{
+  "video": "showcase.mp4",
+  "release_url": "https://example.org/releases/2",
+  "youtube": {
+    "account": "UC0000000000000000000000",
+    "title": "Tank indicator | Minecraft mod showcase",
+    "summary": "Watch the indicator change as the tank fills.",
+    "highlights": ["Compare empty and full tanks", "Check the level from across the room"],
+    "credits": "Demo pack team",
+    "tags": ["Minecraft", "mod showcase"],
+    "category_id": "20",
+    "visibility": "private",
+    "made_for_kids": false,
+    "synthetic_media": false,
+    "notify_subscribers": false
+  },
+  "bilibili": {
+    "provider": "biliup",
+    "account": "123456789",
+    "title": "我的世界模组演示｜储罐液位一眼看清",
+    "summary": "从空罐到满罐，看看液位指示器如何变化。",
+    "highlights": ["对比空罐和满罐", "站在房间另一头查看液位"],
+    "credits": "示例整合包团队",
+    "tags": ["我的世界", "模组演示"],
+    "category_id": "17",
+    "visibility": "private",
+    "no_reprint": true
+  }
+}
