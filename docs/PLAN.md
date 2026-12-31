@@ -217,13 +217,24 @@ Keep the upstream projects as installation references. Neither development fork 
 - [Voice profiles](../creator/skills/beta/mc-narration/VOICES.md) separate the model and speaker from the edit. The exported Full skill rendered the same four-second cut with two local FFmpeg Flite voices. The audio differed; quality was not rated. Kokoro and Piper profiles are examples, not tested model integrations. A fresh Claude Code session selected `mc-narration` and suggested using isolated Python to compare one cue, exposing a sibling import failure now covered by the CLI tests.
 - [Thumbnail research](THUMBNAILS.md) compares local MOSS-Image and Krea 2 workflows with hosted GPT Image. Test against the same real screenshot with a separately typeset title before adding a generator.
 
-### Deferred Bilibili candidate: BiliUp (Full only, unchecked locally)
+### Optional Bilibili CLI (Full only, private upload verified)
 
-Consider the external [BiliUp CLI](https://github.com/biliup/biliup) for an operator-selected Bilibili adapter, not its recording service. It is not bundled or enabled. The [MIT licence](https://github.com/biliup/biliup/blob/master/LICENSE) and [README](https://github.com/biliup/biliup/blob/master/README.md) commercial-use warning conflict. Clarify that discrepancy before recommending commercial use.
+The [BiliUp CLI](https://github.com/biliup/biliup) remains a separate operator-selected option. The native uploader has no dependency on it. The [MIT licence](https://github.com/biliup/biliup/blob/master/LICENSE) and [README](https://github.com/biliup/biliup/blob/master/README.md) commercial-use warning conflict. Clarify that discrepancy before recommending commercial use.
 
 - Check the installed CLI's help and independently confirm the authenticated account. Keep the cookie file outside the repository, staging directory and logs. Use only footage the user is authorized to publish.
-- Before implementing delivery, extend the approved preview to cover Bilibili-specific metadata (title, category, tags, rights/source, cover and parts). Reject an unsupported audience or schedule instead of substituting a default.
-- The [uploader source](https://github.com/biliup/biliup/blob/master/crates/biliup-cli/src/uploader.rs) distinguishes transfer checkpoints from archive status. Submission isn't publication. Reconcile against the correct account's submissions, save a stable AV/BV identifier and query status until the target state is confirmed. Pending moderation, missing ID or an ambiguous match must block a second upload. Verify this on an authorized test account before shipping an adapter.
+- The CLI preview covers one original video, title, category, tags and reprint permission. Use the native route for a custom cover. Reject an unsupported audience or schedule instead of substituting a default.
+- The [uploader source](https://github.com/biliup/biliup/blob/master/crates/biliup-cli/src/uploader.rs) distinguishes transfer checkpoints from archive status. Submission isn't publication. Reconcile against the correct account's submissions, save a stable AV/BV identifier and query status until the target state is confirmed. Pending moderation, missing ID or an ambiguous match must block a second upload. A private upload through this route was verified; public moderation was not.
+
+### YouTube and Bilibili (mc-creator 0.18.0, unreleased)
+
+The Codex sessions and live uploads below used the feature branch before it was brought onto the current main.
+
+- ✅ [Local video workflow](../creator/skills/beta/mc-social-publish/VIDEO.md) writes separate descriptions and previews. Offline rehearsals cover API and CLI requests, account mismatches, changed media, lost replies and confirmation.
+- ✅ A fresh Codex session with the Full export selected `mc-social-publish` and verified the English and Chinese draft files and approval digests on a dummy MP4.
+- ✅ [Native Bilibili](../creator/skills/beta/mc-social-publish/BILIBILI.md) uses Open Platform OAuth, category lookup, optional cover, signed submission and moderation checks. Mocked HTTPS tests exercise both upload hosts. A fresh Codex session used the Full export to preview a Bilibili-only test clip without a release link and verified both digests.
+- ✅ Live private submissions on YouTube and via biliup web. Verified the owner, title, description, tag set and private visibility on each service. YouTube returned HTTP 200 on completion. The helper now accepts 200 or 201 and checks the video ID.
+- ⬜ Public delivery and native Bilibili OAuth, custom cover signing and moderation remain unchecked.
+- ⬜ Install 0.18.0 and check in a fresh session that a plain request selects the skill.
 
 ## Workflow readiness and efficiency
 

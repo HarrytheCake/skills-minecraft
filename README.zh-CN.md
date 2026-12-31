@@ -40,7 +40,7 @@
 | 版本 | 当前代码中的插件 | 技能总数 | 其中 Beta |
 |---|---|---:|---:|
 | **Lite** | [`mc-modding` 0.24.1](.claude-plugin/plugin.json) | 30 | 14 |
-| **Full** | [`mc-modding` 0.24.1](.claude-plugin/plugin.json) + [`mc-creator` 0.17.1](creator/.claude-plugin/plugin.json) | 38 | 22 |
+| **Full** | [`mc-modding` 0.24.1](.claude-plugin/plugin.json) + [`mc-creator` 0.18.0](creator/.claude-plugin/plugin.json) | 38 | 22 |
 
 <!-- AUTO:profiles:end -->
 
@@ -264,7 +264,7 @@ Lite 和 Full 都不包含这些技能。运行 `npx skills@latest add mattpococ
 | [`mc-narration`](creator/skills/beta/mc-narration/SKILL.md) | 按预设切换 TTS 模型和命令行语音，试听单句，按剪辑时间轴编排旁白并混入获准使用的游戏声音 |
 | [`mc-thumbnail`](creator/skills/beta/mc-thumbnail/SKILL.md) | 用截图或视频帧在本地排版，生成封面与手机尺寸小样，也可导入已授权的背景图 |
 | [`mc-video-review`](creator/skills/beta/mc-video-review/SKILL.md) | 核对 MP4 成片、音轨、SRT 字幕、剪辑时间轴和封面，标出可疑片段供回放，另行人工核查隐私 |
-| [`mc-social-publish`](creator/skills/beta/mc-social-publish/SKILL.md) | 按目标账号离线预览，明确批准后通过 AiToEarn MCP 交给智能体发布，或用 Social-Auto-Upload 投稿 |
+| [`mc-social-publish`](creator/skills/beta/mc-social-publish/SKILL.md) | 编写 YouTube 和 B 站视频简介并逐个批准上传，或通过 AiToEarn MCP、Social-Auto-Upload 投稿 |
 
 ### 可选集成与致谢
 
@@ -275,7 +275,8 @@ Full 不连接账号也能使用。以下项目均未打包进插件，安装时
 - **语音预设：** 通过 FFmpeg Flite 或可信的本地命令行工具[切换模型或试听单句](creator/skills/beta/mc-narration/VOICES.md)。参数示例参考了 [nazdridoy/kokoro-tts](https://github.com/nazdridoy/kokoro-tts) 和 [OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl)，未打包或实测其模型。
 - **封面与成片检查：** [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) 用于标题排版、制作小样和扫描成片。可选背景的[候选方案对比](docs/THUMBNAILS.md) 参考了 [OpenMOSS/MOSS-Image](https://github.com/OpenMOSS/MOSS-Image) 的布局控制说明、[Comfy-Org 工作流模板](https://github.com/Comfy-Org/workflow_templates) 和 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 的节点实现，对比本地 Krea 2、MOSS 与云端 GPT Image。插件不安装图像生成器。
 - **联网发布：** [yikart/AiToEarn](https://github.com/yikart/AiToEarn) 提供[分区 MCP 连接](creator/skills/beta/mc-social-publish/aitoearn.md)。本地脚本登记待处理任务，由已获授权的智能体核对渠道能力并提交。
-- **本地命令行：** [dreammis/social-auto-upload](https://github.com/dreammis/social-auto-upload) 提供[可选上传工具](creator/skills/beta/mc-social-publish/SAU.md)，此处仅支持立即公开发布 MP4 到抖音、小红书、快手和 YouTube。需另行核对账号和发布结果。未集成 B 站上传工具。
+- **双平台视频：** [编写中英文简介并逐个确认投稿](creator/skills/beta/mc-social-publish/VIDEO.md)。YouTube 使用官方数据 API，[B 站原生投稿脚本](creator/skills/beta/mc-social-publish/BILIBILI.md) 通过开放平台 OAuth 授权，支持自定义封面和审核状态查询。也可另选 [biliup](https://github.com/biliup/biliup) 命令行工具。已在 YouTube 和 biliup 实测并核对私密投稿的可见性。公开投稿和 B 站原生投稿尚未实测。
+- **本地命令行：** [dreammis/social-auto-upload](https://github.com/dreammis/social-auto-upload) 提供[可选上传工具](creator/skills/beta/mc-social-publish/SAU.md)，此处仅支持立即公开发布 MP4 到抖音、小红书、快手和 YouTube。需另行核对账号和发布结果。此路径不支持 B 站。
 
 ## 参与贡献
 
@@ -297,7 +298,7 @@ python -m unittest discover -s tests
 
 状态徽章采用 [GitHub Actions](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge) 和 [badges/shields](https://github.com/badges/shields)。`mc-readme` 按 [Modrinth 版本接口](https://docs.modrinth.com/api/operations/getprojectversions/) 读取发布记录。
 
-插件布局参考了 [mattpocock/skills](https://github.com/mattpocock/skills)。项目初始问题和版本分组的思路来自 [sikadi233-hub/minecraft-dev](https://github.com/sikadi233-hub/minecraft-dev) 和 [mc-dev](https://github.com/sikadi233-hub/mc-dev)。投稿与正式发布的状态区分参考了 [biliup/biliup](https://github.com/biliup/biliup)，本仓库未打包该工具。
+插件布局参考了 [mattpocock/skills](https://github.com/mattpocock/skills)。项目初始问题和版本分组的思路来自 [sikadi233-hub/minecraft-dev](https://github.com/sikadi233-hub/minecraft-dev) 和 [mc-dev](https://github.com/sikadi233-hub/mc-dev)。投稿与正式发布的状态区分参考了 [biliup/biliup](https://github.com/biliup/biliup)，它也是可选的外部上传工具，本仓库未打包。
 
 物品栏图标研究测试了 [Pixagram 的 Smart Downscaler](https://github.com/pixagram-blockchain/smart-downscaler)，并与普通缩放的效果作了比较。技能不依赖该工具，也未打包该工具。
 

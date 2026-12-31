@@ -97,6 +97,15 @@ Credits for material used:
   agent MCP connection, upload and publishing interfaces; dreammis and contributors, social-auto-upload
   (https://github.com/dreammis/social-auto-upload), per-platform CLI flags and account check behavior.
   These optional integrations use separately installed or authorized tools; no upstream software is bundled.
+- creator/skills/beta/mc-social-publish: Google, YouTube Data API v3, channels.list, videos.insert,
+  video status fields and resumable uploads (https://developers.google.com/youtube/v3/docs/channels/list,
+  https://developers.google.com/youtube/v3/docs/videos/insert, https://developers.google.com/youtube/v3/docs/videos,
+  https://developers.google.com/youtube/v3/guides/using_resumable_upload_protocol).
+  biliup contributors, biliup (https://github.com/biliup/biliup), CLI flags and login file fields
+  consulted at a1fd802d2d83063833da54dbbaca3916df1b6acc. No third-party uploader or login data included.
+- creator/skills/beta/mc-social-publish: Bilibili, Open Platform documentation (https://open.bilibili.com/doc/),
+  Web OAuth and signed requests, user information and video management. The BILIBILI.md guide links
+  each protocol used for native uploads. No SDK or third-party source included.
 - docs/PLAN.md: BiliUp contributors, "biliup" (https://github.com/biliup/biliup), README, licence and CLI uploader
   source reviewed as an integration candidate. No code or binaries bundled.
 - creator/skills/beta/mc-recording: OBS Project and contributors, OBS Studio Windows game/window capture settings

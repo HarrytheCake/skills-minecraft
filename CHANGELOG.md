@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `mc-creator` 0.18.0: `mc-social-publish` writes separate [YouTube and Bilibili drafts](creator/skills/beta/mc-social-publish/VIDEO.md) for one video and uploads each only after its own approval. Private is the default. YouTube uses the Data API; private Bilibili uploads use the separate, optional biliup CLI. Private uploads were verified on both, public ones were not.
+- `mc-creator` 0.18.0: [native Bilibili uploads](creator/skills/beta/mc-social-publish/BILIBILI.md) for public videos need only Python: sign-in, category list, cover check, retries per part and moderation status. Tested offline only; no live sign-in or upload yet.
 - `mc-modding` 0.24.1: `mc-game-bridge` and `mc-first-mod` set up the bridge with one command. Its first release, [v0.1.0](https://github.com/HarrytheCake/cake-minecraft-mcp/releases/tag/v0.1.0), needs no clone, no JDK 21 and no build.
 - `mc-modding` 0.24.0: new beta skill [`mc-first-mod`](skills/beta/mc-first-mod/SKILL.md) for people who never made a mod: up to five plain questions, one list of everything to install, then a first small mod shown in the game. It says itself that it's a beta: nothing after the first questions was tried with a newcomer yet. The README has one prompt to paste that installs the skills and starts it. `mc-scaffold` now waits for a clear feature, version and loader.
 - `mc-modding` 0.23.1: `mc-game-bridge` covers `mc_play`, which plays a list of steps at the game's own speed: when to use it and what to check afterwards. Its setup page has the new limits: Minecraft 1.16 to 26.4.1 besides 1.12, and projects with Yarn's names.

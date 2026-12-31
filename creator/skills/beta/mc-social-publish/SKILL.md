@@ -1,13 +1,15 @@
 ---
 name: mc-social-publish
-description: "Preview, cross-post or schedule Minecraft announcements with AiToEarn MCP or Social-Auto-Upload (sau), or check whether a previous post went live."
+description: "Write YouTube and Bilibili descriptions and upload approved videos. Preview, cross-post or schedule Minecraft announcements with AiToEarn MCP or Social-Auto-Upload (sau), or check whether a previous post went live."
 metadata:
   status: beta
 ---
 
 # Publish one approved destination at a time
 
-**Beta:** integrates [yikart/AiToEarn](https://github.com/yikart/AiToEarn) and [dreammis/social-auto-upload](https://github.com/dreammis/social-auto-upload). Live delivery is *(unchecked)*. Both are optional. A mod release does not authorize a social upload.
+**Beta:** [YouTube Data API](https://developers.google.com/youtube/v3/docs/videos/insert) and [Bilibili Open Platform](https://open.bilibili.com/doc/) support the [localized video workflow](VIDEO.md). [biliup](https://github.com/biliup/biliup) remains an explicit alternative. This skill also integrates [yikart/AiToEarn](https://github.com/yikart/AiToEarn) and [dreammis/social-auto-upload](https://github.com/dreammis/social-auto-upload). Private uploads have been verified on YouTube and via biliup. Public delivery is *(unchecked)*. All providers are optional. A mod release does not authorize a social upload.
+
+**YouTube or Bilibili video?** Follow [the video guide](VIDEO.md) from draft to confirmation for YouTube or [the native Bilibili uploader](BILIBILI.md) for OAuth, category lookup, optional cover, upload and moderation checks. For the other routes use the steps below.
 
 1. **Choose one route per account.** Use [AiToEarn MCP](aitoearn.md) for channels, audiences and schedules confirmed by the connected site, or [Social-Auto-Upload](SAU.md) for immediate public videos on supported CLI targets. Both accept one MP4 per job here. For an existing custom integration see [the adapter contract](ADAPTER.md). Without a provider, prepare the local preview only. For cross-posts, keep a separate job and status for each destination; never switch routes automatically after a failure.
 2. **Prepare a private staging folder.** Verify the public release link, matching build, localized text, rights, account, media limits and audience. Review the entire clip and audio for private chat, player identities and addresses. Keep credentials outside staging. Save a UTF-8 job beside the selected media. Example:
